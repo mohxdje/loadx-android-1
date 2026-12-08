@@ -1,0 +1,1647 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isEmailVerifiedInToken() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function adminDoc() {
+      return get(/databases/$(database)/documents/admins/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isEmailVerifiedInToken() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        adminDoc().status == 'ACTIVE' &&
+        adminDoc().role in ['CEO', 'CTO', 'CMO'];
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isActiveDriver() {
+      return isEmailVerifiedInToken() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        userDoc().accountType == 'DRIVER' &&
+        userDoc().accountStatus == 'ACTIVE';
+    }
+
+    function isActiveMerchant() {
+      return isEmailVerifiedInToken() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        userDoc().accountType == 'MERCHANT' &&
+        userDoc().accountStatus == 'ACTIVE';
+    }
+
+    function isActiveCustomer() {
+      return isEmailVerifiedInToken() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        userDoc().accountType == 'CUSTOMER' &&
+        userDoc().accountStatus == 'ACTIVE';
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptionalNonNegativeNumber(data, key) {
+      return !(key in data) || (data[key] is number && data[key] >= 0);
+    }
+
+    function isOptionalLatitude(data, key) {
+      return !(key in data) || data[key] == null || (data[key] is number && data[key] >= -90 && data[key] <= 90);
+    }
+
+    function isOptionalLongitude(data, key) {
+      return !(key in data) || data[key] == null || (data[key] is number && data[key] >= -180 && data[key] <= 180);
+    }
+
+    function isOptionalDistanceKm(data, key) {
+      return !(key in data) || data[key] == null || (data[key] is number && data[key] >= 0 && data[key] <= 10000);
+    }
+
+    function isOptionalDurationMinutes(data, key) {
+      return !(key in data) || data[key] == null || (data[key] is int && data[key] >= 0 && data[key] <= 100000);
+    }
+
+    function isOptionalUrlList(data, key) {
+      return data[key] is list &&
+        data[key].size() <= 10 &&
+        (data[key].size() == 0 || (data[key][0] is string && data[key][0].size() <= 1000));
+    }
+
+    function isValidUserProfile(data) {
+      return data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 254 &&
+        data.phoneNumber is string && data.phoneNumber.size() >= 6 && data.phoneNumber.size() <= 25 &&
+        data.accountType is string && data.accountType in ['DRIVER', 'MERCHANT', 'CUSTOMER'] &&
+        data.emailVerified is bool &&
+        data.accountStatus is string && data.accountStatus in ['PENDING_VERIFICATION', 'ACTIVE', 'SUSPENDED', 'BANNED'] &&
+        isOptionalString(data, 'photoUrl', 1000) &&
+        isOptionalString(data, 'companyName', 140) &&
+        isOptionalString(data, 'businessActivity', 140) &&
+        isOptionalString(data, 'businessAddress', 300) &&
+        (!('companyDocumentUrls' in data) || isOptionalUrlList(data, 'companyDocumentUrls')) &&
+        (!('companyVerificationStatus' in data) || data.companyVerificationStatus == null || data.companyVerificationStatus in ['UNSUBMITTED', 'PENDING', 'VERIFIED', 'REJECTED']) &&
+        (!('availabilityStatus' in data) || data.availabilityStatus == null || data.availabilityStatus in ['AVAILABLE', 'ON_TRIP', 'UNAVAILABLE']) &&
+        (!('completedOperationsCount' in data) || (data.completedOperationsCount is int && data.completedOperationsCount >= 0)) &&
+        (!('rating' in data) || (data.rating is number && data.rating >= 0 && data.rating <= 5)) &&
+        (!('ratingsCount' in data) || (data.ratingsCount is int && data.ratingsCount >= 0)) &&
+        isOptionalLatitude(data, 'currentLatitude') &&
+        isOptionalLongitude(data, 'currentLongitude') &&
+        isOptionalString(data, 'currentLocationLabel', 140) &&
+        (!('locationSharingEnabled' in data) || data.locationSharingEnabled is bool) &&
+        (!('locationUpdatedAt' in data) || data.locationUpdatedAt == null || (data.locationUpdatedAt is timestamp && data.locationUpdatedAt <= request.time)) &&
+        isOptionalString(data, 'statusReason', 500) &&
+        isOptionalString(data, 'lastAdminActionBy', 128) &&
+        data.registrationDate is timestamp && data.registrationDate <= request.time &&
+        data.acceptedTermsAt is timestamp && data.acceptedTermsAt <= request.time &&
+        data.acceptedPrivacyAt is timestamp && data.acceptedPrivacyAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidUserNotification(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'title', 'message', 'category', 'read', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'title', 'message', 'titleAr', 'titleEn', 'messageAr', 'messageEn',
+          'category', 'reason', 'relatedId', 'targetType', 'targetId', 'eventId', 'sourceType',
+          'read', 'readAt', 'createdByUid', 'createdByAdminUid', 'createdByRole', 'createdAt'
+        ]) &&
+        data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 1000 &&
+        isOptionalString(data, 'titleAr', 140) &&
+        isOptionalString(data, 'titleEn', 140) &&
+        isOptionalString(data, 'messageAr', 1000) &&
+        isOptionalString(data, 'messageEn', 1000) &&
+        data.category in [
+          'ACCOUNT_STATUS', 'VEHICLE_REVIEW', 'CARGO_OPPORTUNITY', 'RETURN_CARGO_MATCH',
+          'DRIVER_MATCH', 'BOOKING_REQUEST', 'OFFER_UPDATE', 'TRIP_UPDATE', 'SHIPMENT_UPDATE',
+          'DELIVERY_COMPLETED', 'MESSAGE', 'FINANCE_UPDATE', 'REVIEW_RECEIVED',
+          'COMPLAINT_UPDATE', 'SUPPORT_UPDATE', 'GENERAL'
+        ] &&
+        isOptionalString(data, 'reason', 500) &&
+        isOptionalString(data, 'relatedId', 128) &&
+        (
+          !('targetType' in data) || data.targetType in [
+            'CARGO_DETAILS', 'DRIVER_DETAILS', 'OFFER_DETAILS', 'BOOKING_DETAILS',
+            'SHIPMENT_TRACKING', 'CONVERSATION', 'VEHICLE_MANAGEMENT', 'FINANCE',
+            'REVIEWS', 'PROFILE', 'HOME', ''
+          ]
+        ) &&
+        isOptionalString(data, 'targetId', 128) &&
+        isOptionalString(data, 'eventId', 128) &&
+        (!('sourceType' in data) || data.sourceType in ['SYSTEM', 'ADMIN', 'COUNTERPARTY']) &&
+        data.read is bool &&
+        (!('readAt' in data) || data.readAt == null || (data.readAt is timestamp && data.readAt <= request.time)) &&
+        (
+          (
+            data.createdByAdminUid is string && data.createdByAdminUid.size() >= 1 && data.createdByAdminUid.size() <= 128 &&
+            data.createdByRole in ['CEO', 'CTO', 'CMO']
+          ) ||
+          (
+            data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128
+          ) ||
+          (
+            data.sourceType == 'SYSTEM' &&
+            data.eventId is string && data.eventId.size() >= 1 && data.eventId.size() <= 128
+          )
+        ) &&
+        data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidDeviceToken(data, userId, tokenId) {
+      return data.keys().hasAll([
+          'userId', 'tokenId', 'token', 'platform', 'active', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'tokenId', 'token', 'platform', 'deviceName',
+          'appVersion', 'locale', 'active', 'createdAt', 'updatedAt', 'lastSeenAt'
+        ]) &&
+        data.userId == userId &&
+        data.tokenId == tokenId &&
+        data.token is string && data.token.size() >= 10 && data.token.size() <= 512 &&
+        data.platform == 'ANDROID' &&
+        isOptionalString(data, 'deviceName', 100) &&
+        isOptionalString(data, 'appVersion', 40) &&
+        (!('locale' in data) || data.locale in ['ar', 'en']) &&
+        data.active is bool &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time &&
+        (!('lastSeenAt' in data) || data.lastSeenAt == null || (data.lastSeenAt is timestamp && data.lastSeenAt <= request.time));
+    }
+
+    function isValidNotificationPreferences(data) {
+      return data.keys().hasAll([
+          'messagesEnabled', 'cargoOpportunitiesEnabled', 'returnMatchesEnabled',
+          'bookingsEnabled', 'shipmentsEnabled', 'financialUpdatesEnabled',
+          'reviewsEnabled', 'systemAnnouncementsEnabled', 'securityAlertsPolicyNote', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'messagesEnabled', 'cargoOpportunitiesEnabled', 'returnMatchesEnabled',
+          'bookingsEnabled', 'shipmentsEnabled', 'financialUpdatesEnabled',
+          'reviewsEnabled', 'systemAnnouncementsEnabled', 'securityAlertsPolicyNote',
+          'preferredLanguage', 'updatedAt'
+        ]) &&
+        data.messagesEnabled is bool &&
+        data.cargoOpportunitiesEnabled is bool &&
+        data.returnMatchesEnabled is bool &&
+        data.bookingsEnabled is bool &&
+        data.shipmentsEnabled is bool &&
+        data.financialUpdatesEnabled is bool &&
+        data.reviewsEnabled is bool &&
+        data.systemAnnouncementsEnabled is bool &&
+        data.securityAlertsPolicyNote == 'CRITICAL_SECURITY_ALWAYS_ON' &&
+        (!('preferredLanguage' in data) || data.preferredLanguage in ['ar', 'en']) &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidVehicle(data) {
+      return data.driverUid is string && data.driverUid.size() >= 1 && data.driverUid.size() <= 128 &&
+        isOptionalString(data, 'driverName', 100) &&
+        data.plateNumber is string && data.plateNumber.size() >= 3 && data.plateNumber.size() <= 32 &&
+        isOptionalString(data, 'registrationInfo', 160) &&
+        (!('vehicleCategory' in data) || data.vehicleCategory == null || data.vehicleCategory in [
+          'VAN', 'RENAULT_MASTER', 'PICKUP_TRUCK', 'MEDIUM_TRUCK', 'LARGE_TRUCK', 'REFRIGERATED_TRUCK', 'OTHER_COMMERCIAL'
+        ]) &&
+        data.vehicleType is string && data.vehicleType.size() >= 2 && data.vehicleType.size() <= 60 &&
+        data.brandModel is string && data.brandModel.size() >= 2 && data.brandModel.size() <= 100 &&
+        (!('year' in data) || (data.year is int && data.year >= 1980 && data.year <= 2100)) &&
+        data.capacityKg is number && data.capacityKg >= 0 &&
+        isOptionalNonNegativeNumber(data, 'maxCapacityKg') &&
+        isOptionalNonNegativeNumber(data, 'availableCapacityKg') &&
+        (!('availableCapacityKg' in data) || !('maxCapacityKg' in data) || data.availableCapacityKg == null || data.maxCapacityKg == null || data.availableCapacityKg <= data.maxCapacityKg) &&
+        (!('availabilityStatus' in data) || data.availabilityStatus == null || data.availabilityStatus in [
+          'AVAILABLE', 'IN_TRIP', 'MAINTENANCE', 'UNAVAILABLE'
+        ]) &&
+        isOptionalUrlList(data, 'imageUrls') &&
+        data.status in ['PENDING', 'APPROVED', 'REJECTED', 'SUSPENDED'] &&
+        isOptionalString(data, 'rejectionReason', 500) &&
+        isOptionalString(data, 'reviewedByUid', 128) &&
+        (!('reviewedAt' in data) || data.reviewedAt == null || (data.reviewedAt is timestamp && data.reviewedAt <= request.time)) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidVehicleChangeRequest(data) {
+      return data.vehicleId is string && data.vehicleId.size() >= 1 && data.vehicleId.size() <= 128 &&
+        data.driverUid is string && data.driverUid.size() >= 1 && data.driverUid.size() <= 128 &&
+        isOptionalString(data, 'driverName', 100) &&
+        data.requestedPlateNumber is string && data.requestedPlateNumber.size() >= 3 && data.requestedPlateNumber.size() <= 32 &&
+        data.requestedVehicleType is string && data.requestedVehicleType.size() >= 2 && data.requestedVehicleType.size() <= 60 &&
+        data.requestedBrandModel is string && data.requestedBrandModel.size() >= 2 && data.requestedBrandModel.size() <= 100 &&
+        data.requestedCapacityKg is number && data.requestedCapacityKg >= 0 &&
+        isOptionalUrlList(data, 'requestedImageUrls') &&
+        isOptionalString(data, 'changeSummary', 500) &&
+        data.status in ['PENDING', 'APPROVED', 'REJECTED'] &&
+        isOptionalString(data, 'rejectionReason', 500) &&
+        isOptionalString(data, 'reviewedByUid', 128) &&
+        (!('reviewedByRole' in data) || data.reviewedByRole == null || data.reviewedByRole in ['CEO', 'CTO', 'CMO']) &&
+        (!('reviewedAt' in data) || data.reviewedAt == null || (data.reviewedAt is timestamp && data.reviewedAt <= request.time)) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidOperation(data) {
+      return data.type in ['TRANSPORT_REQUEST', 'PUBLISHED_TRIP', 'SHIPMENT'] &&
+        data.status in ['REQUESTED', 'PUBLISHED', 'ACCEPTED', 'ACTIVE', 'COMPLETED', 'CANCELLED'] &&
+        data.originWilaya is string && data.originWilaya.size() >= 2 && data.originWilaya.size() <= 80 &&
+        data.destinationWilaya is string && data.destinationWilaya.size() >= 2 && data.destinationWilaya.size() <= 80 &&
+        data.agreedCashAmountDzd is number && data.agreedCashAmountDzd >= 0 &&
+        data.driverConfirmedCompletion is bool &&
+        data.counterpartyConfirmedCompletion is bool &&
+        data.hasProblemReport is bool &&
+        isOptionalNonNegativeNumber(data, 'weightKg') &&
+        isOptionalNonNegativeNumber(data, 'availableCapacityKg') &&
+        (!('packageCount' in data) || data.packageCount == null || (data.packageCount is int && data.packageCount >= 0)) &&
+        (!('cargoImageUrls' in data) || isOptionalUrlList(data, 'cargoImageUrls')) &&
+        isOptionalString(data, 'cargoTitle', 140) &&
+        isOptionalString(data, 'cargoCategory', 80) &&
+        isOptionalString(data, 'originCity', 100) &&
+        isOptionalString(data, 'destinationCity', 100) &&
+        isOptionalString(data, 'pickupAddress', 300) &&
+        isOptionalString(data, 'deliveryAddress', 300) &&
+        isOptionalLatitude(data, 'pickupLatitude') &&
+        isOptionalLongitude(data, 'pickupLongitude') &&
+        isOptionalLatitude(data, 'destinationLatitude') &&
+        isOptionalLongitude(data, 'destinationLongitude') &&
+        isOptionalDistanceKm(data, 'estimatedDistanceKm') &&
+        isOptionalDurationMinutes(data, 'estimatedDurationMinutes') &&
+        isOptionalString(data, 'encodedPolyline', 12000) &&
+        isOptionalString(data, 'specialInstructions', 500) &&
+        (!('commissionRate' in data) || (data.commissionRate is number && data.commissionRate >= 0 && data.commissionRate <= 1)) &&
+        (!('commissionAmountDzd' in data) || (data.commissionAmountDzd is number && data.commissionAmountDzd >= 0)) &&
+        (!('commissionStatus' in data) || data.commissionStatus == null || data.commissionStatus in ['NOT_APPLICABLE', 'ACCRUED', 'COLLECTED']) &&
+        (!('payerRole' in data) || data.payerRole == null || data.payerRole in ['DRIVER', 'MERCHANT', 'CUSTOMER']) &&
+        isOptionalString(data, 'cargoDescription', 500) &&
+        isOptionalString(data, 'notes', 500) &&
+        isOptionalString(data, 'cancellationReason', 500) &&
+        isOptionalString(data, 'problemReportNote', 1000) &&
+        isOptionalString(data, 'adminInvestigationNotes', 1500) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidCommissionRecord(data) {
+      return data.operationId is string && data.operationId.size() >= 1 && data.operationId.size() <= 128 &&
+        data.payerUid is string && data.payerUid.size() >= 1 && data.payerUid.size() <= 128 &&
+        isOptionalString(data, 'payerName', 100) &&
+        data.payerRole in ['DRIVER', 'MERCHANT'] &&
+        data.billingMonth is string && data.billingMonth.matches('^[0-9]{4}-[0-9]{2}$') &&
+        data.grossCashAmountDzd is number && data.grossCashAmountDzd >= 0 &&
+        data.commissionRate is number && (data.commissionRate == 0.15 || data.commissionRate == 0.10) &&
+        data.commissionAmountDzd is number && data.commissionAmountDzd >= 0 &&
+        data.paymentStatus in ['OUTSTANDING', 'COLLECTED'] &&
+        data.confirmedByBothParties is bool &&
+        (!('collectedAt' in data) || data.collectedAt == null || (data.collectedAt is timestamp && data.collectedAt <= request.time)) &&
+        isOptionalString(data, 'recordedByAdminUid', 128) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidComplaint(data) {
+      return data.reporterUid is string && data.reporterUid.size() >= 1 && data.reporterUid.size() <= 128 &&
+        isOptionalString(data, 'reporterName', 100) &&
+        isOptionalString(data, 'reporterRole', 40) &&
+        isOptionalString(data, 'againstUid', 128) &&
+        isOptionalString(data, 'againstName', 100) &&
+        isOptionalString(data, 'operationId', 128) &&
+        data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 160 &&
+        data.description is string && data.description.size() >= 2 && data.description.size() <= 2000 &&
+        isOptionalUrlList(data, 'attachmentUrls') &&
+        data.status in ['NEW', 'UNDER_REVIEW', 'RESOLVED', 'REJECTED'] &&
+        isOptionalString(data, 'adminResponse', 1500) &&
+        isOptionalString(data, 'decisionNote', 1000) &&
+        isOptionalString(data, 'handledByUid', 128) &&
+        (!('handledByRole' in data) || data.handledByRole == null || data.handledByRole in ['CEO', 'CTO', 'CMO']) &&
+        (!('handledAt' in data) || data.handledAt == null || (data.handledAt is timestamp && data.handledAt <= request.time)) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSupportTicket(data) {
+      return data.userUid is string && data.userUid.size() >= 1 && data.userUid.size() <= 128 &&
+        isOptionalString(data, 'userName', 100) &&
+        isOptionalString(data, 'userEmail', 254) &&
+        isOptionalString(data, 'userRole', 40) &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 60 &&
+        data.priority in ['LOW', 'MEDIUM', 'HIGH', 'URGENT'] &&
+        data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 160 &&
+        data.message is string && data.message.size() >= 2 && data.message.size() <= 2000 &&
+        isOptionalUrlList(data, 'attachmentUrls') &&
+        data.status in ['OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'] &&
+        isOptionalString(data, 'adminReply', 1500) &&
+        isOptionalString(data, 'assignedAdminUid', 128) &&
+        (!('assignedAdminRole' in data) || data.assignedAdminRole == null || data.assignedAdminRole in ['CEO', 'CTO', 'CMO']) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAdminActivityLog(data) {
+      return data.keys().hasAll([
+          'adminUid', 'adminName', 'adminRole', 'actionPerformed',
+          'targetCollection', 'targetDocumentId', 'reason', 'result', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'adminUid', 'adminName', 'adminRole', 'actionPerformed',
+          'targetCollection', 'targetDocumentId', 'targetLabel', 'reason', 'result', 'createdAt'
+        ]) &&
+        data.adminUid is string && data.adminUid.size() >= 1 && data.adminUid.size() <= 128 &&
+        data.adminName is string && data.adminName.size() >= 1 && data.adminName.size() <= 100 &&
+        data.adminRole in ['CEO', 'CTO', 'CMO'] &&
+        data.actionPerformed is string && data.actionPerformed.size() >= 2 && data.actionPerformed.size() <= 100 &&
+        data.targetCollection is string && data.targetCollection.size() >= 1 && data.targetCollection.size() <= 80 &&
+        data.targetDocumentId is string && data.targetDocumentId.size() >= 1 && data.targetDocumentId.size() <= 128 &&
+        isOptionalString(data, 'targetLabel', 160) &&
+        data.reason is string && data.reason.size() >= 3 && data.reason.size() <= 500 &&
+        data.result in ['SUCCESS', 'FAILURE', 'REJECTED'] &&
+        data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidBackupJob(data) {
+      return data.keys().hasAll([
+          'jobType', 'retentionDays', 'status', 'reason', 'requestedByUid', 'requestedByRole', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'jobType', 'targetBackupId', 'schedule', 'retentionDays', 'status',
+          'reason', 'requestedByUid', 'requestedByRole', 'errorMessage', 'createdAt', 'updatedAt'
+        ]) &&
+        data.jobType in ['CREATE_BACKUP', 'RESTORE_BACKUP'] &&
+        isOptionalString(data, 'targetBackupId', 128) &&
+        (!('schedule' in data) || data.schedule == null || data.schedule in ['WEEKLY', 'MANUAL']) &&
+        data.retentionDays is int && data.retentionDays == 365 &&
+        data.status == 'PENDING_BACKEND_EXECUTION' &&
+        data.reason is string && data.reason.size() >= 3 && data.reason.size() <= 500 &&
+        data.requestedByUid is string && data.requestedByUid.size() >= 1 && data.requestedByUid.size() <= 128 &&
+        data.requestedByRole in ['CEO', 'CTO', 'CMO'] &&
+        isOptionalString(data, 'errorMessage', 500) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAdminNotification(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 1000 &&
+        isOptionalString(data, 'category', 60) &&
+        data.read is bool &&
+        data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId} {
+      // PII protection: only owner or verified active executive admin can get a profile
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+      // Prevent scraping: standard callers can query only their own UID; verified executive admins can list
+      allow list: if (isSignedIn() && resource.data.uid == request.auth.uid) || isAdmin();
+
+      // Registration create: strict schema, own UID, valid role only, and verified flag tied to Firebase Auth token
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        incoming().keys().hasAll([
+          'uid',
+          'fullName',
+          'email',
+          'phoneNumber',
+          'accountType',
+          'emailVerified',
+          'registrationDate',
+          'accountStatus',
+          'acceptedTermsAt',
+          'acceptedPrivacyAt',
+          'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'uid',
+          'fullName',
+          'email',
+          'phoneNumber',
+          'accountType',
+          'emailVerified',
+          'registrationDate',
+          'accountStatus',
+          'acceptedTermsAt',
+          'acceptedPrivacyAt',
+          'updatedAt'
+        ]) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        (
+          !(request.auth.token.email is string) ||
+          incoming().email.lower() == request.auth.token.email.lower()
+        ) &&
+        incoming().emailVerified == isEmailVerifiedInToken() &&
+        incoming().accountStatus == (isEmailVerifiedInToken() ? 'ACTIVE' : 'PENDING_VERIFICATION');
+
+      // Profile updates: validate schema first, forbid role/identity/date tampering
+      allow update: if isSignedIn() &&
+        resource != null &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().email == existing().email &&
+        incoming().accountType == existing().accountType &&
+        incoming().registrationDate == existing().registrationDate &&
+        incoming().acceptedTermsAt == existing().acceptedTermsAt &&
+        incoming().acceptedPrivacyAt == existing().acceptedPrivacyAt &&
+        (
+          (
+            isOwner(userId) &&
+            existing().accountStatus != 'SUSPENDED' &&
+            existing().accountStatus != 'BANNED' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName',
+              'phoneNumber',
+              'photoUrl',
+              'companyName',
+              'businessActivity',
+              'businessAddress',
+              'companyDocumentUrls',
+              'companyVerificationStatus',
+              'availabilityStatus',
+              'currentLatitude',
+              'currentLongitude',
+              'currentLocationLabel',
+              'locationSharingEnabled',
+              'locationUpdatedAt',
+              'emailVerified',
+              'accountStatus',
+              'updatedAt'
+            ]) &&
+            (
+              !('companyVerificationStatus' in incoming()) ||
+              incoming().companyVerificationStatus == existing().get('companyVerificationStatus', 'UNSUBMITTED') ||
+              incoming().companyVerificationStatus in ['UNSUBMITTED', 'PENDING']
+            ) &&
+            (
+              incoming().emailVerified == existing().emailVerified ||
+              (incoming().emailVerified == true && isEmailVerifiedInToken())
+            ) &&
+            (
+              incoming().accountStatus == existing().accountStatus ||
+              (
+                existing().accountStatus == 'PENDING_VERIFICATION' &&
+                incoming().accountStatus == 'ACTIVE' &&
+                isEmailVerifiedInToken()
+              )
+            )
+          ) ||
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'accountStatus',
+              'companyVerificationStatus',
+              'statusReason',
+              'lastAdminActionBy',
+              'updatedAt'
+            ]) &&
+            incoming().accountStatus in ['ACTIVE', 'SUSPENDED', 'BANNED'] &&
+            incoming().lastAdminActionBy == request.auth.uid
+          )
+        );
+
+      allow delete: if false;
+
+      match /notifications/{notificationId} {
+        allow get, list: if isOwner(userId) || isAdmin();
+        allow create: if isValidId(notificationId) &&
+          isValidUserNotification(incoming(), userId) && (
+            (
+              isAdmin() &&
+              incoming().createdByAdminUid == request.auth.uid &&
+              incoming().createdByRole == adminDoc().role
+            ) ||
+            (
+              isEmailVerifiedInToken() &&
+              request.auth.uid != userId &&
+              incoming().createdByUid == request.auth.uid &&
+              !('createdByAdminUid' in incoming()) &&
+              !('createdByRole' in incoming()) &&
+              (!('sourceType' in incoming()) || incoming().sourceType == 'COUNTERPARTY') &&
+              incoming().category in ['BOOKING_REQUEST', 'OFFER_UPDATE', 'TRIP_UPDATE', 'MESSAGE']
+            )
+          );
+        allow update: if isValidId(notificationId) &&
+          resource != null &&
+          isValidUserNotification(incoming(), userId) &&
+          (
+            (
+              isOwner(userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['read', 'readAt']) &&
+              incoming().userId == existing().userId &&
+              incoming().title == existing().title &&
+              incoming().message == existing().message &&
+              incoming().category == existing().category
+            ) ||
+            isAdmin()
+          );
+        allow delete: if isOwner(userId) &&
+          isValidId(notificationId) &&
+          !(existing().category in ['ACCOUNT_STATUS', 'VEHICLE_REVIEW', 'FINANCE_UPDATE']);
+      }
+
+      match /deviceTokens/{tokenId} {
+        allow get, list: if isOwner(userId) && isEmailVerifiedInToken();
+        allow create: if isOwner(userId) &&
+          isEmailVerifiedInToken() &&
+          isValidId(tokenId) &&
+          isValidDeviceToken(incoming(), userId, tokenId);
+        allow update: if isOwner(userId) &&
+          isEmailVerifiedInToken() &&
+          isValidId(tokenId) &&
+          resource != null &&
+          isValidDeviceToken(incoming(), userId, tokenId) &&
+          incoming().createdAt == existing().createdAt;
+        allow delete: if isOwner(userId) && isEmailVerifiedInToken() && isValidId(tokenId);
+      }
+
+      match /notificationPreferences/{prefId} {
+        allow get, list: if isOwner(userId) && isEmailVerifiedInToken();
+        allow create, update: if isOwner(userId) &&
+          isEmailVerifiedInToken() &&
+          prefId == 'default' &&
+          isValidNotificationPreferences(incoming());
+        allow delete: if false;
+      }
+
+      match /savedMatches/{matchId} {
+        allow get, list: if isOwner(userId) || isAdmin();
+        allow create, update: if isOwner(userId) &&
+          isActiveDriver() &&
+          isValidId(matchId) &&
+          incoming().keys().hasAll([
+            'operationId', 'driverUid', 'originWilaya', 'destinationWilaya',
+            'matchScore', 'routeType', 'agreedCashAmountDzd', 'weightKg', 'savedAt'
+          ]) &&
+          incoming().operationId == matchId &&
+          incoming().driverUid == userId &&
+          isOptionalString(incoming(), 'cargoTitle', 140) &&
+          incoming().originWilaya is string && incoming().originWilaya.size() >= 2 && incoming().originWilaya.size() <= 80 &&
+          incoming().destinationWilaya is string && incoming().destinationWilaya.size() >= 2 && incoming().destinationWilaya.size() <= 80 &&
+          incoming().matchScore is int && incoming().matchScore >= 0 && incoming().matchScore <= 100 &&
+          incoming().routeType in ['EXACT_RETURN', 'PARTIAL_ROUTE', 'EXACT_DIRECT', 'GENERAL_COMPATIBLE'] &&
+          incoming().agreedCashAmountDzd is number && incoming().agreedCashAmountDzd >= 0 &&
+          incoming().weightKg is number && incoming().weightKg >= 0 &&
+          incoming().savedAt is timestamp && incoming().savedAt <= request.time;
+        allow delete: if isOwner(userId) && isValidId(matchId);
+      }
+    }
+
+    // Backend-provisioned executive admin registry (CEO, CTO, CMO)
+    // Client writes are strictly forbidden; only an email-verified user can read their own admin record.
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) &&
+        isOwner(adminUid) &&
+        isEmailVerifiedInToken();
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    match /vehicles/{vehicleId} {
+      allow get: if isValidId(vehicleId) && (
+        isAdmin() ||
+        (isSignedIn() && resource.data.driverUid == request.auth.uid) ||
+        (isEmailVerifiedInToken() && resource.data.status == 'APPROVED')
+      );
+      allow list: if isAdmin() ||
+        (isSignedIn() && resource.data.driverUid == request.auth.uid) ||
+        (isEmailVerifiedInToken() && resource.data.status == 'APPROVED');
+      allow create: if isActiveDriver() &&
+        isValidId(vehicleId) &&
+        isValidVehicle(incoming()) &&
+        incoming().driverUid == request.auth.uid &&
+        incoming().status == 'PENDING';
+      allow update: if isSignedIn() &&
+        resource != null &&
+        isValidId(vehicleId) &&
+        isValidVehicle(incoming()) &&
+        incoming().driverUid == existing().driverUid &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'plateNumber',
+              'registrationInfo',
+              'vehicleCategory',
+              'vehicleType',
+              'brandModel',
+              'year',
+              'capacityKg',
+              'maxCapacityKg',
+              'availableCapacityKg',
+              'availabilityStatus',
+              'imageUrls',
+              'status',
+              'rejectionReason',
+              'reviewedByUid',
+              'reviewedAt',
+              'updatedAt'
+            ])
+          ) ||
+          (
+            isActiveDriver() &&
+            existing().driverUid == request.auth.uid &&
+            existing().status != 'SUSPENDED' &&
+            (
+              (
+                incoming().status == existing().status &&
+                incoming().diff(existing()).affectedKeys().hasOnly([
+                  'availableCapacityKg',
+                  'availabilityStatus',
+                  'updatedAt'
+                ])
+              ) ||
+              (
+                incoming().status == 'PENDING' &&
+                incoming().diff(existing()).affectedKeys().hasOnly([
+                  'plateNumber',
+                  'registrationInfo',
+                  'vehicleCategory',
+                  'vehicleType',
+                  'brandModel',
+                  'year',
+                  'capacityKg',
+                  'maxCapacityKg',
+                  'availableCapacityKg',
+                  'availabilityStatus',
+                  'imageUrls',
+                  'status',
+                  'updatedAt'
+                ])
+              )
+            )
+          )
+        );
+      allow delete: if isActiveDriver() &&
+        resource != null &&
+        isValidId(vehicleId) &&
+        resource.data.driverUid == request.auth.uid;
+    }
+
+    match /vehicleChangeRequests/{requestId} {
+      allow get: if isValidId(requestId) && (isAdmin() || (isSignedIn() && resource.data.driverUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.driverUid == request.auth.uid);
+      allow create: if isActiveDriver() &&
+        isValidId(requestId) &&
+        isValidVehicleChangeRequest(incoming()) &&
+        incoming().driverUid == request.auth.uid &&
+        incoming().status == 'PENDING';
+      allow update: if isAdmin() &&
+        resource != null &&
+        isValidId(requestId) &&
+        isValidVehicleChangeRequest(incoming()) &&
+        incoming().vehicleId == existing().vehicleId &&
+        incoming().driverUid == existing().driverUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().reviewedByUid == request.auth.uid &&
+        incoming().reviewedByRole == adminDoc().role &&
+        incoming().status in ['APPROVED', 'REJECTED'] &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'rejectionReason',
+          'reviewedByUid',
+          'reviewedByRole',
+          'reviewedAt',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /operations/{operationId} {
+      allow get: if isValidId(operationId) && (
+        isAdmin() || (
+          isSignedIn() && (
+            resource.data.get('customerUid', '') == request.auth.uid ||
+            resource.data.get('merchantUid', '') == request.auth.uid ||
+            resource.data.get('driverUid', '') == request.auth.uid ||
+            (resource.data.type == 'TRANSPORT_REQUEST' && resource.data.status == 'REQUESTED') ||
+            (isEmailVerifiedInToken() && resource.data.type == 'PUBLISHED_TRIP' && resource.data.status in ['PUBLISHED', 'ACTIVE'])
+          )
+        )
+      );
+      allow list: if isAdmin() || (
+        isSignedIn() && (
+          resource.data.get('customerUid', '') == request.auth.uid ||
+          resource.data.get('merchantUid', '') == request.auth.uid ||
+          resource.data.get('driverUid', '') == request.auth.uid ||
+          (resource.data.type == 'TRANSPORT_REQUEST' && resource.data.status == 'REQUESTED') ||
+          (isEmailVerifiedInToken() && resource.data.type == 'PUBLISHED_TRIP' && resource.data.status in ['PUBLISHED', 'ACTIVE'])
+        )
+      );
+      allow create: if isSignedIn() &&
+        isValidId(operationId) &&
+        isValidOperation(incoming()) &&
+        incoming().driverConfirmedCompletion == false &&
+        incoming().counterpartyConfirmedCompletion == false &&
+        incoming().hasProblemReport == false &&
+        (!('commissionStatus' in incoming()) || incoming().commissionStatus == 'NOT_APPLICABLE') &&
+        (
+          (
+            incoming().get('driverUid', '') == request.auth.uid &&
+            isActiveDriver() &&
+            (
+              (
+                incoming().type == 'PUBLISHED_TRIP' &&
+                incoming().status == 'PUBLISHED' &&
+                incoming().agreedCashAmountDzd == 0
+              ) ||
+              (
+                incoming().type == 'SHIPMENT' &&
+                incoming().status == 'ACCEPTED' &&
+                incoming().acceptedOfferId is string &&
+                (
+                  (
+                    exists(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)) &&
+                    get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.driverUid == request.auth.uid &&
+                    get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.offerDirection == 'OWNER_BOOKING_REQUEST'
+                  ) ||
+                  (
+                    existsAfter(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)) &&
+                    getAfter(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.driverUid == request.auth.uid &&
+                    getAfter(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.offerDirection == 'DRIVER_TO_CARGO' &&
+                    getAfter(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.status == 'ACCEPTED' &&
+                    incoming().agreedCashAmountDzd == getAfter(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.proposedPriceDzd
+                  )
+                )
+              )
+            )
+          ) ||
+          (
+            incoming().get('merchantUid', '') == request.auth.uid &&
+            isActiveMerchant() &&
+            (
+              (
+                incoming().type == 'TRANSPORT_REQUEST' &&
+                incoming().status == 'REQUESTED' &&
+                incoming().agreedCashAmountDzd > 0
+              ) ||
+              (
+                incoming().type == 'SHIPMENT' &&
+                incoming().status == 'ACCEPTED' &&
+                incoming().acceptedOfferId is string &&
+                exists(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)) &&
+                get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.ownerUid == request.auth.uid &&
+                get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.offerDirection == 'DRIVER_TO_CARGO' &&
+                get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.status == 'PENDING' &&
+                incoming().driverUid == get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.driverUid &&
+                incoming().agreedCashAmountDzd == get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.proposedPriceDzd
+              )
+            )
+          ) ||
+          (
+            incoming().get('customerUid', '') == request.auth.uid &&
+            isActiveCustomer() &&
+            (
+              (
+                incoming().type == 'TRANSPORT_REQUEST' &&
+                incoming().status == 'REQUESTED' &&
+                incoming().agreedCashAmountDzd > 0
+              ) ||
+              (
+                incoming().type == 'SHIPMENT' &&
+                incoming().status == 'ACCEPTED' &&
+                incoming().acceptedOfferId is string &&
+                exists(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)) &&
+                get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.ownerUid == request.auth.uid &&
+                get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.offerDirection == 'DRIVER_TO_CARGO' &&
+                get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.status == 'PENDING' &&
+                incoming().driverUid == get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.driverUid &&
+                incoming().agreedCashAmountDzd == get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.proposedPriceDzd
+              )
+            )
+          )
+        );
+      allow update: if resource != null &&
+        isSignedIn() &&
+        isValidId(operationId) &&
+        incoming().type == existing().type &&
+        incoming().createdAt == existing().createdAt &&
+        isValidOperation(incoming()) &&
+        (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status',
+              'hasProblemReport',
+              'adminInvestigationNotes',
+              'cancellationReason',
+              'updatedAt'
+            ])
+          ) ||
+          (
+            existing().get('driverUid', '') == request.auth.uid &&
+            incoming().get('driverUid', '') == existing().get('driverUid', '') &&
+            incoming().agreedCashAmountDzd == existing().agreedCashAmountDzd &&
+            incoming().counterpartyConfirmedCompletion == existing().counterpartyConfirmedCompletion &&
+            isActiveDriver() &&
+            (
+              (
+                existing().type == 'PUBLISHED_TRIP' &&
+                existing().status != 'COMPLETED' &&
+                existing().status != 'CANCELLED' &&
+                incoming().status in ['PUBLISHED', 'ACTIVE', 'COMPLETED', 'CANCELLED'] &&
+                incoming().diff(existing()).affectedKeys().hasOnly([
+                  'vehicleId', 'vehicleCategory', 'vehiclePlate',
+                  'originWilaya', 'originCity', 'pickupAddress', 'pickupLatitude', 'pickupLongitude',
+                  'destinationWilaya', 'destinationCity', 'deliveryAddress', 'destinationLatitude', 'destinationLongitude',
+                  'estimatedDistanceKm', 'estimatedDurationMinutes', 'encodedPolyline',
+                  'departureDateMillis', 'returnDateMillis',
+                  'availableCapacityKg', 'notes', 'status', 'cancellationReason', 'updatedAt', 'completedAt'
+                ])
+              ) ||
+              (
+                existing().type == 'SHIPMENT' &&
+                existing().status in ['ACCEPTED', 'ACTIVE', 'COMPLETED'] &&
+                incoming().status in ['ACCEPTED', 'ACTIVE', 'COMPLETED', 'CANCELLED'] &&
+                (
+                  incoming().driverConfirmedCompletion == existing().driverConfirmedCompletion ||
+                  incoming().driverConfirmedCompletion == true
+                ) &&
+                incoming().diff(existing()).affectedKeys().hasOnly([
+                  'status', 'driverConfirmedCompletion', 'hasProblemReport', 'problemReportNote',
+                  'cancellationReason', 'completedAt', 'updatedAt'
+                ])
+              )
+            )
+          ) ||
+          (
+            isActiveDriver() &&
+            existing().type == 'TRANSPORT_REQUEST' &&
+            existing().status == 'REQUESTED' &&
+            existing().get('acceptedOfferId', '') == '' &&
+            incoming().status == 'ACCEPTED' &&
+            incoming().driverUid == request.auth.uid &&
+            incoming().acceptedOfferId == (operationId + '_' + request.auth.uid) &&
+            incoming().agreedCashAmountDzd == existing().agreedCashAmountDzd &&
+            incoming().driverConfirmedCompletion == false &&
+            incoming().counterpartyConfirmedCompletion == false &&
+            incoming().vehicleId is string &&
+            exists(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)) &&
+            get(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)).data.driverUid == request.auth.uid &&
+            get(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)).data.status == 'APPROVED' &&
+            get(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)).data.get('availabilityStatus', 'AVAILABLE') == 'AVAILABLE' &&
+            (
+              !('weightKg' in existing()) ||
+              existing().weightKg == null ||
+              existing().weightKg <= 0 ||
+              get(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)).data.get('availableCapacityKg', get(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)).data.capacityKg) >= existing().weightKg
+            ) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'acceptedOfferId', 'driverUid', 'driverName', 'vehicleId', 'updatedAt'
+            ])
+          ) ||
+          (
+            existing().get('merchantUid', '') == request.auth.uid &&
+            incoming().get('merchantUid', '') == existing().get('merchantUid', '') &&
+            incoming().driverConfirmedCompletion == existing().driverConfirmedCompletion &&
+            isActiveMerchant() &&
+            (
+              (
+                existing().type == 'TRANSPORT_REQUEST' &&
+                existing().status == 'REQUESTED' &&
+                incoming().counterpartyConfirmedCompletion == false &&
+                (
+                  (
+                    incoming().status == 'REQUESTED' &&
+                    incoming().agreedCashAmountDzd > 0 &&
+                    incoming().diff(existing()).affectedKeys().hasOnly([
+                      'cargoTitle', 'cargoDescription', 'cargoCategory',
+                      'originWilaya', 'originCity', 'pickupAddress',
+                      'pickupLatitude', 'pickupLongitude',
+                      'destinationWilaya', 'destinationCity', 'deliveryAddress',
+                      'destinationLatitude', 'destinationLongitude',
+                      'estimatedDistanceKm', 'estimatedDurationMinutes', 'encodedPolyline',
+                      'weightKg', 'cargoLengthCm', 'cargoWidthCm', 'cargoHeightCm',
+                      'packageCount', 'requiredVehicleCategory',
+                      'preferredDateMillis', 'deliveryDeadlineMillis',
+                      'agreedCashAmountDzd', 'specialInstructions', 'notes',
+                      'cargoImageUrls', 'updatedAt'
+                    ])
+                  ) ||
+                  (
+                    incoming().status == 'ACCEPTED' &&
+                    existing().get('acceptedOfferId', '') == '' &&
+                    incoming().acceptedOfferId is string &&
+                    exists(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)) &&
+                    get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.operationId == operationId &&
+                    get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.status == 'PENDING' &&
+                    incoming().diff(existing()).affectedKeys().hasOnly([
+                      'status', 'acceptedOfferId', 'driverUid', 'driverName', 'vehicleId',
+                      'agreedCashAmountDzd', 'updatedAt'
+                    ])
+                  ) ||
+                  (
+                    incoming().status == 'CANCELLED' &&
+                    incoming().diff(existing()).affectedKeys().hasOnly([
+                      'status', 'cancellationReason', 'updatedAt'
+                    ])
+                  )
+                )
+              ) ||
+              (
+                existing().type == 'SHIPMENT' &&
+                existing().status in ['ACCEPTED', 'ACTIVE', 'COMPLETED'] &&
+                incoming().driverUid == existing().driverUid &&
+                incoming().agreedCashAmountDzd == existing().agreedCashAmountDzd &&
+                (
+                  incoming().counterpartyConfirmedCompletion == existing().counterpartyConfirmedCompletion ||
+                  incoming().counterpartyConfirmedCompletion == true
+                ) &&
+                (
+                  (
+                    existing().status == 'ACCEPTED' &&
+                    incoming().status == 'CANCELLED' &&
+                    incoming().diff(existing()).affectedKeys().hasOnly([
+                      'status', 'cancellationReason', 'updatedAt'
+                    ])
+                  ) ||
+                  (
+                    incoming().status == existing().status &&
+                    incoming().diff(existing()).affectedKeys().hasOnly([
+                      'counterpartyConfirmedCompletion', 'hasProblemReport', 'problemReportNote',
+                      'completedAt', 'updatedAt'
+                    ])
+                  ) ||
+                  (
+                    existing().status == 'ACTIVE' &&
+                    incoming().status == 'COMPLETED' &&
+                    existing().driverConfirmedCompletion == true &&
+                    incoming().counterpartyConfirmedCompletion == true &&
+                    incoming().diff(existing()).affectedKeys().hasOnly([
+                      'status', 'counterpartyConfirmedCompletion', 'completedAt', 'updatedAt'
+                    ])
+                  )
+                )
+              )
+            )
+          ) ||
+          (
+            existing().get('customerUid', '') == request.auth.uid &&
+            incoming().get('customerUid', '') == existing().get('customerUid', '') &&
+            incoming().driverConfirmedCompletion == existing().driverConfirmedCompletion &&
+            isActiveCustomer() &&
+            (
+              (
+                existing().type == 'TRANSPORT_REQUEST' &&
+                existing().status == 'REQUESTED' &&
+                incoming().counterpartyConfirmedCompletion == false &&
+                (
+                  (
+                    incoming().status == 'REQUESTED' &&
+                    incoming().agreedCashAmountDzd > 0 &&
+                    incoming().diff(existing()).affectedKeys().hasOnly([
+                      'cargoTitle', 'cargoDescription', 'cargoCategory',
+                      'originWilaya', 'originCity', 'pickupAddress',
+                      'pickupLatitude', 'pickupLongitude',
+                      'destinationWilaya', 'destinationCity', 'deliveryAddress',
+                      'destinationLatitude', 'destinationLongitude',
+                      'estimatedDistanceKm', 'estimatedDurationMinutes', 'encodedPolyline',
+                      'weightKg', 'cargoLengthCm', 'cargoWidthCm', 'cargoHeightCm',
+                      'packageCount', 'requiredVehicleCategory',
+                      'preferredDateMillis', 'deliveryDeadlineMillis',
+                      'agreedCashAmountDzd', 'specialInstructions', 'notes',
+                      'cargoImageUrls', 'updatedAt'
+                    ])
+                  ) ||
+                  (
+                    incoming().status == 'ACCEPTED' &&
+                    existing().get('acceptedOfferId', '') == '' &&
+                    incoming().acceptedOfferId is string &&
+                    exists(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)) &&
+                    get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.operationId == operationId &&
+                    get(/databases/$(database)/documents/cargoOffers/$(incoming().acceptedOfferId)).data.status == 'PENDING' &&
+                    incoming().diff(existing()).affectedKeys().hasOnly([
+                      'status', 'acceptedOfferId', 'driverUid', 'driverName', 'vehicleId',
+                      'agreedCashAmountDzd', 'updatedAt'
+                    ])
+                  ) ||
+                  (
+                    incoming().status == 'CANCELLED' &&
+                    incoming().diff(existing()).affectedKeys().hasOnly([
+                      'status', 'cancellationReason', 'updatedAt'
+                    ])
+                  )
+                )
+              ) ||
+              (
+                existing().type == 'SHIPMENT' &&
+                existing().status in ['ACCEPTED', 'ACTIVE', 'COMPLETED'] &&
+                incoming().driverUid == existing().driverUid &&
+                incoming().agreedCashAmountDzd == existing().agreedCashAmountDzd &&
+                (
+                  incoming().counterpartyConfirmedCompletion == existing().counterpartyConfirmedCompletion ||
+                  incoming().counterpartyConfirmedCompletion == true
+                ) &&
+                (
+                  (
+                    existing().status == 'ACCEPTED' &&
+                    incoming().status == 'CANCELLED' &&
+                    incoming().diff(existing()).affectedKeys().hasOnly([
+                      'status', 'cancellationReason', 'updatedAt'
+                    ])
+                  ) ||
+                  (
+                    incoming().status == existing().status &&
+                    incoming().diff(existing()).affectedKeys().hasOnly([
+                      'counterpartyConfirmedCompletion', 'hasProblemReport', 'problemReportNote',
+                      'completedAt', 'updatedAt'
+                    ])
+                  ) ||
+                  (
+                    existing().status == 'ACTIVE' &&
+                    incoming().status == 'COMPLETED' &&
+                    existing().driverConfirmedCompletion == true &&
+                    incoming().counterpartyConfirmedCompletion == true &&
+                    incoming().diff(existing()).affectedKeys().hasOnly([
+                      'status', 'counterpartyConfirmedCompletion', 'completedAt', 'updatedAt'
+                    ])
+                  )
+                )
+              )
+            )
+          )
+        );
+      allow delete: if resource != null &&
+        isValidId(operationId) &&
+        resource.data.type == 'TRANSPORT_REQUEST' &&
+        resource.data.status in ['REQUESTED', 'CANCELLED'] &&
+        (
+          (isActiveMerchant() && resource.data.get('merchantUid', '') == request.auth.uid) ||
+          (isActiveCustomer() && resource.data.get('customerUid', '') == request.auth.uid)
+        );
+    }
+
+    match /commissionRecords/{recordId} {
+      allow get: if isValidId(recordId) && (isAdmin() || (isSignedIn() && resource.data.payerUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.payerUid == request.auth.uid);
+      allow create: if false;
+      allow update: if isAdmin() &&
+        resource != null &&
+        isValidId(recordId) &&
+        isValidCommissionRecord(incoming()) &&
+        existing().confirmedByBothParties == true &&
+        incoming().operationId == existing().operationId &&
+        incoming().payerUid == existing().payerUid &&
+        incoming().payerRole == existing().payerRole &&
+        incoming().billingMonth == existing().billingMonth &&
+        incoming().grossCashAmountDzd == existing().grossCashAmountDzd &&
+        incoming().commissionRate == existing().commissionRate &&
+        incoming().commissionAmountDzd == existing().commissionAmountDzd &&
+        incoming().confirmedByBothParties == existing().confirmedByBothParties &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().recordedByAdminUid == request.auth.uid &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'paymentStatus',
+          'collectedAt',
+          'recordedByAdminUid',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /complaints/{complaintId} {
+      allow get: if isValidId(complaintId) && (isAdmin() || (isSignedIn() && resource.data.reporterUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.reporterUid == request.auth.uid);
+      allow create: if isSignedIn() &&
+        isValidId(complaintId) &&
+        isValidComplaint(incoming()) &&
+        incoming().reporterUid == request.auth.uid &&
+        incoming().status == 'NEW';
+      allow update: if isAdmin() &&
+        resource != null &&
+        isValidId(complaintId) &&
+        isValidComplaint(incoming()) &&
+        incoming().reporterUid == existing().reporterUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().handledByUid == request.auth.uid &&
+        incoming().handledByRole == adminDoc().role &&
+        incoming().status in ['UNDER_REVIEW', 'RESOLVED', 'REJECTED'] &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'adminResponse',
+          'decisionNote',
+          'handledByUid',
+          'handledByRole',
+          'handledAt',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /supportTickets/{ticketId} {
+      allow get: if isValidId(ticketId) && (isAdmin() || (isSignedIn() && resource.data.userUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userUid == request.auth.uid);
+      allow create: if isSignedIn() &&
+        isValidId(ticketId) &&
+        isValidSupportTicket(incoming()) &&
+        incoming().userUid == request.auth.uid &&
+        incoming().status == 'OPEN';
+      allow update: if isAdmin() &&
+        resource != null &&
+        isValidId(ticketId) &&
+        isValidSupportTicket(incoming()) &&
+        incoming().userUid == existing().userUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().assignedAdminUid == request.auth.uid &&
+        incoming().assignedAdminRole == adminDoc().role &&
+        incoming().status in ['OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'] &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'adminReply',
+          'assignedAdminUid',
+          'assignedAdminRole',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Immutable executive audit trail: append-only for active verified admins; never editable or deletable
+    match /adminActivityLogs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(logId) &&
+        isValidAdminActivityLog(incoming()) &&
+        incoming().adminUid == request.auth.uid &&
+        incoming().adminRole == adminDoc().role;
+      allow update, delete: if false;
+    }
+
+    match /systemHealth/{serviceId} {
+      allow get, list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /systemEvents/{eventId} {
+      allow get, list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /backups/{backupId} {
+      allow get, list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /backupJobs/{jobId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(jobId) &&
+        isValidBackupJob(incoming()) &&
+        incoming().requestedByUid == request.auth.uid &&
+        incoming().requestedByRole == adminDoc().role;
+      allow update, delete: if false;
+    }
+
+    match /adminNotifications/{notificationId} {
+      allow get, list: if isAdmin();
+      allow update: if isAdmin() &&
+        resource != null &&
+        isValidId(notificationId) &&
+        isValidAdminNotification(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+      allow create, delete: if false;
+    }
+
+    function isValidCargoOffer(data) {
+      return data.operationId is string && data.operationId.size() >= 1 && data.operationId.size() <= 128 &&
+        data.driverUid is string && data.driverUid.size() >= 1 && data.driverUid.size() <= 128 &&
+        isOptionalString(data, 'driverName', 100) &&
+        data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+        isOptionalString(data, 'ownerName', 100) &&
+        (!('ownerRole' in data) || data.ownerRole == null || data.ownerRole in ['MERCHANT', 'CUSTOMER']) &&
+        data.vehicleId is string && data.vehicleId.size() >= 1 && data.vehicleId.size() <= 128 &&
+        isOptionalString(data, 'vehicleSummary', 160) &&
+        data.originWilaya is string && data.originWilaya.size() >= 2 && data.originWilaya.size() <= 80 &&
+        data.destinationWilaya is string && data.destinationWilaya.size() >= 2 && data.destinationWilaya.size() <= 80 &&
+        isOptionalString(data, 'cargoDescription', 500) &&
+        data.proposedPriceDzd is number && data.proposedPriceDzd > 0 &&
+        data.offerDirection in ['DRIVER_TO_CARGO', 'OWNER_BOOKING_REQUEST'] &&
+        data.status in ['PENDING', 'ACCEPTED', 'REJECTED', 'WITHDRAWN'] &&
+        data.isReturnMatch is bool &&
+        isOptionalString(data, 'message', 500) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /cargoOffers/{offerId} {
+      allow get: if isValidId(offerId) && (
+        isAdmin() || (
+          isSignedIn() && (
+            resource.data.driverUid == request.auth.uid ||
+            resource.data.ownerUid == request.auth.uid
+          )
+        )
+      );
+      allow list: if isAdmin() || (
+        isSignedIn() && (
+          resource.data.driverUid == request.auth.uid ||
+          resource.data.ownerUid == request.auth.uid
+        )
+      );
+      allow create: if isValidId(offerId) &&
+        isValidCargoOffer(incoming()) &&
+        (
+          (
+            isActiveDriver() &&
+            incoming().offerDirection == 'DRIVER_TO_CARGO' &&
+            incoming().driverUid == request.auth.uid &&
+            offerId == (incoming().operationId + '_' + request.auth.uid) &&
+            exists(/databases/$(database)/documents/operations/$(incoming().operationId)) &&
+            get(/databases/$(database)/documents/operations/$(incoming().operationId)).data.type == 'TRANSPORT_REQUEST' &&
+            get(/databases/$(database)/documents/operations/$(incoming().operationId)).data.status == 'REQUESTED' &&
+            (
+              incoming().status == 'PENDING' ||
+              (
+                incoming().status == 'ACCEPTED' &&
+                get(/databases/$(database)/documents/operations/$(incoming().operationId)).data.get('acceptedOfferId', '') == '' &&
+                incoming().proposedPriceDzd == get(/databases/$(database)/documents/operations/$(incoming().operationId)).data.agreedCashAmountDzd &&
+                exists(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)) &&
+                get(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)).data.driverUid == request.auth.uid &&
+                get(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)).data.status == 'APPROVED' &&
+                get(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)).data.get('availabilityStatus', 'AVAILABLE') == 'AVAILABLE' &&
+                (
+                  !('weightKg' in get(/databases/$(database)/documents/operations/$(incoming().operationId)).data) ||
+                  get(/databases/$(database)/documents/operations/$(incoming().operationId)).data.weightKg == null ||
+                  get(/databases/$(database)/documents/operations/$(incoming().operationId)).data.weightKg <= 0 ||
+                  get(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)).data.get('availableCapacityKg', get(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)).data.capacityKg) >= get(/databases/$(database)/documents/operations/$(incoming().operationId)).data.weightKg
+                )
+              )
+            )
+          ) ||
+          (
+            isEmailVerifiedInToken() &&
+            incoming().status == 'PENDING' &&
+            incoming().offerDirection == 'OWNER_BOOKING_REQUEST' &&
+            incoming().ownerUid == request.auth.uid
+          )
+        );
+      allow update: if resource != null &&
+        isValidId(offerId) &&
+        isValidCargoOffer(incoming()) &&
+        incoming().operationId == existing().operationId &&
+        incoming().driverUid == existing().driverUid &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().offerDirection == existing().offerDirection &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          (
+            isActiveDriver() &&
+            existing().driverUid == request.auth.uid &&
+            (
+              (
+                existing().offerDirection == 'DRIVER_TO_CARGO' &&
+                existing().status in ['PENDING', 'WITHDRAWN'] &&
+                (
+                  (
+                    incoming().status in ['PENDING', 'WITHDRAWN'] &&
+                    incoming().diff(existing()).affectedKeys().hasOnly([
+                      'vehicleId', 'vehicleSummary', 'proposedPriceDzd', 'message', 'status', 'updatedAt'
+                    ])
+                  ) ||
+                  (
+                    incoming().status == 'ACCEPTED' &&
+                    get(/databases/$(database)/documents/operations/$(existing().operationId)).data.status == 'REQUESTED' &&
+                    get(/databases/$(database)/documents/operations/$(existing().operationId)).data.get('acceptedOfferId', '') == '' &&
+                    incoming().proposedPriceDzd == get(/databases/$(database)/documents/operations/$(existing().operationId)).data.agreedCashAmountDzd &&
+                    exists(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)) &&
+                    get(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)).data.driverUid == request.auth.uid &&
+                    get(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)).data.status == 'APPROVED' &&
+                    get(/databases/$(database)/documents/vehicles/$(incoming().vehicleId)).data.get('availabilityStatus', 'AVAILABLE') == 'AVAILABLE'
+                  )
+                )
+              ) ||
+              (
+                existing().offerDirection == 'OWNER_BOOKING_REQUEST' &&
+                existing().status == 'PENDING' &&
+                incoming().status in ['ACCEPTED', 'REJECTED'] &&
+                incoming().diff(existing()).affectedKeys().hasOnly([
+                  'status', 'updatedAt'
+                ])
+              )
+            )
+          ) ||
+          (
+            isEmailVerifiedInToken() &&
+            existing().ownerUid == request.auth.uid &&
+            (
+              (
+                existing().offerDirection == 'DRIVER_TO_CARGO' &&
+                existing().status == 'PENDING' &&
+                incoming().status in ['ACCEPTED', 'REJECTED'] &&
+                incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+                (
+                  incoming().status != 'ACCEPTED' ||
+                  get(/databases/$(database)/documents/operations/$(existing().operationId)).data.status == 'REQUESTED'
+                )
+              ) ||
+              (
+                existing().offerDirection == 'OWNER_BOOKING_REQUEST' &&
+                (
+                  (
+                    existing().status == 'PENDING' &&
+                    incoming().status == 'WITHDRAWN' &&
+                    incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+                  ) ||
+                  (
+                    existing().status in ['REJECTED', 'WITHDRAWN'] &&
+                    incoming().status == 'PENDING'
+                  )
+                )
+              )
+            )
+          )
+        );
+      allow delete: if false;
+    }
+
+    function isValidDriverReview(data) {
+      return data.operationId is string && data.operationId.size() >= 1 && data.operationId.size() <= 128 &&
+        data.targetUid is string && data.targetUid.size() >= 1 && data.targetUid.size() <= 128 &&
+        data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
+        isOptionalString(data, 'authorName', 100) &&
+        (!('authorRole' in data) || data.authorRole == null || data.authorRole in ['MERCHANT', 'CUSTOMER']) &&
+        data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+        isOptionalString(data, 'comment', 1000) &&
+        data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (isAdmin() || isEmailVerifiedInToken());
+      allow list: if isAdmin() || isEmailVerifiedInToken();
+      allow create: if isEmailVerifiedInToken() &&
+        isValidId(reviewId) &&
+        isValidDriverReview(incoming()) &&
+        reviewId == (incoming().operationId + '_' + request.auth.uid) &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().targetUid != request.auth.uid &&
+        exists(/databases/$(database)/documents/operations/$(incoming().operationId)) &&
+        get(/databases/$(database)/documents/operations/$(incoming().operationId)).data.type == 'SHIPMENT' &&
+        get(/databases/$(database)/documents/operations/$(incoming().operationId)).data.status == 'COMPLETED' &&
+        get(/databases/$(database)/documents/operations/$(incoming().operationId)).data.driverConfirmedCompletion == true &&
+        get(/databases/$(database)/documents/operations/$(incoming().operationId)).data.counterpartyConfirmedCompletion == true &&
+        (
+          get(/databases/$(database)/documents/operations/$(incoming().operationId)).data.merchantUid == request.auth.uid ||
+          get(/databases/$(database)/documents/operations/$(incoming().operationId)).data.customerUid == request.auth.uid
+        ) &&
+        get(/databases/$(database)/documents/operations/$(incoming().operationId)).data.driverUid == incoming().targetUid;
+      allow update, delete: if false;
+    }
+
+    function isActiveStandardUser() {
+      return isEmailVerifiedInToken() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        userDoc().accountStatus == 'ACTIVE' &&
+        userDoc().accountType in ['DRIVER', 'MERCHANT', 'CUSTOMER'];
+    }
+
+    function isValidUnreadMap(data) {
+      return !('unreadCounts' in data) || (
+        data.unreadCounts is map &&
+        data.unreadCounts.keys().hasOnly(data.participantUids) &&
+        (!(data.driverUid in data.unreadCounts) || (data.unreadCounts[data.driverUid] is int && data.unreadCounts[data.driverUid] >= 0)) &&
+        (!(data.ownerUid in data.unreadCounts) || (data.unreadCounts[data.ownerUid] is int && data.unreadCounts[data.ownerUid] >= 0))
+      );
+    }
+
+    function isValidLastReadMap(data) {
+      return !('participantLastReadAt' in data) || (
+        data.participantLastReadAt is map &&
+        data.participantLastReadAt.keys().hasOnly(data.participantUids) &&
+        (!(data.driverUid in data.participantLastReadAt) || data.participantLastReadAt[data.driverUid] == null || (data.participantLastReadAt[data.driverUid] is timestamp && data.participantLastReadAt[data.driverUid] <= request.time)) &&
+        (!(data.ownerUid in data.participantLastReadAt) || data.participantLastReadAt[data.ownerUid] == null || (data.participantLastReadAt[data.ownerUid] is timestamp && data.participantLastReadAt[data.ownerUid] <= request.time))
+      );
+    }
+
+    function isValidConversation(data) {
+      return data.participantUids is list &&
+        data.participantUids.size() == 2 &&
+        data.participantUids[0] is string &&
+        data.participantUids[1] is string &&
+        data.participantUids[0] != data.participantUids[1] &&
+        data.driverUid is string && data.driverUid in data.participantUids &&
+        data.ownerUid is string && data.ownerUid in data.participantUids &&
+        isOptionalString(data, 'driverName', 100) &&
+        isOptionalString(data, 'ownerName', 100) &&
+        (!('ownerRole' in data) || data.ownerRole in ['MERCHANT', 'CUSTOMER']) &&
+        isOptionalString(data, 'operationId', 128) &&
+        isOptionalString(data, 'routeSummary', 160) &&
+        (!('contextType' in data) || data.contextType in ['CARGO_REQUEST', 'BOOKING', 'OFFER', 'SHIPMENT', 'GENERAL']) &&
+        isOptionalString(data, 'contextTitle', 160) &&
+        (!('status' in data) || data.status in ['OPEN', 'ARCHIVED']) &&
+        isOptionalString(data, 'lastMessageText', 1000) &&
+        isOptionalString(data, 'lastMessageId', 128) &&
+        isOptionalString(data, 'lastSenderUid', 128) &&
+        isValidUnreadMap(data) &&
+        isValidLastReadMap(data) &&
+        (!('lastMessageAt' in data) || data.lastMessageAt == null || (data.lastMessageAt is timestamp && data.lastMessageAt <= request.time)) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function otherParticipantUid(data) {
+      return data.driverUid == request.auth.uid ? data.ownerUid : data.driverUid;
+    }
+
+    function existingUnread(uid) {
+      return ('unreadCounts' in existing() && uid in existing().unreadCounts) ? existing().unreadCounts[uid] : 0;
+    }
+
+    function incomingUnread(uid) {
+      return ('unreadCounts' in incoming() && uid in incoming().unreadCounts) ? incoming().unreadCounts[uid] : 0;
+    }
+
+    function isValidChatMessage(data) {
+      return data.senderUid is string && data.senderUid.size() >= 1 && data.senderUid.size() <= 128 &&
+        isOptionalString(data, 'senderName', 100) &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 1000 &&
+        isOptionalString(data, 'clientMessageId', 128) &&
+        (!('status' in data) || data.status in ['SENT', 'READ']) &&
+        (!('readBy' in data) || (
+          data.readBy is list &&
+          data.readBy.size() <= 2 &&
+          (data.readBy.size() == 0 || data.readBy[0] is string)
+        )) &&
+        data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isConversationParticipant(conversationId) {
+      return isEmailVerifiedInToken() &&
+        exists(/databases/$(database)/documents/conversations/$(conversationId)) &&
+        request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantUids;
+    }
+
+    function isValidConversationMutation(oldData, newData) {
+      let uid = request.auth.uid;
+      let otherUid = oldData.driverUid == uid ? oldData.ownerUid : oldData.driverUid;
+      let changed = newData.diff(oldData).affectedKeys();
+      let newSelfUnread = ('unreadCounts' in newData && uid in newData.unreadCounts) ? newData.unreadCounts[uid] : 0;
+      let newOtherUnread = ('unreadCounts' in newData && otherUid in newData.unreadCounts) ? newData.unreadCounts[otherUid] : 0;
+      let oldOtherUnread = ('unreadCounts' in oldData && otherUid in oldData.unreadCounts) ? oldData.unreadCounts[otherUid] : 0;
+      return isValidConversation(newData) &&
+        uid in oldData.participantUids &&
+        newData.participantUids == oldData.participantUids &&
+        newData.driverUid == oldData.driverUid &&
+        newData.ownerUid == oldData.ownerUid &&
+        newData.createdAt == oldData.createdAt &&
+        (
+          (
+            changed.hasOnly([
+              'lastMessageText', 'lastMessageId', 'lastSenderUid', 'lastMessageAt',
+              'updatedAt', 'unreadCounts', 'participantLastReadAt', 'status'
+            ]) &&
+            newData.lastSenderUid == uid &&
+            newSelfUnread == 0 &&
+            (!('unreadCounts' in newData) || newOtherUnread == oldOtherUnread + 1 || newOtherUnread == oldOtherUnread)
+          ) || (
+            changed.hasOnly([
+              'unreadCounts', 'participantLastReadAt', 'updatedAt'
+            ]) &&
+            newSelfUnread == 0 &&
+            newOtherUnread == oldOtherUnread &&
+            (
+              !('participantLastReadAt' in oldData) ||
+              !(otherUid in oldData.participantLastReadAt) ||
+              newData.participantLastReadAt[otherUid] == oldData.participantLastReadAt[otherUid]
+            )
+          ) || (
+            changed.hasOnly([
+              'status', 'contextType', 'contextTitle', 'operationId', 'routeSummary', 'updatedAt'
+            ])
+          )
+        );
+    }
+
+    match /conversations/{conversationId} {
+      allow get: if isValidId(conversationId) && (
+        isAdmin() || (isEmailVerifiedInToken() && request.auth.uid in resource.data.participantUids)
+      );
+      allow list: if isAdmin() || (isEmailVerifiedInToken() && request.auth.uid in resource.data.participantUids);
+      allow create: if isActiveStandardUser() &&
+        isValidId(conversationId) &&
+        isValidConversation(incoming()) &&
+        request.auth.uid in incoming().participantUids &&
+        incoming().lastSenderUid == request.auth.uid &&
+        exists(/databases/$(database)/documents/users/$(incoming().driverUid)) &&
+        exists(/databases/$(database)/documents/users/$(incoming().ownerUid)) &&
+        get(/databases/$(database)/documents/users/$(incoming().driverUid)).data.accountType == 'DRIVER' &&
+        get(/databases/$(database)/documents/users/$(incoming().ownerUid)).data.accountType in ['MERCHANT', 'CUSTOMER'] &&
+        (!('unreadCounts' in incoming()) || (
+          incomingUnread(incoming().driverUid) == 0 &&
+          incomingUnread(incoming().ownerUid) == 0
+        ));
+      allow update: if isActiveStandardUser() &&
+        resource != null &&
+        isValidId(conversationId) &&
+        isValidConversationMutation(existing(), incoming());
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        allow get, list: if isAdmin() || isConversationParticipant(conversationId);
+        allow create: if isActiveStandardUser() &&
+          isValidId(messageId) &&
+          isConversationParticipant(conversationId) &&
+          isValidChatMessage(incoming()) &&
+          incoming().senderUid == request.auth.uid &&
+          (!('status' in incoming()) || incoming().status == 'SENT') &&
+          (!('readBy' in incoming()) || (
+            incoming().readBy.size() <= 1 &&
+            (incoming().readBy.size() == 0 || incoming().readBy[0] == request.auth.uid)
+          ));
+        allow update: if isActiveStandardUser() &&
+          resource != null &&
+          isValidId(messageId) &&
+          isConversationParticipant(conversationId) &&
+          isValidChatMessage(incoming()) &&
+          request.auth.uid != existing().senderUid &&
+          incoming().senderUid == existing().senderUid &&
+          incoming().text == existing().text &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['readBy', 'status']) &&
+          incoming().status == 'READ' &&
+          request.auth.uid in incoming().readBy;
+        allow delete: if false;
+      }
+    }
+
+    function isValidDriverPublicProfile(data) {
+      return data.driverUid is string && data.driverUid.size() >= 1 && data.driverUid.size() <= 128 &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100 &&
+        isOptionalString(data, 'photoUrl', 1000) &&
+        data.availabilityStatus in ['AVAILABLE', 'ON_TRIP', 'UNAVAILABLE'] &&
+        data.verified is bool &&
+        data.rating is number && data.rating >= 0 && data.rating <= 5 &&
+        data.ratingsCount is int && data.ratingsCount >= 0 &&
+        data.completedOperationsCount is int && data.completedOperationsCount >= 0 &&
+        isOptionalLatitude(data, 'currentLatitude') &&
+        isOptionalLongitude(data, 'currentLongitude') &&
+        isOptionalString(data, 'currentLocationLabel', 140) &&
+        (!('locationSharingEnabled' in data) || data.locationSharingEnabled is bool) &&
+        (!('locationUpdatedAt' in data) || data.locationUpdatedAt == null || (data.locationUpdatedAt is timestamp && data.locationUpdatedAt <= request.time)) &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /driverProfiles/{driverUid} {
+      allow get: if isValidId(driverUid) && (isAdmin() || isEmailVerifiedInToken());
+      allow list: if isAdmin() || isEmailVerifiedInToken();
+      allow create: if isActiveDriver() &&
+        isOwner(driverUid) &&
+        isValidId(driverUid) &&
+        isValidDriverPublicProfile(incoming()) &&
+        incoming().driverUid == request.auth.uid &&
+        incoming().rating == 0 &&
+        incoming().ratingsCount == 0 &&
+        incoming().completedOperationsCount == 0;
+      allow update: if isActiveDriver() &&
+        isOwner(driverUid) &&
+        isValidId(driverUid) &&
+        isValidDriverPublicProfile(incoming()) &&
+        incoming().driverUid == existing().driverUid &&
+        incoming().rating == existing().rating &&
+        incoming().ratingsCount == existing().ratingsCount &&
+        incoming().completedOperationsCount == existing().completedOperationsCount;
+      allow delete: if false;
+    }
+
+    match /notificationDeliveryRecords/{recordId} {
+      allow get, list: if isValidId(recordId) && (
+        isAdmin() || (isEmailVerifiedInToken() && resource.data.userId == request.auth.uid)
+      );
+      allow create, update, delete: if false;
+    }
+
+    match /notificationIdempotency/{eventId} {
+      allow read, write: if false;
+    }
+  }
+}

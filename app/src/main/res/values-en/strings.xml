@@ -1,0 +1,977 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LOADX</string>
+    <string name="app_slogan">Move smart. Earn more.</string>
+    <string name="brand_badge_dz">Algeria 🇩🇿</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">Move smart. Earn more.</string>
+    <string name="splash_subtitle">Smart Algerian logistics connecting shippers and carriers across 58 wilayas</string>
+    <string name="splash_loading">Preparing workspace…</string>
+
+    <!-- Onboarding Common -->
+    <string name="action_skip">Skip</string>
+    <string name="action_next">Next</string>
+    <string name="action_back">Back</string>
+    <string name="action_get_started">Get Started</string>
+    <string name="onboarding_step_format">Step %1$d of %2$d</string>
+
+    <!-- Onboarding Screen 1 -->
+    <string name="onboarding_1_badge">Smart Dispatch</string>
+    <string name="onboarding_1_title">Book freight or find return loads in seconds</string>
+    <string name="onboarding_1_desc">Match cargo with verified carriers along active routes to eliminate empty miles and boost profitability.</string>
+
+    <!-- Onboarding Screen 2 -->
+    <string name="onboarding_2_badge">Live Clarity</string>
+    <string name="onboarding_2_title">Transparent shipment tracking &amp; reliable earnings</string>
+    <string name="onboarding_2_desc">Follow every milestone from pickup dock to final proof of delivery with clear pricing and route telemetry.</string>
+
+    <!-- Onboarding Screen 3 -->
+    <string name="onboarding_3_badge">58-Wilaya Network</string>
+    <string name="onboarding_3_title">Nationwide corridors from Algiers to Tamanrasset</string>
+    <string name="onboarding_3_desc">Built for Algeria’s ports, industrial zones, and cross-country highways with bilingual precision.</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">Sign In</string>
+    <string name="login_subtitle">Access your LOADX account with email and password</string>
+    <string name="login_email_label">Email Address</string>
+    <string name="login_email_hint">name@example.com</string>
+    <string name="login_password_label">Password</string>
+    <string name="login_remember_me">Remember Me</string>
+    <string name="login_forgot_password">Forgot Password?</string>
+    <string name="login_submit">Sign In</string>
+    <string name="login_no_account">Don’t have an account?</string>
+    <string name="login_create_account">Create Account</string>
+
+    <!-- Registration Screen -->
+    <string name="register_title">Create LOADX Account</string>
+    <string name="register_subtitle">Enter your details and choose your single account role</string>
+    <string name="register_full_name">Full Name</string>
+    <string name="register_phone">Phone Number</string>
+    <string name="register_phone_hint">+213 550 00 00 00</string>
+    <string name="register_confirm_password">Confirm Password</string>
+    <string name="register_account_type_label">Account Type (Select one role)</string>
+    <string name="role_driver">Driver</string>
+    <string name="role_driver_desc">Freight transport across Algerian wilayas</string>
+    <string name="role_merchant">Merchant</string>
+    <string name="role_merchant_desc">Commercial shipments &amp; distribution</string>
+    <string name="role_customer">Individual Customer</string>
+    <string name="role_customer_desc">Personal parcel &amp; cargo bookings</string>
+    <string name="register_accept_terms">I accept the Terms and Conditions</string>
+    <string name="register_view_terms">View Terms</string>
+    <string name="register_accept_privacy">I accept the Privacy Policy</string>
+    <string name="register_view_privacy">View Policy</string>
+    <string name="register_submit">Create Account</string>
+    <string name="register_already_have_account">Already have an account?</string>
+    <string name="register_sign_in">Sign In</string>
+    <string name="terms_dialog_title">Terms and Conditions</string>
+    <string name="terms_dialog_body">By using LOADX, you agree to provide accurate registration details, comply with Algerian transport and logistics regulations, maintain a single assigned account role, and use the platform lawfully.</string>
+    <string name="privacy_dialog_title">Privacy Policy</string>
+    <string name="privacy_dialog_body">LOADX securely stores your profile data (full name, email, phone number, and account type) using Firebase Authentication and Cloud Firestore, isolated to your verified account.</string>
+    <string name="action_close">Close</string>
+
+    <!-- Forgot Password Screen -->
+    <string name="forgot_title">Reset Password</string>
+    <string name="forgot_subtitle">Enter your registered email and we will send a Firebase password reset link.</string>
+    <string name="forgot_submit">Send Reset Email</string>
+    <string name="forgot_success_title">Password Reset Email Sent</string>
+    <string name="forgot_success_body">Please check your inbox or spam folder for the reset link.</string>
+
+    <!-- Email Verification Screen -->
+    <string name="verify_title">Verify Your Email</string>
+    <string name="verify_subtitle">A verification email was sent to your address. You must confirm your email before continuing.</string>
+    <string name="verify_status_pending">Email Not Verified Yet</string>
+    <string name="verify_status_note">Unverified emails are never marked as verified. The blue Verified badge appears only after real Firebase confirmation.</string>
+    <string name="verify_check_now">Check Verification Status</string>
+    <string name="verify_resend">Resend Verification Email</string>
+    <string name="verify_resend_cooldown">Resend in %1$ds</string>
+    <string name="verify_resend_sent">A new verification email has been sent.</string>
+    <string name="verify_still_unverified">Email is still not verified. Please click the link in your inbox and try again.</string>
+    <string name="verify_sign_out">Sign Out</string>
+
+    <!-- Hidden Executive Admin Login -->
+    <string name="admin_login_title">Executive Administration</string>
+    <string name="admin_login_subtitle">Authorized backend portal for CEO, CTO, and CMO accounts</string>
+    <string name="admin_role_label">Executive Role</string>
+    <string name="admin_role_ceo">CEO • Chief Executive Officer</string>
+    <string name="admin_role_cto">CTO • Chief Technology Officer</string>
+    <string name="admin_role_cmo">CMO • Chief Marketing Officer</string>
+    <string name="admin_login_submit">Verify &amp; Sign In</string>
+    <string name="admin_security_notice">Executive privileges are strictly verified against backend Firestore records and verified Firebase tokens.</string>
+
+    <!-- Authenticated Session Screen (Phase 2 Verified State) -->
+    <string name="auth_home_badge">Phase 2 • Verified Session</string>
+    <string name="auth_home_welcome">Welcome, %1$s</string>
+    <string name="auth_home_phase_note">Authentication is complete. Role-specific Driver, Merchant, and Customer dashboards will be built in the next phase.</string>
+    <string name="badge_verified">Verified</string>
+    <string name="badge_executive">Executive Admin</string>
+    <string name="profile_email_label">Email</string>
+    <string name="profile_phone_label">Phone</string>
+    <string name="profile_role_label">Account Type</string>
+    <string name="profile_status_label">Account Status</string>
+    <string name="profile_reg_date_label">Registration Date</string>
+    <string name="status_active">Active</string>
+    <string name="status_pending">Pending Verification</string>
+    <string name="status_suspended">Suspended</string>
+    <string name="action_sign_out">Sign Out</string>
+
+    <!-- Validation & Auth Errors -->
+    <string name="err_full_name_required">Full name is required.</string>
+    <string name="err_full_name_short">Full name must be at least 2 characters.</string>
+    <string name="err_full_name_long">Full name is too long.</string>
+    <string name="err_email_required">Email address is required.</string>
+    <string name="err_email_invalid">Please enter a valid email address.</string>
+    <string name="err_phone_required">Phone number is required.</string>
+    <string name="err_phone_invalid">Please enter a valid phone number (at least 8 digits).</string>
+    <string name="err_password_required">Password is required.</string>
+    <string name="err_password_short">Password must be at least 8 characters.</string>
+    <string name="err_password_weak">Password must include both letters and numbers.</string>
+    <string name="err_confirm_mismatch">Passwords do not match.</string>
+    <string name="err_account_type_required">Please choose one account type (Driver, Merchant, or Individual Customer).</string>
+    <string name="err_terms_required">You must accept the Terms and Conditions.</string>
+    <string name="err_privacy_required">You must accept the Privacy Policy.</string>
+
+    <string name="auth_err_invalid_credentials">Incorrect email or password.</string>
+    <string name="auth_err_user_not_found">No account found for this email address.</string>
+    <string name="auth_err_email_in_use">An account with this email already exists.</string>
+    <string name="auth_err_weak_password">Password is too weak. Please choose a stronger password.</string>
+    <string name="auth_err_network">Network unavailable. Check your connection and try again.</string>
+    <string name="auth_err_too_many_requests">Too many attempts. Please wait a moment and try again.</string>
+    <string name="auth_err_suspended">This account has been suspended. Please contact support.</string>
+    <string name="auth_err_banned">This account has been permanently banned from LOADX.</string>
+    <string name="auth_err_admin_unverified">Executive admin accounts must have a verified email before signing in.</string>
+    <string name="auth_err_admin_unauthorized">This account is not authorized for executive administration.</string>
+    <string name="auth_err_admin_role_mismatch">The selected executive role does not match your backend authorization.</string>
+    <string name="auth_err_provider_disabled">Email/Password authentication is not yet enabled in Firebase Console.</string>
+    <string name="auth_err_unexpected">Authentication failed. Please try again.</string>
+
+    <!-- Foundation Hub & Preferences -->
+    <string name="hub_welcome_title">Welcome to LOADX</string>
+    <string name="hub_welcome_subtitle">Foundation architecture is ready — customize your theme and language below.</string>
+    <string name="hub_phase_badge">Phase 1 • Core Foundation</string>
+    <string name="hub_settings_button">Settings</string>
+    <string name="hub_replay_onboarding">Replay Onboarding</string>
+    <string name="hub_quick_controls_title">Live Preferences</string>
+    <string name="hub_language_label">Language</string>
+    <string name="hub_theme_label">Theme</string>
+
+    <string name="prefs_title">Appearance &amp; Language</string>
+    <string name="prefs_subtitle">Your selections persist locally and update the entire app immediately</string>
+    <string name="prefs_theme_section">Theme Mode</string>
+    <string name="prefs_theme_system">System Default</string>
+    <string name="prefs_theme_system_desc">Automatically follows your device appearance</string>
+    <string name="prefs_theme_light">Light Mode</string>
+    <string name="prefs_theme_light_desc">Pure white canvas with #2563EB primary</string>
+    <string name="prefs_theme_dark">Dark Mode</string>
+    <string name="prefs_theme_dark_desc">Deep navy &amp; black with #38BDF8 primary</string>
+    <string name="prefs_language_section">App Language</string>
+    <string name="prefs_lang_arabic">العربية</string>
+    <string name="prefs_lang_arabic_desc">Default language • Right-to-Left (RTL)</string>
+    <string name="prefs_lang_english">English</string>
+    <string name="prefs_lang_english_desc">Left-to-Right (LTR) layout</string>
+    <string name="prefs_brand_card_title">LOADX Brand Identity</string>
+    <string name="prefs_brand_card_desc">Move smart. Earn more. — Native Algerian logistics platform.</string>
+
+    <!-- Executive Administration Navigation -->
+    <string name="exec_nav_dashboard">Dashboard</string>
+    <string name="exec_nav_users">Users</string>
+    <string name="exec_nav_vehicles">Vehicles</string>
+    <string name="exec_nav_operations">Operations</string>
+    <string name="exec_nav_finance">Finance</string>
+    <string name="exec_nav_complaints">Complaints</string>
+    <string name="exec_nav_support">Support</string>
+    <string name="exec_nav_activity_log">Activity Log</string>
+    <string name="exec_nav_system_health">System Health</string>
+    <string name="exec_nav_backups">Backups</string>
+    <string name="exec_nav_settings">Settings</string>
+    <string name="exec_nav_group_core">Core Oversight</string>
+    <string name="exec_nav_group_governance">Operations, Finance &amp; Support</string>
+    <string name="exec_nav_group_infra">Infrastructure &amp; Controls</string>
+    <string name="exec_drawer_subtitle">Executive Command Console</string>
+
+    <!-- Top Bar & Overview -->
+    <string name="exec_welcome_title">Welcome, %1$s</string>
+    <string name="exec_welcome_subtitle">Live executive oversight powered directly by Cloud Firestore</string>
+    <string name="exec_notifications_title">Executive Notifications</string>
+    <string name="exec_notifications_empty">No unread executive notifications.</string>
+    <string name="exec_pending_queues_title">Pending Action Queues</string>
+    <string name="exec_pending_vehicle_reqs">Pending vehicle change requests</string>
+    <string name="exec_pending_complaints">New complaints awaiting review</string>
+    <string name="exec_pending_tickets">Open technical support tickets</string>
+    <string name="exec_live_stats_title">Live Platform Statistics</string>
+
+    <!-- 12 KPI Statistics -->
+    <string name="kpi_total_users">Total Registered Users</string>
+    <string name="kpi_total_drivers">Total Drivers</string>
+    <string name="kpi_total_merchants">Total Merchants</string>
+    <string name="kpi_total_customers">Total Individual Customers</string>
+    <string name="kpi_total_vehicles">Total Registered Vehicles</string>
+    <string name="kpi_active_requests">Active Transport Requests</string>
+    <string name="kpi_active_trips">Active Trips</string>
+    <string name="kpi_completed_trips">Completed Trips</string>
+    <string name="kpi_cancelled_ops">Cancelled Operations</string>
+    <string name="kpi_total_commissions">Total Platform Commissions</string>
+    <string name="kpi_collected_commissions">Collected Commissions</string>
+    <string name="kpi_outstanding_commissions">Outstanding Commissions</string>
+    <string name="currency_dzd_format">%1$,.0f DZD</string>
+
+    <!-- Common Admin Dialogs & Actions -->
+    <string name="admin_action_confirm_title">Confirm Executive Action</string>
+    <string name="admin_reason_label">Action Reason (Required)</string>
+    <string name="admin_reason_hint">Provide a clear reason recorded in the immutable audit log…</string>
+    <string name="admin_reason_error">Reason must be at least 3 characters.</string>
+    <string name="admin_action_confirm">Confirm &amp; Execute</string>
+    <string name="admin_action_cancel">Cancel</string>
+    <string name="admin_action_success_user">User status updated, notification queued, and audit log recorded.</string>
+    <string name="admin_action_success_vehicle">Vehicle decision saved, driver notified, and audit log recorded.</string>
+    <string name="admin_action_success_operation">Operation investigation saved and audit log recorded.</string>
+    <string name="admin_action_success_finance">Commission collection recorded and audit log appended.</string>
+    <string name="admin_action_success_complaint">Complaint decision saved, reporter notified, and audit log recorded.</string>
+    <string name="admin_action_success_support">Support ticket updated, reply sent, and audit log recorded.</string>
+    <string name="admin_action_success_backup_job">Backup/restore job queued for secure backend execution.</string>
+    <string name="admin_action_error">Action failed: %1$s</string>
+    <string name="admin_loading">Syncing from Cloud Firestore…</string>
+    <string name="admin_stream_error">Firestore read error: %1$s</string>
+    <string name="admin_empty_title">No matching records</string>
+    <string name="admin_empty_desc">Real records will appear here automatically from Cloud Firestore.</string>
+
+    <!-- User Management -->
+    <string name="users_search_hint">Search by name, email, or phone…</string>
+    <string name="users_filter_all">All</string>
+    <string name="users_completed_ops">Completed Ops: %1$d</string>
+    <string name="users_rating_format">Rating: %1$.1f (%2$d)</string>
+    <string name="status_banned">Permanently Banned</string>
+    <string name="user_action_activate">Activate Account</string>
+    <string name="user_action_suspend">Suspend Temporarily</string>
+    <string name="user_action_ban">Ban Permanently</string>
+    <string name="user_action_restore">Restore Account</string>
+    <string name="user_inspect_title">User Profile &amp; Controls</string>
+
+    <!-- Vehicle Management -->
+    <string name="vehicles_tab_fleet">Registered Vehicles</string>
+    <string name="vehicles_tab_requests">Change Requests</string>
+    <string name="vehicle_plate_label">Plate: %1$s</string>
+    <string name="vehicle_capacity_label">Capacity: %1$.0f kg</string>
+    <string name="vehicle_approve">Approve</string>
+    <string name="vehicle_reject">Reject</string>
+    <string name="vehicle_suspend">Suspend Vehicle</string>
+    <string name="vehicle_status_pending">Pending</string>
+    <string name="vehicle_status_approved">Approved</string>
+    <string name="vehicle_status_rejected">Rejected</string>
+    <string name="vehicle_status_suspended">Suspended</string>
+
+    <!-- Operations Management -->
+    <string name="ops_tab_requests">Requests</string>
+    <string name="ops_tab_trips">Published Trips</string>
+    <string name="ops_tab_shipments">Accepted Shipments</string>
+    <string name="ops_tab_active">Active</string>
+    <string name="ops_tab_completed">Completed</string>
+    <string name="ops_tab_cancelled">Cancelled</string>
+    <string name="ops_problem_reported">Problem Reported</string>
+    <string name="ops_dual_confirmed">Dual Confirmed</string>
+    <string name="ops_awaiting_dual_confirm">Awaiting Both Confirmations</string>
+    <string name="ops_investigate_button">Inspect &amp; Investigate</string>
+    <string name="ops_notes_label">Admin Investigation Notes</string>
+    <string name="ops_cancel_operation">Cancel Operation</string>
+
+    <!-- Financial Management -->
+    <string name="finance_cash_rule_title">Direct Cash &amp; Monthly Commission Model</string>
+    <string name="finance_cash_rule_desc" formatted="false">Transportation fees are paid directly in cash between the customer and driver. LOADX commissions accumulate monthly (15% Driver, 10% Merchant) and are settled separately. Only completed operations confirmed by both parties generate commissions.</string>
+    <string name="finance_driver_rate" formatted="false">Driver Commission (15%)</string>
+    <string name="finance_merchant_rate" formatted="false">Merchant Commission (10%)</string>
+    <string name="finance_monthly_reports">Monthly Financial Reports</string>
+    <string name="finance_ledger_title">Commission Ledger</string>
+    <string name="finance_mark_collected">Mark Collected</string>
+    <string name="finance_status_collected">Collected</string>
+    <string name="finance_status_outstanding">Outstanding</string>
+
+    <!-- Complaints & Technical Support -->
+    <string name="complaint_filter_new">New</string>
+    <string name="complaint_filter_review">Under Review</string>
+    <string name="complaint_filter_resolved">Resolved</string>
+    <string name="complaint_filter_rejected">Rejected</string>
+    <string name="complaint_response_label">Response to Reporter</string>
+    <string name="complaint_decision_label">Executive Decision &amp; Reason</string>
+    <string name="complaint_mark_review">Mark Under Review</string>
+    <string name="complaint_resolve">Resolve Complaint</string>
+    <string name="complaint_reject">Reject Complaint</string>
+    <string name="complaint_involved_accounts">Involved Accounts</string>
+    <string name="support_status_open">Open</string>
+    <string name="support_status_progress">In Progress</string>
+    <string name="support_status_resolved">Resolved</string>
+    <string name="support_status_closed">Closed</string>
+    <string name="support_reply_label">Technical Reply</string>
+
+    <!-- Activity Log -->
+    <string name="audit_immutable_banner">Immutable audit trail — cannot be edited or deleted by any administrator.</string>
+    <string name="audit_actor_format">%1$s (%2$s)</string>
+
+    <!-- System Health -->
+    <string name="health_refresh">Run Live Probe</string>
+    <string name="health_status_operational">Operational</string>
+    <string name="health_status_degraded">Degraded</string>
+    <string name="health_status_outage">Outage / Error</string>
+    <string name="health_status_unverified">Unverified</string>
+    <string name="health_latency_format">Latency: %1$d ms</string>
+    <string name="health_events_title">Technical Events &amp; Errors</string>
+    <string name="health_service_auth">Firebase Authentication</string>
+    <string name="health_service_firestore">Cloud Firestore</string>
+    <string name="health_service_storage">Firebase Storage</string>
+    <string name="health_service_fcm">Firebase Cloud Messaging</string>
+
+    <!-- Backups -->
+    <string name="backup_policy_title">Backup &amp; Retention Policy</string>
+    <string name="backup_policy_desc">Weekly scheduled backups with 1-year (365-day) retention. Actual snapshot creation and restoration execute exclusively through secure backend services.</string>
+    <string name="backup_request_create">Request Backend Backup</string>
+    <string name="backup_request_restore">Request Restore</string>
+    <string name="backup_available_title">Available Backups</string>
+    <string name="backup_jobs_title">Queued Backend Backup Jobs</string>
+    <string name="backup_retention_format">Retention: %1$d days</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_loadx_logo">LOADX logo</string>
+    <string name="cd_back_button">Navigate back</string>
+    <string name="cd_settings_button">Open appearance and language settings</string>
+    <string name="cd_onboarding_illustration">LOADX logistics illustration</string>
+    <string name="cd_toggle_password">Toggle password visibility</string>
+    <string name="cd_verified_badge">Email verified badge</string>
+    <string name="cd_open_drawer">Open navigation menu</string>
+    <string name="cd_notifications_button">Open notifications</string>
+    <string name="cd_profile_avatar">Profile photo</string>
+
+    <!-- Driver Dashboard Navigation & Common -->
+    <string name="driver_role_badge">Verified Driver</string>
+    <string name="driver_nav_home">Home</string>
+    <string name="driver_nav_vehicles">Vehicles</string>
+    <string name="driver_nav_trips">Trips</string>
+    <string name="driver_nav_cargo">Cargo</string>
+    <string name="driver_nav_finance">Finance</string>
+    <string name="driver_nav_messages">Messages</string>
+    <string name="driver_nav_profile">Profile</string>
+    <string name="driver_notifications_title">Driver Notifications</string>
+    <string name="driver_notifications_empty">No notifications right now.</string>
+    <string name="driver_mark_read">Mark read</string>
+
+    <!-- Driver Availability -->
+    <string name="driver_availability_title">Current Availability</string>
+    <string name="driver_avail_available">Available</string>
+    <string name="driver_avail_on_trip">On Trip</string>
+    <string name="driver_avail_unavailable">Unavailable</string>
+    <string name="driver_availability_updated">Availability status updated.</string>
+
+    <!-- Driver Home -->
+    <string name="driver_welcome_format">Welcome, %1$s</string>
+    <string name="driver_home_subtitle">Manage your fleet, routes, smart return cargo matches, and cash earnings.</string>
+    <string name="driver_stat_vehicles">My Vehicles</string>
+    <string name="driver_stat_active_trips">Active Trips</string>
+    <string name="driver_stat_return_matches">Return Matches</string>
+    <string name="driver_stat_open_cargo">Open Cargo</string>
+    <string name="driver_stat_completed_jobs">Completed Jobs</string>
+    <string name="driver_stat_net_earnings">Net Earnings (DZD)</string>
+    <string name="driver_quick_publish_trip">Publish Trip</string>
+    <string name="driver_quick_browse_cargo">Browse Cargo</string>
+    <string name="driver_recent_notifications">Recent Notifications</string>
+    <string name="driver_return_matches_highlight">Return Cargo Matching Your Routes</string>
+
+    <!-- Vehicle Management -->
+    <string name="driver_vehicles_title">Fleet &amp; Vehicles</string>
+    <string name="driver_add_vehicle">Add Vehicle</string>
+    <string name="driver_edit_vehicle">Edit Vehicle</string>
+    <string name="driver_delete_vehicle">Delete Vehicle</string>
+    <string name="driver_delete_vehicle_confirm">Are you sure you want to permanently delete this vehicle?</string>
+    <string name="driver_vehicle_category">Vehicle Category</string>
+    <string name="driver_vehicle_brand_model">Brand &amp; Model</string>
+    <string name="driver_vehicle_plate">License Plate / Number</string>
+    <string name="driver_vehicle_registration_info">Registration Card Details</string>
+    <string name="driver_vehicle_year">Model Year</string>
+    <string name="driver_vehicle_max_capacity">Max Loading Capacity (kg)</string>
+    <string name="driver_vehicle_avail_capacity">Available Capacity (kg)</string>
+    <string name="driver_vehicle_avail_status">Availability Status</string>
+    <string name="driver_vehicle_photos">Vehicle Photos</string>
+    <string name="driver_upload_photo">Upload Image from Gallery</string>
+    <string name="driver_uploading_photo">Uploading image to Firebase Storage…</string>
+    <string name="driver_vehicle_saved">Vehicle saved successfully.</string>
+    <string name="driver_vehicle_deleted">Vehicle deleted.</string>
+    <string name="driver_vehicle_status_updated">Vehicle availability updated.</string>
+    <string name="driver_vehicle_edit_resets_notice">Note: editing vehicle specs or photos returns the vehicle to PENDING admin review.</string>
+    <string name="driver_vehicles_empty">No vehicles added yet. Register your commercial vehicle to publish trips and submit offers.</string>
+
+    <string name="veh_cat_van">Van</string>
+    <string name="veh_cat_renault_master">Renault Master</string>
+    <string name="veh_cat_pickup">Pickup Truck</string>
+    <string name="veh_cat_medium">Medium Truck</string>
+    <string name="veh_cat_large">Large Truck</string>
+    <string name="veh_cat_refrigerated">Refrigerated Truck</string>
+    <string name="veh_cat_other">Other Commercial Vehicle</string>
+
+    <string name="veh_avail_available">Available</string>
+    <string name="veh_avail_in_trip">In Trip</string>
+    <string name="veh_avail_maintenance">Maintenance</string>
+    <string name="veh_avail_unavailable">Unavailable</string>
+
+    <!-- Trip Management -->
+    <string name="driver_trips_title">Trips &amp; Shipments</string>
+    <string name="driver_publish_trip">Publish Trip</string>
+    <string name="driver_edit_trip">Edit Trip</string>
+    <string name="driver_cancel_trip">Cancel Trip</string>
+    <string name="driver_cancel_reason">Cancellation Reason</string>
+    <string name="driver_trip_departure_city">Departure City / Wilaya</string>
+    <string name="driver_trip_destination_city">Destination City / Wilaya</string>
+    <string name="driver_trip_departure_date">Departure Date</string>
+    <string name="driver_trip_return_date">Expected Return Date</string>
+    <string name="driver_trip_select_vehicle">Select Vehicle</string>
+    <string name="driver_trip_capacity_kg">Available Cargo Capacity (kg)</string>
+    <string name="driver_trip_notes">Trip Notes</string>
+    <string name="driver_trip_published">Trip published to Firestore.</string>
+    <string name="driver_trip_updated">Trip details updated.</string>
+    <string name="driver_trip_cancelled">Trip cancelled.</string>
+    <string name="driver_shipment_updated">Shipment status updated.</string>
+    <string name="driver_tab_active_trips">Active Trips</string>
+    <string name="driver_tab_accepted_shipments">Accepted Shipments</string>
+    <string name="driver_tab_completed_trips">Completed &amp; Cancelled</string>
+    <string name="driver_start_shipment">Start Shipment</string>
+    <string name="driver_confirm_delivery">Confirm Delivery (Driver)</string>
+    <string name="driver_report_problem">Report Issue</string>
+    <string name="driver_problem_note_hint">Describe the delivery issue for executive review</string>
+    <string name="driver_trip_details">Trip Details</string>
+    <string name="driver_trips_empty">No trips in this category yet.</string>
+    <string name="driver_no_vehicle_for_trip">Add an available vehicle first before publishing a trip.</string>
+    <string name="driver_date_plus_day">+1 Day</string>
+    <string name="driver_date_minus_day">-1 Day</string>
+
+    <!-- Cargo Opportunities & Return Cargo Matching -->
+    <string name="driver_cargo_title">Cargo &amp; Return Matches</string>
+    <string name="driver_cargo_tab_return">Return Cargo</string>
+    <string name="driver_cargo_tab_all">Available Cargo</string>
+    <string name="driver_cargo_tab_offers">My Offers &amp; Bookings</string>
+    <string name="driver_return_match_badge">Return Cargo Match</string>
+    <string name="driver_normal_cargo_badge">Normal Cargo Opportunity</string>
+    <string name="driver_matched_trip_format">Matches your trip: %1$s</string>
+    <string name="driver_submit_offer">Submit Offer</string>
+    <string name="driver_offer_submitted">Offer submitted to cargo owner.</string>
+    <string name="driver_offer_withdrawn">Offer withdrawn.</string>
+    <string name="driver_booking_accepted">Booking request accepted and active shipment created.</string>
+    <string name="driver_booking_rejected">Booking request declined.</string>
+    <string name="driver_offer_price_dzd">Proposed Price (DZD)</string>
+    <string name="driver_offer_message">Message to Cargo Owner</string>
+    <string name="driver_withdraw_offer">Withdraw Offer</string>
+    <string name="driver_accept_booking">Accept Booking</string>
+    <string name="driver_reject_booking">Decline Booking</string>
+    <string name="driver_incoming_booking_badge">Incoming Booking Request</string>
+    <string name="driver_outgoing_offer_badge">Submitted Offer</string>
+    <string name="driver_message_owner">Message Owner</string>
+    <string name="driver_cargo_empty_return">No open cargo matches your active trips’ return corridors yet.</string>
+    <string name="driver_cargo_empty_all">No open cargo transportation requests right now.</string>
+    <string name="driver_offers_empty">No submitted offers or incoming booking requests yet.</string>
+    <string name="driver_offer_incompat_no_vehicle">Add an available vehicle to submit offers.</string>
+    <string name="driver_offer_incompat_category">No vehicle matches the required category.</string>
+    <string name="driver_offer_incompat_capacity">Available capacity is below cargo weight.</string>
+    <string name="driver_offer_incompat_duplicate">You already have an active offer on this cargo.</string>
+    <string name="driver_offer_blocked_msg">Cannot submit offer: verify vehicle availability, capacity, or existing offer.</string>
+
+    <!-- Driver Finance -->
+    <string name="driver_finance_title">Earnings &amp; Commission</string>
+    <string name="driver_cash_policy_title" formatted="false">Direct Cash &amp; 15% Monthly Commission</string>
+    <string name="driver_cash_policy_desc" formatted="false">Merchants and customers pay drivers directly in cash. A 15% driver commission applies only to dual-confirmed completed jobs and is settled monthly with LOADX administration.</string>
+    <string name="driver_total_earnings">Completed Cash Earnings</string>
+    <string name="driver_pending_earnings">Pending Job Earnings</string>
+    <string name="driver_commission_15_label" formatted="false">Driver Commission (15%)</string>
+    <string name="driver_commission_collected">Collected Commission</string>
+    <string name="driver_commission_outstanding">Outstanding Commission</string>
+    <string name="driver_monthly_commission_summary">Monthly Commission Summary</string>
+    <string name="driver_transaction_history">Payment &amp; Commission Ledger</string>
+    <string name="driver_finance_empty">No completed earnings or commission records yet.</string>
+
+    <!-- Messages & Profile -->
+    <string name="driver_messages_title">Messages</string>
+    <string name="driver_messages_empty">No conversations yet. Message a cargo owner from any cargo card or shipment.</string>
+    <string name="driver_type_message">Type a message…</string>
+    <string name="driver_send_message">Send</string>
+    <string name="driver_profile_title">Driver Profile &amp; Reviews</string>
+    <string name="driver_edit_profile">Save Profile</string>
+    <string name="driver_change_photo">Change Profile Photo</string>
+    <string name="driver_profile_saved">Driver profile updated.</string>
+    <string name="driver_reviews_title">Ratings &amp; Reviews</string>
+    <string name="driver_reviews_empty">No customer or merchant reviews yet.</string>
+    <string name="driver_preferences_section">Appearance &amp; Language</string>
+    <string name="driver_dimensions_format">Dimensions: %1$s × %2$s × %3$s cm</string>
+    <string name="driver_weight_format">Weight: %1$s kg</string>
+    <string name="driver_capacity_format">Capacity: %1$s / %2$s kg</string>
+    <string name="driver_price_format">%1$s DZD</string>
+
+    <!-- Phase 5: Merchant Dashboard -->
+    <string name="merchant_nav_home">Home</string>
+    <string name="merchant_nav_cargo">Cargo</string>
+    <string name="merchant_nav_drivers">Drivers</string>
+    <string name="merchant_nav_offers">Offers</string>
+    <string name="merchant_nav_shipments">Shipments</string>
+    <string name="merchant_nav_finance">Finance</string>
+    <string name="merchant_nav_messages">Messages</string>
+    <string name="merchant_nav_profile">Company</string>
+
+    <string name="merchant_role_badge">Merchant</string>
+    <string name="merchant_welcome_format">Welcome, %1$s</string>
+    <string name="merchant_home_subtitle">Manage cargo requests, discover verified drivers, and track transport spending</string>
+    <string name="merchant_quick_new_cargo">New Cargo Request</string>
+    <string name="merchant_quick_find_drivers">Find Drivers</string>
+
+    <string name="merchant_stat_published">Published Requests</string>
+    <string name="merchant_stat_pending_offers">Pending Offers</string>
+    <string name="merchant_stat_active_shipments">Active Shipments</string>
+    <string name="merchant_stat_completed_shipments">Completed Shipments</string>
+    <string name="merchant_stat_cancelled_requests">Cancelled Requests</string>
+    <string name="merchant_stat_monthly_spending">This Month Spending</string>
+
+    <string name="merchant_company_status_label">Company Verification</string>
+    <string name="merchant_verify_unsubmitted">Not Submitted</string>
+    <string name="merchant_verify_pending">Pending Review</string>
+    <string name="merchant_verify_verified">Verified Company</string>
+    <string name="merchant_verify_rejected">Rejected</string>
+
+    <!-- Merchant Profile -->
+    <string name="merchant_profile_title">Merchant &amp; Company Profile</string>
+    <string name="merchant_company_name">Company Name</string>
+    <string name="merchant_business_activity">Business Activity</string>
+    <string name="merchant_business_address">Business Address</string>
+    <string name="merchant_company_docs_title">Company Documents (RC / Tax ID)</string>
+    <string name="merchant_upload_doc">Upload Company Document</string>
+    <string name="merchant_submit_verification">Save &amp; Submit for Verification</string>
+    <string name="merchant_save_profile">Save Merchant Profile</string>
+    <string name="merchant_profile_saved">Merchant and company profile saved.</string>
+    <string name="merchant_docs_count_format">Uploaded documents: %1$d</string>
+
+    <!-- Cargo Categories -->
+    <string name="cargo_cat_food">Food &amp; Beverages</string>
+    <string name="cargo_cat_construction">Construction Materials</string>
+    <string name="cargo_cat_retail">Retail &amp; Textiles</string>
+    <string name="cargo_cat_electronics">Electronics &amp; Appliances</string>
+    <string name="cargo_cat_agriculture">Agriculture &amp; Produce</string>
+    <string name="cargo_cat_pharma">Pharmaceuticals</string>
+    <string name="cargo_cat_industrial">Industrial Equipment</string>
+    <string name="cargo_cat_furniture">Furniture &amp; Home</string>
+    <string name="cargo_cat_other">Other Goods</string>
+
+    <!-- Merchant Cargo Management -->
+    <string name="merchant_cargo_title">Cargo Request Management</string>
+    <string name="merchant_cargo_add">Create Cargo Request</string>
+    <string name="merchant_cargo_edit">Edit Cargo Request</string>
+    <string name="merchant_cargo_empty">You have not published any cargo requests yet.</string>
+    <string name="merchant_cargo_saved">Cargo request saved successfully.</string>
+    <string name="merchant_cargo_cancelled">Cargo request cancelled.</string>
+    <string name="merchant_cargo_deleted">Cargo request deleted.</string>
+    <string name="merchant_cargo_field_title">Cargo Title</string>
+    <string name="merchant_cargo_field_desc">Cargo Description</string>
+    <string name="merchant_cargo_field_category">Cargo Category</string>
+    <string name="merchant_cargo_origin_city">Pickup City</string>
+    <string name="merchant_cargo_pickup_address">Exact Pickup Address</string>
+    <string name="merchant_cargo_dest_city">Delivery City</string>
+    <string name="merchant_cargo_delivery_address">Exact Delivery Address</string>
+    <string name="merchant_cargo_weight_kg">Total Weight (kg)</string>
+    <string name="merchant_cargo_length_cm">Length (cm)</string>
+    <string name="merchant_cargo_width_cm">Width (cm)</string>
+    <string name="merchant_cargo_height_cm">Height (cm)</string>
+    <string name="merchant_cargo_packages">Number of Packages</string>
+    <string name="merchant_cargo_vehicle_req">Required Vehicle Category</string>
+    <string name="merchant_cargo_preferred_date">Preferred Shipping Date</string>
+    <string name="merchant_cargo_deadline">Delivery Deadline</string>
+    <string name="merchant_cargo_price_dzd">Offered Cash Price (DZD)</string>
+    <string name="merchant_cargo_instructions">Special Instructions</string>
+    <string name="merchant_cargo_add_photo">Upload Cargo Photo</string>
+    <string name="merchant_cargo_details">Cargo Details</string>
+    <string name="merchant_cargo_cancel">Cancel Request</string>
+    <string name="merchant_cargo_delete">Delete</string>
+    <string name="merchant_cargo_find_return">Find Matching Drivers</string>
+    <string name="merchant_cargo_packages_format">%1$d packages</string>
+
+    <!-- Cargo Validation -->
+    <string name="cargo_err_title">Please enter a cargo title.</string>
+    <string name="cargo_err_desc">Please enter a cargo description.</string>
+    <string name="cargo_err_origin_wilaya">Please select a pickup wilaya.</string>
+    <string name="cargo_err_origin_city">Please enter a pickup city.</string>
+    <string name="cargo_err_pickup_addr">Please enter a pickup address.</string>
+    <string name="cargo_err_dest_wilaya">Please select a destination wilaya.</string>
+    <string name="cargo_err_dest_city">Please enter a destination city.</string>
+    <string name="cargo_err_delivery_addr">Please enter a delivery address.</string>
+    <string name="cargo_err_weight">Weight must be greater than zero.</string>
+    <string name="cargo_err_dims">Dimensions (length, width, height) must be greater than zero.</string>
+    <string name="cargo_err_packages">Package count must be at least 1.</string>
+    <string name="cargo_err_pref_date">Please choose a preferred shipping date.</string>
+    <string name="cargo_err_deadline">Please choose a delivery deadline.</string>
+    <string name="cargo_err_deadline_order">Delivery deadline must be on or after the preferred shipping date.</string>
+    <string name="cargo_err_price">Offered cash price must be greater than zero.</string>
+
+    <!-- Merchant Driver Search & Return Integration -->
+    <string name="merchant_drivers_title">Search Drivers &amp; Vehicles</string>
+    <string name="merchant_filter_cargo_link">Match with Cargo (Return Cargo)</string>
+    <string name="merchant_filter_none">General search (all routes)</string>
+    <string name="merchant_filter_dep_wilaya">Departure Wilaya</string>
+    <string name="merchant_filter_dest_wilaya">Destination Wilaya</string>
+    <string name="merchant_filter_min_cap">Min Capacity (kg)</string>
+    <string name="merchant_filter_avail_only">Available Only</string>
+    <string name="merchant_filter_verified_only">Verified Only</string>
+    <string name="merchant_filter_min_rating_4">Rating 4.0+</string>
+    <string name="merchant_filter_reset">Reset</string>
+    <string name="merchant_return_driver_badge">Return Route Priority</string>
+    <string name="merchant_send_booking_request">Request Booking</string>
+    <string name="merchant_booking_sent">Booking request sent to the driver.</string>
+    <string name="merchant_select_cargo_for_booking">Select Cargo Request</string>
+    <string name="merchant_no_open_cargo_for_booking">Publish an open cargo request first to send a booking.</string>
+    <string name="merchant_view_driver_reviews">View Reviews</string>
+    <string name="merchant_contact_driver">Message Driver</string>
+    <string name="merchant_drivers_empty">No approved drivers or vehicles match your filters.</string>
+
+    <!-- Merchant Offers -->
+    <string name="merchant_offers_title">Driver Offers &amp; Booking Requests</string>
+    <string name="merchant_offers_pending_tab">Pending</string>
+    <string name="merchant_offers_history_tab">History</string>
+    <string name="merchant_offers_empty">No driver offers in this section right now.</string>
+    <string name="merchant_accept_offer">Accept Offer</string>
+    <string name="merchant_reject_offer">Reject Offer</string>
+    <string name="merchant_offer_accepted">Offer accepted, shipment created, and competing offers closed.</string>
+    <string name="merchant_offer_rejected">Driver offer rejected.</string>
+    <string name="merchant_offer_proposed_vs_budget">Offer: %1$s DZD • Budget: %2$s DZD</string>
+
+    <!-- Merchant Shipments & Reviews -->
+    <string name="merchant_shipments_title">Shipments &amp; Driver Ratings</string>
+    <string name="merchant_shipments_filter_all">All</string>
+    <string name="merchant_shipments_filter_accepted">Accepted</string>
+    <string name="merchant_shipments_filter_active">Active</string>
+    <string name="merchant_shipments_filter_completed">Completed</string>
+    <string name="merchant_shipments_filter_cancelled">Cancelled</string>
+    <string name="merchant_shipments_empty">No shipments found for this filter.</string>
+    <string name="merchant_confirm_delivery">Confirm Delivery</string>
+    <string name="merchant_completion_confirmed">Merchant completion confirmation recorded.</string>
+    <string name="merchant_awaiting_driver_confirm">Confirmed by you. Awaiting driver confirmation.</string>
+    <string name="merchant_waiting_merchant_confirm">Driver marked delivered; confirm receipt to finalize.</string>
+    <string name="merchant_report_problem">Report Problem</string>
+    <string name="merchant_problem_reported">Problem report logged for administration review.</string>
+    <string name="merchant_cancel_shipment">Cancel Shipment</string>
+    <string name="merchant_shipment_cancelled">Accepted shipment cancelled.</string>
+    <string name="merchant_rate_driver">Rate Driver</string>
+    <string name="merchant_driver_rated">Thank you! Your driver rating and review have been saved.</string>
+    <string name="merchant_already_rated">Already Rated</string>
+    <string name="merchant_review_comment">Share feedback on punctuality and handling</string>
+
+    <!-- Merchant Finance (10% Commission) -->
+    <string name="merchant_finance_title">Financials &amp; 10% Commission</string>
+    <string name="merchant_cash_policy_title" formatted="false">Direct Cash Settlement &amp; 10% Merchant Commission</string>
+    <string name="merchant_cash_policy_desc" formatted="false">You pay the driver directly in cash upon delivery. A 10% merchant platform commission accrues only after dual-party shipment completion confirmation and is settled monthly with LOADX administration.</string>
+    <string name="merchant_total_transport_spending">Total Spending (Incl. Commissions)</string>
+    <string name="merchant_completed_costs">Completed Shipment Costs</string>
+    <string name="merchant_pending_transactions">Pending Active Shipments</string>
+    <string name="merchant_commission_10_label" formatted="false">Merchant Commission (10%)</string>
+    <string name="merchant_finance_empty">No completed shipments or commission records yet.</string>
+    <string name="action_save">Save</string>
+
+    <!-- Phase 6: Individual Customer Dashboard -->
+    <string name="customer_nav_home">Home</string>
+    <string name="customer_nav_requests">Requests</string>
+    <string name="customer_nav_drivers">Drivers</string>
+    <string name="customer_nav_offers">Offers</string>
+    <string name="customer_nav_tracking">Tracking</string>
+    <string name="customer_nav_finance">Spending</string>
+    <string name="customer_nav_messages">Messages</string>
+    <string name="customer_nav_profile">Profile</string>
+
+    <string name="customer_role_badge">Individual Customer</string>
+    <string name="customer_welcome_format">Welcome, %1$s</string>
+    <string name="customer_home_subtitle">Create personal delivery requests, compare drivers, and track deliveries to completion</string>
+    <string name="customer_quick_new_request">New Delivery Request</string>
+    <string name="customer_quick_find_drivers">Find Drivers</string>
+
+    <string name="customer_stat_active_requests">Active Requests</string>
+    <string name="customer_stat_pending_offers">Pending Offers</string>
+    <string name="customer_stat_accepted">Accepted Deliveries</string>
+    <string name="customer_stat_active_deliveries">Active Deliveries</string>
+    <string name="customer_stat_completed">Completed Deliveries</string>
+    <string name="customer_stat_cancelled">Cancelled Requests</string>
+    <string name="customer_recent_activity">Recent Activity</string>
+    <string name="customer_recent_activity_empty">No recent activity yet. Start by creating a personal delivery request.</string>
+
+    <!-- Customer Requests -->
+    <string name="customer_requests_title">Personal Delivery Requests</string>
+    <string name="customer_request_add">New Request</string>
+    <string name="customer_request_edit">Edit Delivery Request</string>
+    <string name="customer_request_empty">You have not created any delivery requests yet.</string>
+    <string name="customer_request_saved">Delivery request saved successfully.</string>
+    <string name="customer_request_cancelled">Delivery request cancelled.</string>
+    <string name="customer_request_deleted">Delivery request deleted.</string>
+    <string name="customer_request_field_title">Request Title (e.g., Sofa, Appliances, Parcel)</string>
+    <string name="customer_request_field_desc">Package Description</string>
+    <string name="customer_request_budget_dzd">Proposed Cash Budget (DZD)</string>
+    <string name="customer_request_add_photo">Upload Package Photo</string>
+    <string name="customer_request_details">Delivery Request Details</string>
+    <string name="customer_request_find_return">Find Drivers &amp; Return Trips</string>
+
+    <!-- Customer Driver Search & Offers -->
+    <string name="customer_drivers_title">Search Drivers &amp; Vehicles</string>
+    <string name="customer_filter_request_link">Match with Request (Return Cargo)</string>
+    <string name="customer_filter_date_enable">Filter by Target Date</string>
+    <string name="customer_filter_date_clear">All Dates</string>
+    <string name="customer_driver_completed_format">%1$d completed deliveries</string>
+    <string name="customer_driver_active_offer_format">Driver Offer: %1$s DZD</string>
+    <string name="customer_vehicle_photos">Vehicle Photos</string>
+    <string name="customer_no_open_request_for_booking">Create an open delivery request first to send a booking.</string>
+    <string name="customer_select_request_for_booking">Select Delivery Request</string>
+    <string name="customer_offers_title">Driver Offers &amp; Comparison</string>
+    <string name="customer_offer_inspect">Inspect Driver &amp; Vehicle</string>
+    <string name="customer_offer_diff_lower">%1$s DZD below budget</string>
+    <string name="customer_offer_diff_higher">%1$s DZD above budget</string>
+    <string name="customer_offer_diff_exact">Matches your budget</string>
+    <string name="customer_offer_accepted">Offer accepted, driver assigned, and competing offers closed.</string>
+    <string name="customer_offer_rejected">Driver offer rejected.</string>
+
+    <!-- Customer Delivery Tracking -->
+    <string name="customer_tracking_title">Delivery Tracking &amp; Ratings</string>
+    <string name="customer_tracking_empty">No deliveries found for this filter.</string>
+    <string name="customer_tracking_scheduled">Scheduled Pickup</string>
+    <string name="customer_tracking_deadline">Delivery Deadline</string>
+    <string name="customer_tracking_last_update">Last confirmed update: %1$s</string>
+    <string name="customer_tracking_step_accepted">Accepted</string>
+    <string name="customer_tracking_step_active">In Transit</string>
+    <string name="customer_tracking_step_completed">Delivered</string>
+    <string name="customer_confirm_delivery">Confirm Delivery Receipt</string>
+    <string name="customer_completion_confirmed">Customer delivery confirmation recorded.</string>
+    <string name="customer_waiting_customer_confirm">Driver marked delivered; confirm receipt to finalize.</string>
+    <string name="customer_cancel_delivery">Cancel Delivery</string>
+    <string name="customer_delivery_cancelled">Accepted delivery cancelled before start.</string>
+    <string name="customer_problem_reported">Problem report logged for administration review.</string>
+    <string name="customer_driver_rated">Thank you! Your driver rating and review have been saved.</string>
+
+    <!-- Customer Finance (Direct Cash) -->
+    <string name="customer_finance_title">Delivery Spending &amp; Costs</string>
+    <string name="customer_cash_policy_title">Direct Cash Settlement</string>
+    <string name="customer_cash_policy_desc">Individual customers pay the agreed cash amount directly to the driver upon delivery. LOADX does not add platform commissions for individual customers.</string>
+    <string name="customer_total_spending">Total Transportation Spending</string>
+    <string name="customer_completed_costs">Completed Delivery Costs</string>
+    <string name="customer_pending_costs">Pending Delivery Costs</string>
+    <string name="customer_monthly_spending">Monthly Spending</string>
+    <string name="customer_deliveries_count_format">%1$d deliveries</string>
+    <string name="customer_finance_empty">No completed or active deliveries recorded yet.</string>
+
+    <!-- Customer Profile & Notification Prefs -->
+    <string name="customer_profile_title">Customer Profile &amp; Preferences</string>
+    <string name="customer_profile_saved">Customer profile saved successfully.</string>
+    <string name="customer_account_info_title">Account Information</string>
+    <string name="customer_reg_date">Registration Date</string>
+    <string name="customer_account_status_label">Account Status</string>
+    <string name="customer_delivery_history_summary">Delivery History Summary</string>
+    <string name="customer_notif_prefs_title">Notification Preferences</string>
+    <string name="customer_notif_offers">Driver Offer Alerts</string>
+    <string name="customer_notif_shipments">Delivery Status Updates</string>
+    <string name="customer_notif_messages">Direct Chat Messages</string>
+
+    <!-- Phase 7: Maps, Location Search, GPS & Routes -->
+    <string name="loc_search_wilaya_hint">Search wilaya, code (01–58), or city...</string>
+    <string name="loc_select_wilaya_title">Select Wilaya &amp; City</string>
+    <string name="loc_no_matching_wilayas">No matching wilayas found</string>
+    <string name="loc_tap_to_search">Tap to search or choose</string>
+    <string name="loc_pick_on_map">Pick on Map</string>
+    <string name="loc_map_picker_pickup_title">Select Pickup Point on Map</string>
+    <string name="loc_map_picker_dest_title">Select Delivery Point on Map</string>
+    <string name="loc_map_tap_hint">Tap anywhere on the map to drop a pin, or choose a wilaya from the list.</string>
+    <string name="loc_selected_coords_format">Coordinates: %1$.5f, %2$.5f</string>
+    <string name="loc_coords_none">No coordinates set</string>
+    <string name="loc_confirm_point">Confirm Location</string>
+    <string name="loc_pickup_pin">Pickup</string>
+    <string name="loc_dest_pin">Destination</string>
+    <string name="loc_driver_pin">Driver</string>
+    <string name="loc_driver_shared_pos_format">Shared Driver Location (%1$s)</string>
+    <string name="loc_driver_gps_not_shared">Driver is not currently sharing GPS location.</string>
+    <string name="route_summary_title">Route &amp; Driving Distance</string>
+    <string name="route_distance_km_format">%1$.1f km</string>
+    <string name="route_duration_min_format">%1$d min</string>
+    <string name="route_duration_hr_min_format">%1$d h %2$d min</string>
+    <string name="route_calculating">Calculating driving route...</string>
+    <string name="route_recalculate">Calculate Route</string>
+    <string name="route_unavailable_title">Driving Distance &amp; ETA Unavailable</string>
+    <string name="route_unavailable_key">Google Maps &amp; Routes API key (MAPS_API_KEY) is not configured yet. Coordinates remain saved without simulated estimates.</string>
+    <string name="route_unavailable_offline">No internet connection available to compute road route.</string>
+    <string name="route_unavailable_coords">Select valid pickup and destination coordinates to calculate road distance.</string>
+    <string name="route_unavailable_no_route">No drivable road route was found between the selected points.</string>
+    <string name="route_unavailable_api">Routes service unavailable: %1$s</string>
+    <string name="map_interactive_unavailable_title">Interactive Map Waiting for MAPS_API_KEY</string>
+    <string name="map_interactive_unavailable_desc">Add MAPS_API_KEY in AI Studio Secrets to enable interactive Google Maps tiles and road polylines.</string>
+    <string name="map_route_overview_title">Route Map</string>
+    <string name="map_show_map">Show Route Map</string>
+    <string name="map_hide_map">Hide Map</string>
+    <string name="driver_gps_card_title">My Foreground Location &amp; GPS Sharing</string>
+    <string name="driver_gps_share_toggle">Share location for active shipments</string>
+    <string name="driver_gps_update_btn">Refresh My GPS Location</string>
+    <string name="driver_gps_permission_needed">Updating your location requires foreground location permission while using the app.</string>
+    <string name="driver_gps_permission_denied">Location permission denied. Enable it in app settings when you want to refresh your GPS position.</string>
+    <string name="driver_gps_disabled">Device GPS is turned off. Please enable Location Services in settings and retry.</string>
+    <string name="driver_gps_updated_msg">Location updated</string>
+    <string name="driver_gps_current_label_format">Current position: %1$s (%2$.4f, %3$.4f)</string>
+    <string name="driver_gps_last_updated_format">Last GPS refresh: %1$s</string>
+    <string name="driver_gps_outside_algeria">Note: Current coordinates are outside approximate Algeria bounds.</string>
+
+    <!-- Phase 8: Smart Matching System -->
+    <string name="driver_nav_smart_matches">Matches</string>
+    <string name="driver_home_smart_matches_btn">Smart Matches</string>
+    <string name="driver_stat_smart_matches">Smart Matches</string>
+    <string name="smart_match_title">Smart Matching Engine</string>
+    <string name="smart_match_subtitle">Ranked return cargo, partial-route corridors, and compatible freight to minimize empty return miles.</string>
+    <string name="smart_match_score_format">%1$d%% Match</string>
+    <string name="smart_match_route_exact_return">Exact Return</string>
+    <string name="smart_match_route_partial">Partial Route</string>
+    <string name="smart_match_route_exact_direct">Direct Route</string>
+    <string name="smart_match_route_compatible">Compatible Fit</string>
+    <string name="smart_match_factor_route">Route %1$d/%2$d</string>
+    <string name="smart_match_factor_vehicle">Vehicle %1$d/%2$d</string>
+    <string name="smart_match_factor_capacity">Capacity %1$d/%2$d</string>
+    <string name="smart_match_factor_schedule">Schedule %1$d/%2$d</string>
+    <string name="smart_match_factor_cargo">Cargo %1$d/%2$d</string>
+    <string name="smart_match_filter_all">All</string>
+    <string name="smart_match_filter_saved">Saved</string>
+    <string name="smart_match_filter_min_score_format">Min Score: %1$d%%</string>
+    <string name="smart_match_filter_wilaya">Filter by Wilaya</string>
+    <string name="smart_match_filter_compatible_only">Compatible Only</string>
+    <string name="smart_match_save_btn">Save</string>
+    <string name="smart_match_saved_btn">Saved</string>
+    <string name="smart_match_saved_msg">Match opportunity saved to your bookmarks.</string>
+    <string name="smart_match_removed_msg">Removed from saved matches.</string>
+    <string name="smart_match_accept_direct_btn">Direct Accept</string>
+    <string name="smart_match_accept_confirm_title">Confirm Direct Acceptance</string>
+    <string name="smart_match_accept_confirm_msg">Accept "%1$s" at the listed price of %2$s DZD using %3$s? This immediately locks in the shipment.</string>
+    <string name="smart_match_accept_success">Opportunity accepted and shipment created.</string>
+    <string name="smart_match_view_details">Details &amp; Route Map</string>
+    <string name="smart_match_hide_details">Hide Details</string>
+    <string name="smart_match_empty">No matching cargo opportunities found for the current filters.</string>
+    <string name="smart_match_distance_unavailable">Distance: Unavailable</string>
+    <string name="smart_match_recommended_vehicle_format">Matched Vehicle: %1$s (%2$s)</string>
+    <string name="smart_match_matched_trip_format">Corridor Trip: %1$s</string>
+    <string name="smart_match_incompat_not_approved">No approved vehicle</string>
+    <string name="smart_match_incompat_unavailable">Vehicle unavailable</string>
+    <string name="smart_match_incompat_driver_unavail">Driver status unavailable</string>
+    <string name="smart_match_incompat_no_vehicle">No compatible vehicle registered</string>
+    <string name="smart_match_incompat_capacity">Weight exceeds remaining capacity</string>
+    <string name="smart_match_incompat_category">Vehicle category mismatch</string>
+    <string name="smart_match_incompat_dimensions">Dimensions exceed cargo bay</string>
+    <string name="smart_match_incompat_date">Schedule conflicts with trip dates</string>
+    <string name="smart_match_incompat_closed">Request is no longer open</string>
+    <string name="smart_match_incompat_duplicate">Offer already submitted</string>
+    <string name="smart_match_live_preview_title">Live Compatible Drivers</string>
+    <string name="smart_match_live_preview_empty">Enter origin, destination, and weight to preview compatible drivers automatically.</string>
+    <string name="smart_match_live_preview_count_format">%1$d compatible drivers matched</string>
+    <string name="smart_match_compare_drivers_btn">Compare Drivers</string>
+    <string name="smart_match_compare_title">Compare Compatible Drivers</string>
+    <string name="smart_match_select_to_book">Request Booking</string>
+    <string name="smart_match_capacity_rem_format">%1$s / %2$s kg left</string>
+    <string name="smart_match_offered_price_format">Offered Price: %1$s DZD</string>
+    <string name="smart_match_request_date_format">Request Date: %1$s</string>
+
+    <!-- Phase 9: Real-Time Messaging System -->
+    <string name="msg_search_placeholder">Search by name, route, or message...</string>
+    <string name="msg_filter_all">All (%1$d)</string>
+    <string name="msg_filter_unread">Unread (%1$d)</string>
+    <string name="msg_filter_archived">Archived (%1$d)</string>
+    <string name="msg_no_filtered_results">No conversations match the current filter.</string>
+    <string name="msg_no_messages_yet">No messages yet. Say hello to start coordinating.</string>
+    <string name="msg_you_prefix">You: %1$s</string>
+    <string name="msg_ctx_cargo">Cargo Request</string>
+    <string name="msg_ctx_booking">Booking</string>
+    <string name="msg_ctx_offer">Transport Offer</string>
+    <string name="msg_ctx_shipment">Shipment</string>
+    <string name="msg_ctx_general">General Inquiry</string>
+    <string name="msg_status_open">Open</string>
+    <string name="msg_status_archived">Archived</string>
+    <string name="msg_archive_action">Archive</string>
+    <string name="msg_reopen_action">Reopen</string>
+    <string name="msg_archived_msg">Conversation archived.</string>
+    <string name="msg_reopened_msg">Conversation reopened.</string>
+    <string name="msg_load_older">Load older messages</string>
+    <string name="msg_loading_older">Loading older messages...</string>
+    <string name="msg_beginning_of_chat">Beginning of conversation</string>
+    <string name="msg_status_sending">Sending...</string>
+    <string name="msg_status_sent">Sent</string>
+    <string name="msg_status_read">Read</string>
+    <string name="msg_status_failed">Failed to send</string>
+    <string name="msg_retry_send">Retry</string>
+    <string name="msg_discard_failed">Dismiss</string>
+    <string name="msg_jump_to_latest">Latest</string>
+    <string name="msg_char_limit_format">%1$d / %2$d</string>
+    <string name="msg_return_to_context">Back to previous view</string>
+
+    <!-- Phase 10: Complete Notifications System -->
+    <string name="fcm_default_channel_id" translatable="false">loadx_general</string>
+    <string name="notif_channel_general_name">System &amp; General Alerts</string>
+    <string name="notif_channel_general_desc">Platform updates and general account notifications.</string>
+    <string name="notif_channel_messages_name">Real-Time Messages</string>
+    <string name="notif_channel_messages_desc">Instant alerts for new chat messages between drivers and cargo owners.</string>
+    <string name="notif_channel_matches_name">Cargo Opportunities &amp; Matches</string>
+    <string name="notif_channel_matches_desc">Compatible cargo requests, driver matches, and return cargo opportunities.</string>
+    <string name="notif_channel_offers_name">Offers &amp; Bookings</string>
+    <string name="notif_channel_offers_desc">New transport offers, booking requests, acceptances, and rejections.</string>
+    <string name="notif_channel_shipments_name">Shipment &amp; Delivery Updates</string>
+    <string name="notif_channel_shipments_desc">Live shipment progress and completed delivery confirmations.</string>
+    <string name="notif_channel_finance_name">Finance &amp; Reviews</string>
+    <string name="notif_channel_finance_desc">Payment updates, commissions, and new customer ratings.</string>
+    <string name="notif_channel_security_name">Account Security &amp; Verification</string>
+    <string name="notif_channel_security_desc">Critical updates on account status, vehicle reviews, and support responses.</string>
+
+    <string name="notif_center_title">Notification Center</string>
+    <string name="notif_center_subtitle">Real-time operational alerts and account activity</string>
+    <string name="notif_mark_all_read">Mark all read</string>
+    <string name="notif_marked_all_read_msg">All notifications marked as read.</string>
+    <string name="notif_deleted_msg">Notification deleted.</string>
+    <string name="notif_protected_security_badge">Protected account/finance alert</string>
+    <string name="notif_delete_cd">Delete notification</string>
+    <string name="notif_open_target">View details</string>
+    <string name="notif_load_older">Load older notifications</string>
+    <string name="notif_loading_older">Loading older notifications...</string>
+    <string name="notif_end_of_list">You are all caught up</string>
+    <string name="notif_filter_all">All (%1$d)</string>
+    <string name="notif_filter_unread">Unread (%1$d)</string>
+    <string name="notif_filter_messages">Messages</string>
+    <string name="notif_filter_cargo">Cargo &amp; Matches</string>
+    <string name="notif_filter_bookings">Bookings &amp; Offers</string>
+    <string name="notif_filter_shipments">Shipments</string>
+    <string name="notif_filter_finance">Finance &amp; Reviews</string>
+    <string name="notif_filter_security">Account &amp; Support</string>
+    <string name="notif_empty_filtered">No notifications in this category.</string>
+    <string name="notif_unread_badge_label">New</string>
+
+    <string name="notif_cat_cargo_opportunity">Cargo Opportunity</string>
+    <string name="notif_cat_return_match">Return Cargo Match</string>
+    <string name="notif_cat_driver_match">Compatible Driver</string>
+    <string name="notif_cat_booking_request">Booking Request</string>
+    <string name="notif_cat_offer_update">Offer Update</string>
+    <string name="notif_cat_shipment_update">Shipment Update</string>
+    <string name="notif_cat_delivery_completed">Delivery Completed</string>
+    <string name="notif_cat_message">New Message</string>
+    <string name="notif_cat_finance_update">Finance Update</string>
+    <string name="notif_cat_review_received">New Review</string>
+    <string name="notif_cat_vehicle_review">Vehicle Verification</string>
+    <string name="notif_cat_complaint_update">Complaint Update</string>
+    <string name="notif_cat_support_update">Support Response</string>
+    <string name="notif_cat_account_status">Account Status</string>
+    <string name="notif_cat_general">General Alert</string>
+
+    <string name="notif_perm_banner_title">Enable Push Notifications</string>
+    <string name="notif_perm_banner_body">Allow notifications to receive instant alerts for messages, cargo matches, bookings, and shipments in the background.</string>
+    <string name="notif_perm_enable_btn">Allow Notifications</string>
+    <string name="notif_perm_settings_btn">System Settings</string>
+    <string name="notif_perm_granted_label">Push notifications enabled</string>
+    <string name="notif_perm_denied_label">Notifications disabled on device</string>
+
+    <string name="notif_settings_title">Notification Settings</string>
+    <string name="notif_settings_subtitle">Manage alert categories pushed to your devices</string>
+    <string name="notif_pref_messages">Messages</string>
+    <string name="notif_pref_cargo_opportunities">Cargo Opportunities</string>
+    <string name="notif_pref_return_matches">Return Cargo Matches</string>
+    <string name="notif_pref_bookings">Bookings &amp; Offers</string>
+    <string name="notif_pref_shipments">Shipments &amp; Deliveries</string>
+    <string name="notif_pref_financial">Financial Updates</string>
+    <string name="notif_pref_reviews">Customer Reviews</string>
+    <string name="notif_pref_system">System Announcements</string>
+    <string name="notif_pref_security_policy_title">Account Security &amp; Verification Alerts</string>
+    <string name="notif_pref_security_policy_desc">Security policy: Account verification, suspension, and vehicle review alerts remain permanently enabled.</string>
+    <string name="notif_pref_saved_msg">Notification preferences saved.</string>
+    <string name="notif_devices_registered_format">Registered devices on account: %1$d</string>
+    <string name="notif_refresh_token_btn">Sync Device Token</string>
+    <string name="notif_token_refreshed_msg">Push notification token synced for this device.</string>
+    <string name="notif_token_unavailable_msg">Unable to refresh FCM token right now (check Google Play Services).</string>
+</resources>
+
+

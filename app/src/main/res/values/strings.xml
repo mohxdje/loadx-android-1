@@ -1,0 +1,977 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LOADX</string>
+    <string name="app_slogan">تحرك بذكاء. اربح أكثر.</string>
+    <string name="brand_badge_dz">الجزائر 🇩🇿</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">تحرك بذكاء. اربح أكثر.</string>
+    <string name="splash_subtitle">منصة لوجستية ذكية تربط الشاحنين والناقلين عبر 58 ولاية</string>
+    <string name="splash_loading">جاري تجهيز المنصة…</string>
+
+    <!-- Onboarding Common -->
+    <string name="action_skip">تخطي</string>
+    <string name="action_next">التالي</string>
+    <string name="action_back">السابق</string>
+    <string name="action_get_started">ابدأ الآن</string>
+    <string name="onboarding_step_format">الخطوة %1$d من %2$d</string>
+
+    <!-- Onboarding Screen 1 -->
+    <string name="onboarding_1_badge">شحن ذكي</string>
+    <string name="onboarding_1_title">انشر حمولتك أو اعثر على رحلة خلال ثوانٍ</string>
+    <string name="onboarding_1_desc">طابق الشحنات مع الناقلين الموثوقين على مساراتهم الفعلية لتقليل الرحلات الفارغة وزيادة الأرباح.</string>
+
+    <!-- Onboarding Screen 2 -->
+    <string name="onboarding_2_badge">تتبع وشفافية</string>
+    <string name="onboarding_2_title">إدارة واضحة للشحنات وأرباح مضمونة</string>
+    <string name="onboarding_2_desc">راقب حالة كل طلبية بوضوح، من نقطة الانطلاق وحتى التسليم النهائي، مع تفاصيل دقيقة للتكلفة والمسار.</string>
+
+    <!-- Onboarding Screen 3 -->
+    <string name="onboarding_3_badge">شبكة 58 ولاية</string>
+    <string name="onboarding_3_title">تغطية شاملة من الشمال إلى أقصى الجنوب</string>
+    <string name="onboarding_3_desc">شبكة لوجستية جزائرية متكاملة تربط الموانئ والمناطق الصناعية ومراكز التوزيع عبر كامل التراب الوطني.</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">تسجيل الدخول</string>
+    <string name="login_subtitle">ادخل إلى حسابك عبر البريد الإلكتروني وكلمة المرور</string>
+    <string name="login_email_label">البريد الإلكتروني</string>
+    <string name="login_email_hint">name@example.com</string>
+    <string name="login_password_label">كلمة المرور</string>
+    <string name="login_remember_me">تذكرني</string>
+    <string name="login_forgot_password">نسيت كلمة المرور؟</string>
+    <string name="login_submit">تسجيل الدخول</string>
+    <string name="login_no_account">ليس لديك حساب؟</string>
+    <string name="login_create_account">إنشاء حساب جديد</string>
+
+    <!-- Registration Screen -->
+    <string name="register_title">إنشاء حساب LOADX</string>
+    <string name="register_subtitle">أكمل بياناتك واختر نوع حسابك للبدء</string>
+    <string name="register_full_name">الاسم الكامل</string>
+    <string name="register_phone">رقم الهاتف</string>
+    <string name="register_phone_hint">+213 550 00 00 00</string>
+    <string name="register_confirm_password">تأكيد كلمة المرور</string>
+    <string name="register_account_type_label">نوع الحساب (اختر دوراً واحداً)</string>
+    <string name="role_driver">سائق</string>
+    <string name="role_driver_desc">نقل البضائع والرحلات بين الولايات</string>
+    <string name="role_merchant">تاجر</string>
+    <string name="role_merchant_desc">إدارة الشحنات التجارية والتوزيع</string>
+    <string name="role_customer">عميل فردي</string>
+    <string name="role_customer_desc">إرسال الطرود والشحنات الشخصية</string>
+    <string name="register_accept_terms">أوافق على الشروط والأحكام</string>
+    <string name="register_view_terms">عرض الشروط</string>
+    <string name="register_accept_privacy">أوافق على سياسة الخصوصية</string>
+    <string name="register_view_privacy">عرض السياسة</string>
+    <string name="register_submit">إنشاء الحساب</string>
+    <string name="register_already_have_account">لديك حساب بالفعل؟</string>
+    <string name="register_sign_in">تسجيل الدخول</string>
+    <string name="terms_dialog_title">الشروط والأحكام</string>
+    <string name="terms_dialog_body">باستخدامك لمنصة LOADX، فإنك تلتزم بتقديم بيانات صحيحة، واحترام القوانين الجزائرية للنقل واللوجستيات، والالتزام بدور حساب واحد لكل مستخدم، وعدم استخدام المنصة لأي أنشطة غير مشروعة.</string>
+    <string name="privacy_dialog_title">سياسة الخصوصية</string>
+    <string name="privacy_dialog_body">تحفظ LOADX بياناتك الشخصية (الاسم، البريد الإلكتروني، رقم الهاتف، ونوع الحساب) بشكل آمن عبر Firebase Authentication وCloud Firestore ولا تشاركها مع أي طرف ثالث غير مصرح به.</string>
+    <string name="action_close">إغلاق</string>
+
+    <!-- Forgot Password Screen -->
+    <string name="forgot_title">استعادة كلمة المرور</string>
+    <string name="forgot_subtitle">أدخل بريدك الإلكتروني وسنرسل لك رابطاً لإعادة تعيين كلمة المرور عبر Firebase.</string>
+    <string name="forgot_submit">إرسال رابط الاستعادة</string>
+    <string name="forgot_success_title">تم إرسال رابط إعادة التعيين</string>
+    <string name="forgot_success_body">تحقق من صندوق الوارد أو مجلد الرسائل غير المرغوب فيها لبريدك الإلكتروني.</string>
+
+    <!-- Email Verification Screen -->
+    <string name="verify_title">تفعيل البريد الإلكتروني</string>
+    <string name="verify_subtitle">تم إرسال رسالة تحقق إلى بريدك الإلكتروني. يجب تأكيد بريدك الإلكتروني قبل المتابعة.</string>
+    <string name="verify_status_pending">البريد الإلكتروني غير مُفعّل بعد</string>
+    <string name="verify_status_note">لن يتم اعتبار البريد الإلكتروني مُفعّلاً أو منح شارة التوثيق إلا بعد تأكيد الرابط من بريدك.</string>
+    <string name="verify_check_now">تحقّق من التفعيل الآن</string>
+    <string name="verify_resend">إعادة إرسال رسالة التحقق</string>
+    <string name="verify_resend_cooldown">إعادة الإرسال بعد %1$d ث</string>
+    <string name="verify_resend_sent">تم إرسال رسالة تحقق جديدة إلى بريدك الإلكتروني.</string>
+    <string name="verify_still_unverified">لم يتم تفعيل البريد الإلكتروني بعد. افتح الرابط المرسل ثم أعد المحاولة.</string>
+    <string name="verify_sign_out">تسجيل الخروج</string>
+
+    <!-- Hidden Executive Admin Login -->
+    <string name="admin_login_title">دخول الإدارة التنفيذية</string>
+    <string name="admin_login_subtitle">بوابة مخصصة للمسؤولين المعتمدين على الخادم (CEO / CTO / CMO)</string>
+    <string name="admin_role_label">المنصب التنفيذي</string>
+    <string name="admin_role_ceo">CEO • الرئيس التنفيذي</string>
+    <string name="admin_role_cto">CTO • المدير التقني</string>
+    <string name="admin_role_cmo">CMO • مدير التسويق</string>
+    <string name="admin_login_submit">تحقق وتسجيل الدخول</string>
+    <string name="admin_security_notice">يتم التحقق من الصلاحيات حصرياً عبر خادم Firebase وسجلات الإدارة المحمية.</string>
+
+    <!-- Authenticated Session Screen (Phase 2 Verified State) -->
+    <string name="auth_home_badge">المرحلة 2 • جلسة موثقة</string>
+    <string name="auth_home_welcome">مرحباً، %1$s</string>
+    <string name="auth_home_phase_note">اكتملت المصادقة بنجاح. لوحات التحكم الخاصة بالسائق والتاجر والعميل ستُضاف في المرحلة القادمة.</string>
+    <string name="badge_verified">موثّق</string>
+    <string name="badge_executive">إدارة تنفيذية</string>
+    <string name="profile_email_label">البريد الإلكتروني</string>
+    <string name="profile_phone_label">رقم الهاتف</string>
+    <string name="profile_role_label">نوع الحساب</string>
+    <string name="profile_status_label">حالة الحساب</string>
+    <string name="profile_reg_date_label">تاريخ التسجيل</string>
+    <string name="status_active">نشط</string>
+    <string name="status_pending">بانتظار التفعيل</string>
+    <string name="status_suspended">معلّق</string>
+    <string name="action_sign_out">تسجيل الخروج</string>
+
+    <!-- Validation & Auth Errors -->
+    <string name="err_full_name_required">يرجى إدخال الاسم الكامل.</string>
+    <string name="err_full_name_short">الاسم الكامل يجب أن يكون حرفين على الأقل.</string>
+    <string name="err_full_name_long">الاسم الكامل طويل جداً.</string>
+    <string name="err_email_required">يرجى إدخال البريد الإلكتروني.</string>
+    <string name="err_email_invalid">صيغة البريد الإلكتروني غير صحيحة.</string>
+    <string name="err_phone_required">يرجى إدخال رقم الهاتف.</string>
+    <string name="err_phone_invalid">يرجى إدخال رقم هاتف صحيح (8 أرقام على الأقل).</string>
+    <string name="err_password_required">يرجى إدخال كلمة المرور.</string>
+    <string name="err_password_short">كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.</string>
+    <string name="err_password_weak">يجب أن تحتوي كلمة المرور على حروف وأرقام.</string>
+    <string name="err_confirm_mismatch">كلمتا المرور غير متطابقتين.</string>
+    <string name="err_account_type_required">يرجى اختيار نوع الحساب (سائق أو تاجر أو عميل فردي).</string>
+    <string name="err_terms_required">يجب الموافقة على الشروط والأحكام.</string>
+    <string name="err_privacy_required">يجب الموافقة على سياسة الخصوصية.</string>
+
+    <string name="auth_err_invalid_credentials">البريد الإلكتروني أو كلمة المرور غير صحيحة.</string>
+    <string name="auth_err_user_not_found">لا يوجد حساب مسجل بهذا البريد الإلكتروني.</string>
+    <string name="auth_err_email_in_use">هذا البريد الإلكتروني مسجل مسبقاً.</string>
+    <string name="auth_err_weak_password">كلمة المرور ضعيفة جداً، اختر كلمة مرور أقوى.</string>
+    <string name="auth_err_network">تعذر الاتصال بالشبكة. تحقق من الإنترنت وحاول مجدداً.</string>
+    <string name="auth_err_too_many_requests">محاولات كثيرة متتالية. يرجى الانتظار قليلاً ثم إعادة المحاولة.</string>
+    <string name="auth_err_suspended">هذا الحساب معلّق حالياً. تواصل مع الدعم.</string>
+    <string name="auth_err_banned">تم حظر هذا الحساب نهائياً من المنصة.</string>
+    <string name="auth_err_admin_unverified">يجب تفعيل البريد الإلكتروني لحساب الإدارة قبل تسجيل الدخول.</string>
+    <string name="auth_err_admin_unauthorized">هذا الحساب غير مخوّل للوصول إلى الإدارة التنفيذية.</string>
+    <string name="auth_err_admin_role_mismatch">المنصب التنفيذي المختار لا يطابق الصلاحية المعتمدة لهذا الحساب على الخادم.</string>
+    <string name="auth_err_provider_disabled">مصادقة البريد الإلكتروني وكلمة المرور غير مفعّلة في Firebase Console بعد.</string>
+    <string name="auth_err_unexpected">حدث خطأ غير متوقع أثناء المصادقة. حاول مجدداً.</string>
+
+    <!-- Foundation Hub & Preferences -->
+    <string name="hub_welcome_title">مرحباً بك في LOADX</string>
+    <string name="hub_welcome_subtitle">البنية الأساسية للتطبيق جاهزة — اختر المظهر واللغة المناسبة لك.</string>
+    <string name="hub_phase_badge">المرحلة 1 • البنية التأسيسية</string>
+    <string name="hub_settings_button">الإعدادات</string>
+    <string name="hub_replay_onboarding">عرض الشاشات التعريفية</string>
+    <string name="hub_quick_controls_title">التخصيص الفوري</string>
+    <string name="hub_language_label">اللغة</string>
+    <string name="hub_theme_label">المظهر</string>
+
+    <string name="prefs_title">المظهر واللغة</string>
+    <string name="prefs_subtitle">يتم حفظ تفضيلاتك تلقائياً وتطبيقها فوراً على كامل التطبيق</string>
+    <string name="prefs_theme_section">وضع المظهر</string>
+    <string name="prefs_theme_system">افتراضي النظام</string>
+    <string name="prefs_theme_system_desc">يتبع إعدادات جهازك تلقائياً</string>
+    <string name="prefs_theme_light">الوضع الفاتح</string>
+    <string name="prefs_theme_light_desc">خلفية بيضاء نقية مع أزرق #2563EB</string>
+    <string name="prefs_theme_dark">الوضع الداكن</string>
+    <string name="prefs_theme_dark_desc">كحلي داكن وأسود مع سماوي #38BDF8</string>
+    <string name="prefs_language_section">لغة التطبيق</string>
+    <string name="prefs_lang_arabic">العربية</string>
+    <string name="prefs_lang_arabic_desc">اللغة الافتراضية • اتجاه من اليمين إلى اليسار (RTL)</string>
+    <string name="prefs_lang_english">English</string>
+    <string name="prefs_lang_english_desc">اتجاه من اليسار إلى اليمين (LTR)</string>
+    <string name="prefs_brand_card_title">هوية LOADX</string>
+    <string name="prefs_brand_card_desc">تحرك بذكاء. اربح أكثر. — منصة لوجستية جزائرية أصلية.</string>
+
+    <!-- Executive Administration Navigation -->
+    <string name="exec_nav_dashboard">لوحة القيادة</string>
+    <string name="exec_nav_users">المستخدمون</string>
+    <string name="exec_nav_vehicles">المركبات</string>
+    <string name="exec_nav_operations">العمليات</string>
+    <string name="exec_nav_finance">المالية</string>
+    <string name="exec_nav_complaints">الشكاوى</string>
+    <string name="exec_nav_support">الدعم الفني</string>
+    <string name="exec_nav_activity_log">سجل النشاط</string>
+    <string name="exec_nav_system_health">صحة النظام</string>
+    <string name="exec_nav_backups">النسخ الاحتياطي</string>
+    <string name="exec_nav_settings">الإعدادات</string>
+    <string name="exec_nav_group_core">الإدارة الأساسية</string>
+    <string name="exec_nav_group_governance">العمليات والمالية والرقابة</string>
+    <string name="exec_nav_group_infra">البنية التحتية والنظام</string>
+    <string name="exec_drawer_subtitle">بوابة الإدارة التنفيذية</string>
+
+    <!-- Top Bar & Overview -->
+    <string name="exec_welcome_title">مرحباً، %1$s</string>
+    <string name="exec_welcome_subtitle">متابعة مباشرة وموحدة لمنصة LOADX اللوجستية — بيانات فعلية من Cloud Firestore</string>
+    <string name="exec_notifications_title">التنبيهات التنفيذية</string>
+    <string name="exec_notifications_empty">لا توجد تنبيهات جديدة حالياً.</string>
+    <string name="exec_pending_queues_title">قوائم المراجعة العاجلة</string>
+    <string name="exec_pending_vehicle_reqs">طلبات تعديل المركبات المعلقة</string>
+    <string name="exec_pending_complaints">الشكاوى الجديدة</string>
+    <string name="exec_pending_tickets">تذاكر الدعم المفتوحة</string>
+    <string name="exec_live_stats_title">إحصائيات المنصة المباشرة</string>
+
+    <!-- 12 KPI Statistics -->
+    <string name="kpi_total_users">إجمالي المستخدمين</string>
+    <string name="kpi_total_drivers">إجمالي السائقين</string>
+    <string name="kpi_total_merchants">إجمالي التجار</string>
+    <string name="kpi_total_customers">إجمالي العملاء الأفراد</string>
+    <string name="kpi_total_vehicles">إجمالي المركبات المسجلة</string>
+    <string name="kpi_active_requests">طلبات النقل النشطة</string>
+    <string name="kpi_active_trips">الرحلات النشطة</string>
+    <string name="kpi_completed_trips">الرحلات المكتملة</string>
+    <string name="kpi_cancelled_ops">العمليات الملغاة</string>
+    <string name="kpi_total_commissions">إجمالي عمولات المنصة</string>
+    <string name="kpi_collected_commissions">العمولات المحصّلة</string>
+    <string name="kpi_outstanding_commissions">العمولات المستحقة</string>
+    <string name="currency_dzd_format">%1$,.0f دج</string>
+
+    <!-- Common Admin Dialogs & Actions -->
+    <string name="admin_action_confirm_title">تأكيد الإجراء الإداري</string>
+    <string name="admin_reason_label">سبب الإجراء (إلزامي)</string>
+    <string name="admin_reason_hint">اكتب سبباً واضحاً يُسجل في سجل التدقيق غير القابل للتعديل…</string>
+    <string name="admin_reason_error">يجب كتابة سبب لا يقل عن 3 أحرف.</string>
+    <string name="admin_action_confirm">تأكيد وتنفيذ</string>
+    <string name="admin_action_cancel">إلغاء</string>
+    <string name="admin_action_success_user">تم تحديث حالة المستخدم وإشعاره وتسجيل العملية في سجل النشاط.</string>
+    <string name="admin_action_success_vehicle">تم حفظ قرار المركبة وإشعار السائق وتسجيل العملية.</string>
+    <string name="admin_action_success_operation">تم تحديث تحقيق العملية وتسجيله في سجل النشاط.</string>
+    <string name="admin_action_success_finance">تم تسجيل تحصيل العمولة وتوثيقه في سجل النشاط.</string>
+    <string name="admin_action_success_complaint">تم حفظ قرار الشكوى وإشعار المشتكي وتسجيل العملية.</string>
+    <string name="admin_action_success_support">تم تحديث تذكرة الدعم وإرسال الرد وتسجيل العملية.</string>
+    <string name="admin_action_success_backup_job">تم إرسال طلب النسخ/الاستعادة إلى قائمة انتظار الخادم الآمن.</string>
+    <string name="admin_action_error">تعذر إتمام الإجراء: %1$s</string>
+    <string name="admin_loading">جاري التحميل من Firestore…</string>
+    <string name="admin_stream_error">خطأ في قراءة Firestore: %1$s</string>
+    <string name="admin_empty_title">لا توجد سجلات مطابقة</string>
+    <string name="admin_empty_desc">سيتم عرض البيانات هنا تلقائياً فور توفرها في قاعدة بيانات Firestore.</string>
+
+    <!-- User Management -->
+    <string name="users_search_hint">ابحث بالاسم أو البريد أو رقم الهاتف…</string>
+    <string name="users_filter_all">الكل</string>
+    <string name="users_completed_ops">العمليات المكتملة: %1$d</string>
+    <string name="users_rating_format">التقييم: %1$.1f (%2$d)</string>
+    <string name="status_banned">محظور نهائياً</string>
+    <string name="user_action_activate">تفعيل الحساب</string>
+    <string name="user_action_suspend">تعليق مؤقت</string>
+    <string name="user_action_ban">حظر نهائي</string>
+    <string name="user_action_restore">استعادة الحساب</string>
+    <string name="user_inspect_title">تفاصيل وإدارة المستخدم</string>
+
+    <!-- Vehicle Management -->
+    <string name="vehicles_tab_fleet">المركبات المسجلة</string>
+    <string name="vehicles_tab_requests">طلبات التعديل</string>
+    <string name="vehicle_plate_label">الترقيم: %1$s</string>
+    <string name="vehicle_capacity_label">الحمولة: %1$.0f كغ</string>
+    <string name="vehicle_approve">اعتماد</string>
+    <string name="vehicle_reject">رفض</string>
+    <string name="vehicle_suspend">تعليق المركبة</string>
+    <string name="vehicle_status_pending">قيد المراجعة</string>
+    <string name="vehicle_status_approved">معتمدة</string>
+    <string name="vehicle_status_rejected">مرفوضة</string>
+    <string name="vehicle_status_suspended">معلقة</string>
+
+    <!-- Operations Management -->
+    <string name="ops_tab_requests">طلبات النقل</string>
+    <string name="ops_tab_trips">الرحلات المنشورة</string>
+    <string name="ops_tab_shipments">الشحنات المقبولة</string>
+    <string name="ops_tab_active">العمليات النشطة</string>
+    <string name="ops_tab_completed">العمليات المكتملة</string>
+    <string name="ops_tab_cancelled">العمليات الملغاة</string>
+    <string name="ops_problem_reported">بلاغ مشكلة</string>
+    <string name="ops_dual_confirmed">مؤكدة من الطرفين</string>
+    <string name="ops_awaiting_dual_confirm">بانتظار تأكيد الطرفين</string>
+    <string name="ops_investigate_button">فحص وتحقيق</string>
+    <string name="ops_notes_label">ملاحظات التحقيق الإداري</string>
+    <string name="ops_cancel_operation">إلغاء العملية</string>
+
+    <!-- Financial Management -->
+    <string name="finance_cash_rule_title">آلية الدفع والعمولات الشهرية</string>
+    <string name="finance_cash_rule_desc" formatted="false">يتم دفع أجرة النقل نقداً مباشرة بين العميل والسائق. تتراكم عمولات LOADX شهرياً (15% على السائقين، 10% على التجار) وتُسدد للمنصة بشكل منفصل. لا تُحتسب العمولة إلا للعمليات المكتملة والمؤكدة من الطرفين.</string>
+    <string name="finance_driver_rate" formatted="false">عمولة السائق (15%)</string>
+    <string name="finance_merchant_rate" formatted="false">عمولة التاجر (10%)</string>
+    <string name="finance_monthly_reports">التقارير المالية الشهرية</string>
+    <string name="finance_ledger_title">سجل العمولات المستحقة والمحصّلة</string>
+    <string name="finance_mark_collected">تسجيل التحصيل</string>
+    <string name="finance_status_collected">محصّلة</string>
+    <string name="finance_status_outstanding">مستحقة</string>
+
+    <!-- Complaints & Technical Support -->
+    <string name="complaint_filter_new">جديدة</string>
+    <string name="complaint_filter_review">قيد المراجعة</string>
+    <string name="complaint_filter_resolved">تم الحل</string>
+    <string name="complaint_filter_rejected">مرفوضة</string>
+    <string name="complaint_response_label">رد الإدارة للمشتكي</string>
+    <string name="complaint_decision_label">قرار الإدارة وسببه</string>
+    <string name="complaint_mark_review">بدء المراجعة</string>
+    <string name="complaint_resolve">حل الشكوى</string>
+    <string name="complaint_reject">رفض الشكوى</string>
+    <string name="complaint_involved_accounts">الأطراف المعنية</string>
+    <string name="support_status_open">مفتوحة</string>
+    <string name="support_status_progress">قيد المعالجة</string>
+    <string name="support_status_resolved">محلولة</string>
+    <string name="support_status_closed">مغلقة</string>
+    <string name="support_reply_label">الرد الفني</string>
+
+    <!-- Activity Log -->
+    <string name="audit_immutable_banner">سجل تدقيق محمي وغير قابل للتعديل أو الحذف من أي مسؤول.</string>
+    <string name="audit_actor_format">%1$s (%2$s)</string>
+
+    <!-- System Health -->
+    <string name="health_refresh">فحص مباشر الآن</string>
+    <string name="health_status_operational">يعمل بشكل سليم</string>
+    <string name="health_status_degraded">أداء منخفض</string>
+    <string name="health_status_outage">متوقف / خطأ</string>
+    <string name="health_status_unverified">غير مُتحقق منه</string>
+    <string name="health_latency_format">زمن الاستجابة: %1$d مللي ثانية</string>
+    <string name="health_events_title">الأحداث والأخطاء التقنية</string>
+    <string name="health_service_auth">Firebase Authentication</string>
+    <string name="health_service_firestore">Cloud Firestore</string>
+    <string name="health_service_storage">Firebase Storage</string>
+    <string name="health_service_fcm">Firebase Cloud Messaging</string>
+
+    <!-- Backups -->
+    <string name="backup_policy_title">سياسة النسخ الاحتياطي</string>
+    <string name="backup_policy_desc">نسخ احتياطي أسبوعي مجدول مع فترة احتفاظ لمدة سنة كاملة (365 يوماً). يتم تنفيذ الإنشاء والاستعادة عبر خدمات الخادم الآمنة فقط.</string>
+    <string name="backup_request_create">طلب نسخة احتياطية</string>
+    <string name="backup_request_restore">طلب استعادة</string>
+    <string name="backup_available_title">النسخ الاحتياطية المتاحة</string>
+    <string name="backup_jobs_title">طلبات الخادم المجدولة</string>
+    <string name="backup_retention_format">الاحتفاظ: %1$d يوماً</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_loadx_logo">شعار LOADX</string>
+    <string name="cd_back_button">رجوع</string>
+    <string name="cd_settings_button">فتح إعدادات المظهر واللغة</string>
+    <string name="cd_onboarding_illustration">رسم توضيحي للوجستيات LOADX</string>
+    <string name="cd_toggle_password">إظهار أو إخفاء كلمة المرور</string>
+    <string name="cd_verified_badge">حساب موثّق بالبريد الإلكتروني</string>
+    <string name="cd_open_drawer">فتح قائمة التنقل</string>
+    <string name="cd_notifications_button">فتح التنبيهات</string>
+    <string name="cd_profile_avatar">صورة الملف الشخصي</string>
+
+    <!-- Driver Dashboard Navigation & Common -->
+    <string name="driver_role_badge">سائق موثّق</string>
+    <string name="driver_nav_home">الرئيسية</string>
+    <string name="driver_nav_vehicles">المركبات</string>
+    <string name="driver_nav_trips">الرحلات</string>
+    <string name="driver_nav_cargo">الحمولات</string>
+    <string name="driver_nav_finance">المالية</string>
+    <string name="driver_nav_messages">الرسائل</string>
+    <string name="driver_nav_profile">حسابي</string>
+    <string name="driver_notifications_title">إشعارات السائق</string>
+    <string name="driver_notifications_empty">لا توجد إشعارات جديدة حالياً.</string>
+    <string name="driver_mark_read">تمت القراءة</string>
+
+    <!-- Driver Availability -->
+    <string name="driver_availability_title">حالة التوفر الحالية</string>
+    <string name="driver_avail_available">متاح للعمل</string>
+    <string name="driver_avail_on_trip">في رحلة</string>
+    <string name="driver_avail_unavailable">غير متاح</string>
+    <string name="driver_availability_updated">تم تحديث حالة التوفر بنجاح.</string>
+
+    <!-- Driver Home -->
+    <string name="driver_welcome_format">مرحباً، %1$s</string>
+    <string name="driver_home_subtitle">إدارة أسطولك، رحلاتك، حمولات العودة الذكية، وأرباحك في مكان واحد.</string>
+    <string name="driver_stat_vehicles">مركباتي</string>
+    <string name="driver_stat_active_trips">رحلات نشطة</string>
+    <string name="driver_stat_return_matches">تطابقات العودة</string>
+    <string name="driver_stat_open_cargo">حمولات متاحة</string>
+    <string name="driver_stat_completed_jobs">مهام مكتملة</string>
+    <string name="driver_stat_net_earnings">صافي الأرباح (دج)</string>
+    <string name="driver_quick_publish_trip">نشر رحلة جديدة</string>
+    <string name="driver_quick_browse_cargo">تصفح الحمولات</string>
+    <string name="driver_recent_notifications">أحدث الإشعارات</string>
+    <string name="driver_return_matches_highlight">فرص حمولات العودة المطابقة لمساراتك</string>
+
+    <!-- Vehicle Management -->
+    <string name="driver_vehicles_title">أسطول المركبات</string>
+    <string name="driver_add_vehicle">إضافة مركبة</string>
+    <string name="driver_edit_vehicle">تعديل المركبة</string>
+    <string name="driver_delete_vehicle">حذف المركبة</string>
+    <string name="driver_delete_vehicle_confirm">هل أنت متأكد من حذف هذه المركبة نهائياً؟</string>
+    <string name="driver_vehicle_category">فئة المركبة</string>
+    <string name="driver_vehicle_brand_model">الماركة والطراز</string>
+    <string name="driver_vehicle_plate">رقم التسجيل / اللوحة</string>
+    <string name="driver_vehicle_registration_info">معلومات البطاقة الرمادية والتسجيل</string>
+    <string name="driver_vehicle_year">سنة الصنع</string>
+    <string name="driver_vehicle_max_capacity">الحمولة القصوى (كغ)</string>
+    <string name="driver_vehicle_avail_capacity">الحمولة المتاحة حالياً (كغ)</string>
+    <string name="driver_vehicle_avail_status">حالة جاهزية المركبة</string>
+    <string name="driver_vehicle_photos">صور المركبة</string>
+    <string name="driver_upload_photo">رفع صورة من المعرض</string>
+    <string name="driver_uploading_photo">جاري رفع الصورة إلى Firebase Storage…</string>
+    <string name="driver_vehicle_saved">تم حفظ بيانات المركبة بنجاح.</string>
+    <string name="driver_vehicle_deleted">تم حذف المركبة بنجاح.</string>
+    <string name="driver_vehicle_status_updated">تم تحديث جاهزية المركبة.</string>
+    <string name="driver_vehicle_edit_resets_notice">ملاحظة: تعديل مواصفات أو صور المركبة يعيدها إلى حالة المراجعة الإدارية.</string>
+    <string name="driver_vehicles_empty">لم تقم بإضافة أي مركبة بعد. أضف مركبتك للبدء في نشر الرحلات وتقديم العروض.</string>
+
+    <string name="veh_cat_van">شاحنة صغيرة (Van / Fourgon)</string>
+    <string name="veh_cat_renault_master">رينو ماستر (Renault Master)</string>
+    <string name="veh_cat_pickup">شاحنة بيك أب (Pickup Truck)</string>
+    <string name="veh_cat_medium">شاحنة متوسطة (Medium Truck)</string>
+    <string name="veh_cat_large">شاحنة كبيرة (Large Truck)</string>
+    <string name="veh_cat_refrigerated">شاحنة مبردة (Refrigerated)</string>
+    <string name="veh_cat_other">مركبة تجارية أخرى</string>
+
+    <string name="veh_avail_available">متاحة</string>
+    <string name="veh_avail_in_trip">في مهمة</string>
+    <string name="veh_avail_maintenance">في الصيانة</string>
+    <string name="veh_avail_unavailable">غير متاحة</string>
+
+    <!-- Trip Management -->
+    <string name="driver_trips_title">إدارة الرحلات والشحنات</string>
+    <string name="driver_publish_trip">نشر رحلة</string>
+    <string name="driver_edit_trip">تعديل الرحلة</string>
+    <string name="driver_cancel_trip">إلغاء الرحلة</string>
+    <string name="driver_cancel_reason">سبب الإلغاء</string>
+    <string name="driver_trip_departure_city">ولاية الانطلاق</string>
+    <string name="driver_trip_destination_city">ولاية الوجهة</string>
+    <string name="driver_trip_departure_date">تاريخ الانطلاق</string>
+    <string name="driver_trip_return_date">تاريخ العودة المتوقع</string>
+    <string name="driver_trip_select_vehicle">اختيار المركبة</string>
+    <string name="driver_trip_capacity_kg">السعة المتاحة للرحلة (كغ)</string>
+    <string name="driver_trip_notes">ملاحظات إضافية</string>
+    <string name="driver_trip_published">تم نشر الرحلة بنجاح.</string>
+    <string name="driver_trip_updated">تم تحديث تفاصيل الرحلة.</string>
+    <string name="driver_trip_cancelled">تم إلغاء الرحلة.</string>
+    <string name="driver_shipment_updated">تم تحديث حالة الشحنة بنجاح.</string>
+    <string name="driver_tab_active_trips">الرحلات النشطة</string>
+    <string name="driver_tab_accepted_shipments">الشحنات المقبولة</string>
+    <string name="driver_tab_completed_trips">المكتملة والملغاة</string>
+    <string name="driver_start_shipment">بدء التنفيذ</string>
+    <string name="driver_confirm_delivery">تأكيد التسليم (السائق)</string>
+    <string name="driver_report_problem">الإبلاغ عن مشكلة</string>
+    <string name="driver_problem_note_hint">اشرح المشكلة بوضوح للمراجعة الإدارية</string>
+    <string name="driver_trip_details">تفاصيل الرحلة</string>
+    <string name="driver_trips_empty">لا توجد رحلات في هذا القسم حالياً.</string>
+    <string name="driver_no_vehicle_for_trip">أضف مركبة متاحة أولاً قبل نشر رحلة.</string>
+    <string name="driver_date_plus_day">+ يوم</string>
+    <string name="driver_date_minus_day">- يوم</string>
+
+    <!-- Cargo Opportunities & Return Cargo Matching -->
+    <string name="driver_cargo_title">فرص الشحن ومطابقة العودة</string>
+    <string name="driver_cargo_tab_return">حمولات العودة</string>
+    <string name="driver_cargo_tab_all">الحمولات المتاحة</string>
+    <string name="driver_cargo_tab_offers">عروضي والحجوزات</string>
+    <string name="driver_return_match_badge">تطابق رحلة العودة</string>
+    <string name="driver_normal_cargo_badge">فرصة شحن عادية</string>
+    <string name="driver_matched_trip_format">يطابق رحلتك: %1$s</string>
+    <string name="driver_submit_offer">تقديم عرض نقل</string>
+    <string name="driver_offer_submitted">تم إرسال عرضك لصاحب الحمولة بنجاح.</string>
+    <string name="driver_offer_withdrawn">تم سحب العرض.</string>
+    <string name="driver_booking_accepted">تم قبول طلب الحجز وإنشاء شحنة نشطة.</string>
+    <string name="driver_booking_rejected">تم رفض طلب الحجز.</string>
+    <string name="driver_offer_price_dzd">السعر المقترح (دج)</string>
+    <string name="driver_offer_message">رسالة لصاحب الحمولة</string>
+    <string name="driver_withdraw_offer">سحب العرض</string>
+    <string name="driver_accept_booking">قبول الحجز</string>
+    <string name="driver_reject_booking">رفض الحجز</string>
+    <string name="driver_incoming_booking_badge">طلب حجز وارد</string>
+    <string name="driver_outgoing_offer_badge">عرض مرسل</string>
+    <string name="driver_message_owner">مراسلة صاحب الحمولة</string>
+    <string name="driver_cargo_empty_return">لا توجد حمولات متطابقة مع مسار العودة لرحلاتك المنشورة حالياً.</string>
+    <string name="driver_cargo_empty_all">لا توجد طلبات نقل مفتوحة حالياً.</string>
+    <string name="driver_offers_empty">لا توجد عروض أو طلبات حجز مسجلة بعد.</string>
+    <string name="driver_offer_incompat_no_vehicle">أضف مركبة متاحة لتقديم عرض.</string>
+    <string name="driver_offer_incompat_category">فئة مركبتك لا تطابق المتطلبات.</string>
+    <string name="driver_offer_incompat_capacity">السعة المتاحة أقل من وزن الحمولة.</string>
+    <string name="driver_offer_incompat_duplicate">لقد قدمت عرضاً مسبقاً على هذه الحمولة.</string>
+    <string name="driver_offer_blocked_msg">لا يمكن إرسال العرض: تحقق من توفر المركبة أو السعة أو وجود عرض سابق.</string>
+
+    <!-- Driver Finance -->
+    <string name="driver_finance_title">الملخص المالي والعمولات</string>
+    <string name="driver_cash_policy_title" formatted="false">نظام الدفع النقدي المباشر وعمولة 15%</string>
+    <string name="driver_cash_policy_desc" formatted="false">يدفع التاجر أو الزبون مباشرة للسائق نقداً. تُحتسب عمولة المنصة بنسبة 15% فقط على العمليات المكتملة والمؤكدة من الطرفين وتُسدد شهرياً للإدارة.</string>
+    <string name="driver_total_earnings">إجمالي المداخيل المكتملة</string>
+    <string name="driver_pending_earnings">مداخيل قيد التنفيذ</string>
+    <string name="driver_commission_15_label" formatted="false">عمولة السائق (15%)</string>
+    <string name="driver_commission_collected">العمولات المسددة</string>
+    <string name="driver_commission_outstanding">العمولات المستحقة</string>
+    <string name="driver_monthly_commission_summary">ملخص العمولات الشهري</string>
+    <string name="driver_transaction_history">سجل المعاملات والدفعات</string>
+    <string name="driver_finance_empty">لا توجد سجلات مالية أو عمولات بعد.</string>
+
+    <!-- Messages & Profile -->
+    <string name="driver_messages_title">المحادثات</string>
+    <string name="driver_messages_empty">لا توجد محادثات بعد. ابدأ المراسلة من تفاصيل أي حمولة أو شحنة.</string>
+    <string name="driver_type_message">اكتب رسالتك هنا…</string>
+    <string name="driver_send_message">إرسال</string>
+    <string name="driver_profile_title">ملف السائق والتقييمات</string>
+    <string name="driver_edit_profile">تحديث الملف الشخصي</string>
+    <string name="driver_change_photo">تغيير الصورة الشخصية</string>
+    <string name="driver_profile_saved">تم حفظ تحديثات الملف الشخصي.</string>
+    <string name="driver_reviews_title">التقييمات والمراجعات</string>
+    <string name="driver_reviews_empty">لم تستلم أي تقييمات بعد.</string>
+    <string name="driver_preferences_section">المظهر واللغة</string>
+    <string name="driver_dimensions_format">الأبعاد: %1$s × %2$s × %3$s سم</string>
+    <string name="driver_weight_format">الوزن: %1$s كغ</string>
+    <string name="driver_capacity_format">السعة: %1$s / %2$s كغ</string>
+    <string name="driver_price_format">%1$s دج</string>
+
+    <!-- Phase 5: Merchant Dashboard -->
+    <string name="merchant_nav_home">الرئيسية</string>
+    <string name="merchant_nav_cargo">الحمولات</string>
+    <string name="merchant_nav_drivers">السائقون</string>
+    <string name="merchant_nav_offers">العروض</string>
+    <string name="merchant_nav_shipments">الشحنات</string>
+    <string name="merchant_nav_finance">المالية</string>
+    <string name="merchant_nav_messages">الرسائل</string>
+    <string name="merchant_nav_profile">الشركة</string>
+
+    <string name="merchant_role_badge">تاجر</string>
+    <string name="merchant_welcome_format">مرحباً، %1$s</string>
+    <string name="merchant_home_subtitle">إدارة طلبات الشحن والبحث عن السائقين وتتبع التكاليف</string>
+    <string name="merchant_quick_new_cargo">طلب شحن جديد</string>
+    <string name="merchant_quick_find_drivers">بحث عن سائق</string>
+
+    <string name="merchant_stat_published">طلبات منشورة</string>
+    <string name="merchant_stat_pending_offers">عروض بانتظار القرار</string>
+    <string name="merchant_stat_active_shipments">شحنات نشطة</string>
+    <string name="merchant_stat_completed_shipments">شحنات مكتملة</string>
+    <string name="merchant_stat_cancelled_requests">طلبات ملغاة</string>
+    <string name="merchant_stat_monthly_spending">إنفاق هذا الشهر</string>
+
+    <string name="merchant_company_status_label">توثيق الشركة</string>
+    <string name="merchant_verify_unsubmitted">غير مقدم</string>
+    <string name="merchant_verify_pending">قيد المراجعة</string>
+    <string name="merchant_verify_verified">شركة موثقة</string>
+    <string name="merchant_verify_rejected">مرفوض</string>
+
+    <!-- Merchant Profile -->
+    <string name="merchant_profile_title">ملف التاجر وتوثيق الشركة</string>
+    <string name="merchant_company_name">اسم الشركة / المؤسسة</string>
+    <string name="merchant_business_activity">النشاط التجاري</string>
+    <string name="merchant_business_address">عنوان المقر التجاري</string>
+    <string name="merchant_company_docs_title">وثائق الشركة (السجل التجاري / البطاقة الضريبية)</string>
+    <string name="merchant_upload_doc">إرفاق وثيقة شركة</string>
+    <string name="merchant_submit_verification">حفظ وإرسال للتوثيق</string>
+    <string name="merchant_save_profile">حفظ ملف التاجر</string>
+    <string name="merchant_profile_saved">تم تحديث ملف التاجر والشركة بنجاح.</string>
+    <string name="merchant_docs_count_format">الوثائق المرفقة: %1$d</string>
+
+    <!-- Cargo Categories -->
+    <string name="cargo_cat_food">مواد غذائية ومشروبات</string>
+    <string name="cargo_cat_construction">مواد البناء</string>
+    <string name="cargo_cat_retail">تجزئة ومنسوجات</string>
+    <string name="cargo_cat_electronics">إلكترونيات وأجهزة</string>
+    <string name="cargo_cat_agriculture">منتجات فلاحية</string>
+    <string name="cargo_cat_pharma">مواد صيدلانية</string>
+    <string name="cargo_cat_industrial">معدات صناعية</string>
+    <string name="cargo_cat_furniture">أثاث وتجهيز</string>
+    <string name="cargo_cat_other">بضائع أخرى</string>
+
+    <!-- Merchant Cargo Management -->
+    <string name="merchant_cargo_title">إدارة طلبات الشحن</string>
+    <string name="merchant_cargo_add">إنشاء طلب شحن</string>
+    <string name="merchant_cargo_edit">تعديل طلب الشحن</string>
+    <string name="merchant_cargo_empty">لم تقم بإنشاء أي طلبات شحن بعد.</string>
+    <string name="merchant_cargo_saved">تم حفظ طلب الشحن بنجاح.</string>
+    <string name="merchant_cargo_cancelled">تم إلغاء طلب الشحن.</string>
+    <string name="merchant_cargo_deleted">تم حذف طلب الشحن.</string>
+    <string name="merchant_cargo_field_title">عنوان الشحنة</string>
+    <string name="merchant_cargo_field_desc">وصف البضاعة</string>
+    <string name="merchant_cargo_field_category">تصنيف البضاعة</string>
+    <string name="merchant_cargo_origin_city">مدينة الاستلام</string>
+    <string name="merchant_cargo_pickup_address">عنوان الاستلام الدقيق</string>
+    <string name="merchant_cargo_dest_city">مدينة التسليم</string>
+    <string name="merchant_cargo_delivery_address">عنوان التسليم الدقيق</string>
+    <string name="merchant_cargo_weight_kg">الوزن الإجمالي (كغ)</string>
+    <string name="merchant_cargo_length_cm">الطول (سم)</string>
+    <string name="merchant_cargo_width_cm">العرض (سم)</string>
+    <string name="merchant_cargo_height_cm">الارتفاع (سم)</string>
+    <string name="merchant_cargo_packages">عدد الطرود</string>
+    <string name="merchant_cargo_vehicle_req">نوع المركبة المطلوب</string>
+    <string name="merchant_cargo_preferred_date">تاريخ الشحن المفضل</string>
+    <string name="merchant_cargo_deadline">آخر موعد للتسليم</string>
+    <string name="merchant_cargo_price_dzd">السعر المعروض نقداً (دج)</string>
+    <string name="merchant_cargo_instructions">تعليمات خاصة للسائق</string>
+    <string name="merchant_cargo_add_photo">إضافة صورة للبضاعة</string>
+    <string name="merchant_cargo_details">تفاصيل الحمولة</string>
+    <string name="merchant_cargo_cancel">إلغاء الطلب</string>
+    <string name="merchant_cargo_delete">حذف</string>
+    <string name="merchant_cargo_find_return">بحث عن سائقين متطابقين</string>
+    <string name="merchant_cargo_packages_format">%1$d طرد</string>
+
+    <!-- Cargo Validation -->
+    <string name="cargo_err_title">يرجى إدخال عنوان واضح للحمولة.</string>
+    <string name="cargo_err_desc">يرجى إدخال وصف تفصيلي للبضاعة.</string>
+    <string name="cargo_err_origin_wilaya">يرجى اختيار ولاية الاستلام.</string>
+    <string name="cargo_err_origin_city">يرجى إدخال مدينة الاستلام.</string>
+    <string name="cargo_err_pickup_addr">يرجى إدخال عنوان الاستلام.</string>
+    <string name="cargo_err_dest_wilaya">يرجى اختيار ولاية التسليم.</string>
+    <string name="cargo_err_dest_city">يرجى إدخال مدينة التسليم.</string>
+    <string name="cargo_err_delivery_addr">يرجى إدخال عنوان التسليم.</string>
+    <string name="cargo_err_weight">الوزن يجب أن يكون أكبر من الصفر.</string>
+    <string name="cargo_err_dims">الأبعاد (الطول والعرض والارتفاع) يجب أن تكون أكبر من الصفر.</string>
+    <string name="cargo_err_packages">عدد الطرود يجب أن يكون 1 على الأقل.</string>
+    <string name="cargo_err_pref_date">يرجى تحديد تاريخ الشحن المفضل.</string>
+    <string name="cargo_err_deadline">يرجى تحديد آخر موعد للتسليم.</string>
+    <string name="cargo_err_deadline_order">تاريخ التسليم يجب أن يكون بعد أو في نفس تاريخ الشحن.</string>
+    <string name="cargo_err_price">السعر النقدي المقترح يجب أن يكون أكبر من الصفر.</string>
+
+    <!-- Merchant Driver Search & Return Integration -->
+    <string name="merchant_drivers_title">البحث عن سائقين ومركبات</string>
+    <string name="merchant_filter_cargo_link">مطابقة مع طلب شحن (لحمولات العودة)</string>
+    <string name="merchant_filter_none">بحث عام بدون ربط بطلب</string>
+    <string name="merchant_filter_dep_wilaya">ولاية الانطلاق</string>
+    <string name="merchant_filter_dest_wilaya">ولاية الوجهة</string>
+    <string name="merchant_filter_min_cap">الحد الأدنى للسعة (كغ)</string>
+    <string name="merchant_filter_avail_only">المتاحون فقط</string>
+    <string name="merchant_filter_verified_only">الموثقون فقط</string>
+    <string name="merchant_filter_min_rating_4">تقييم +4.0</string>
+    <string name="merchant_filter_reset">إعادة ضبط</string>
+    <string name="merchant_return_driver_badge">أولوية رحلة عودة</string>
+    <string name="merchant_send_booking_request">طلب حجز سائق</string>
+    <string name="merchant_booking_sent">تم إرسال طلب الحجز للسائق بنجاح.</string>
+    <string name="merchant_select_cargo_for_booking">اختر الحمولة للحجز</string>
+    <string name="merchant_no_open_cargo_for_booking">أنشئ طلب شحن مفتوح أولاً لإرسال طلب حجز.</string>
+    <string name="merchant_view_driver_reviews">عرض التقييمات</string>
+    <string name="merchant_contact_driver">مراسلة السائق</string>
+    <string name="merchant_drivers_empty">لا يوجد سائقون أو مركبات معتمدة مطابقة لخيارات البحث.</string>
+
+    <!-- Merchant Offers -->
+    <string name="merchant_offers_title">عروض السائقين وطلبات الحجز</string>
+    <string name="merchant_offers_pending_tab">قيد الانتظار</string>
+    <string name="merchant_offers_history_tab">السجل</string>
+    <string name="merchant_offers_empty">لا توجد عروض سائقين في هذا القسم حالياً.</string>
+    <string name="merchant_accept_offer">قبول العرض</string>
+    <string name="merchant_reject_offer">رفض العرض</string>
+    <string name="merchant_offer_accepted">تم قبول عرض السائق وإنشاء الشحنة وإغلاق العروض المنافسة.</string>
+    <string name="merchant_offer_rejected">تم رفض عرض السائق.</string>
+    <string name="merchant_offer_proposed_vs_budget">العرض: %1$s دج • الميزانية: %2$s دج</string>
+
+    <!-- Merchant Shipments & Reviews -->
+    <string name="merchant_shipments_title">إدارة الشحنات والتقييم</string>
+    <string name="merchant_shipments_filter_all">الكل</string>
+    <string name="merchant_shipments_filter_accepted">مقبولة</string>
+    <string name="merchant_shipments_filter_active">قيد النقل</string>
+    <string name="merchant_shipments_filter_completed">مكتملة</string>
+    <string name="merchant_shipments_filter_cancelled">ملغاة</string>
+    <string name="merchant_shipments_empty">لا توجد شحنات في هذه الفئة.</string>
+    <string name="merchant_confirm_delivery">تأكيد الاستلام والاكتمال</string>
+    <string name="merchant_completion_confirmed">تم تسجيل تأكيد التاجر لاكتمال الشحنة.</string>
+    <string name="merchant_awaiting_driver_confirm">تم تأكيدك، بانتظار تأكيد السائق.</string>
+    <string name="merchant_waiting_merchant_confirm">أكد السائق التسليم؛ يرجى تأكيد الاستلام.</string>
+    <string name="merchant_report_problem">الإبلاغ عن مشكلة</string>
+    <string name="merchant_problem_reported">تم تسجيل بلاغ المشكلة للإدارة.</string>
+    <string name="merchant_cancel_shipment">إلغاء الشحنة</string>
+    <string name="merchant_shipment_cancelled">تم إلغاء الشحنة المقبولة.</string>
+    <string name="merchant_rate_driver">تقييم السائق</string>
+    <string name="merchant_driver_rated">شكراً لك! تم حفظ تقييمك للسائق.</string>
+    <string name="merchant_already_rated">تم التقييم مسبقاً</string>
+    <string name="merchant_review_comment">ملاحظاتك حول الخدمة والالتزام</string>
+
+    <!-- Merchant Finance (10% Commission) -->
+    <string name="merchant_finance_title">المالية وعمولة التاجر</string>
+    <string name="merchant_cash_policy_title" formatted="false">الدفع النقدي المباشر وعمولة 10% للتاجر</string>
+    <string name="merchant_cash_policy_desc" formatted="false">يُسدد المبلغ المتفق عليه نقداً للسائق عند التسليم. تُحتسب عمولة المنصة للتاجر بنسبة 10% فقط بعد تأكيد الطرفين لاكتمال الشحنة وتُسدد شهرياً للإدارة.</string>
+    <string name="merchant_total_transport_spending">إجمالي الإنفاق (شامل العمولات)</string>
+    <string name="merchant_completed_costs">تكاليف الشحنات المكتملة</string>
+    <string name="merchant_pending_transactions">شحنات قيد التنفيذ</string>
+    <string name="merchant_commission_10_label" formatted="false">عمولة التاجر المستحقة (10%)</string>
+    <string name="merchant_finance_empty">لا توجد شحنات مكتملة أو سجلات عمولة للتاجر بعد.</string>
+    <string name="action_save">حفظ</string>
+
+    <!-- Phase 6: Individual Customer Dashboard -->
+    <string name="customer_nav_home">الرئيسية</string>
+    <string name="customer_nav_requests">طلباتي</string>
+    <string name="customer_nav_drivers">السائقون</string>
+    <string name="customer_nav_offers">العروض</string>
+    <string name="customer_nav_tracking">التتبع</string>
+    <string name="customer_nav_finance">الإنفاق</string>
+    <string name="customer_nav_messages">الرسائل</string>
+    <string name="customer_nav_profile">حسابي</string>
+
+    <string name="customer_role_badge">عميل فردي</string>
+    <string name="customer_welcome_format">مرحباً، %1$s</string>
+    <string name="customer_home_subtitle">أرسل طرودك وأغراضك بسهولة وتتبع السائقين والتوصيل حتى الباب</string>
+    <string name="customer_quick_new_request">طلب توصيل جديد</string>
+    <string name="customer_quick_find_drivers">بحث عن سائق</string>
+
+    <string name="customer_stat_active_requests">طلبات نشطة</string>
+    <string name="customer_stat_pending_offers">عروض السائقين</string>
+    <string name="customer_stat_accepted">توصيلات مقبولة</string>
+    <string name="customer_stat_active_deliveries">توصيلات جارية</string>
+    <string name="customer_stat_completed">توصيلات مكتملة</string>
+    <string name="customer_stat_cancelled">طلبات ملغاة</string>
+    <string name="customer_recent_activity">النشاط الأخير</string>
+    <string name="customer_recent_activity_empty">لا يوجد نشاط حديث بعد. ابدأ بإنشاء طلب توصيل شخصي.</string>
+
+    <!-- Customer Requests -->
+    <string name="customer_requests_title">طلبات التوصيل الشخصي</string>
+    <string name="customer_request_add">إنشاء طلب توصيل</string>
+    <string name="customer_request_edit">تعديل طلب التوصيل</string>
+    <string name="customer_request_empty">لم تقم بإنشاء أي طلبات توصيل بعد.</string>
+    <string name="customer_request_saved">تم حفظ طلب التوصيل بنجاح.</string>
+    <string name="customer_request_cancelled">تم إلغاء طلب التوصيل.</string>
+    <string name="customer_request_deleted">تم حذف طلب التوصيل.</string>
+    <string name="customer_request_field_title">عنوان الطلب (مثلاً: أثاث، أجهزة، طرد)</string>
+    <string name="customer_request_field_desc">تفاصيل الأغراض والوصف</string>
+    <string name="customer_request_budget_dzd">الميزانية المقترحة نقداً (دج)</string>
+    <string name="customer_request_add_photo">إضافة صورة للطرد</string>
+    <string name="customer_request_details">تفاصيل طلب التوصيل</string>
+    <string name="customer_request_find_return">بحث عن سائق ورحلات عودة</string>
+
+    <!-- Customer Driver Search & Offers -->
+    <string name="customer_drivers_title">البحث عن سائق ومركبة</string>
+    <string name="customer_filter_request_link">ربط مع طلب توصيل (مطابقة رحلة العودة)</string>
+    <string name="customer_filter_date_enable">تفعيل تاريخ السفر</string>
+    <string name="customer_filter_date_clear">كل التواريخ</string>
+    <string name="customer_driver_completed_format">%1$d توصيلة مكتملة</string>
+    <string name="customer_driver_active_offer_format">عرض السائق الحالي: %1$s دج</string>
+    <string name="customer_vehicle_photos">صور المركبة</string>
+    <string name="customer_no_open_request_for_booking">أنشئ طلب توصيل مفتوحاً أولاً لإرسال طلب حجز للسائق.</string>
+    <string name="customer_select_request_for_booking">اختر طلب التوصيل</string>
+    <string name="customer_offers_title">عروض السائقين والمقارنة</string>
+    <string name="customer_offer_inspect">معاينة السائق والمركبة</string>
+    <string name="customer_offer_diff_lower">أقل من ميزانيتك بـ %1$s دج</string>
+    <string name="customer_offer_diff_higher">أعلى من ميزانيتك بـ %1$s دج</string>
+    <string name="customer_offer_diff_exact">مطابق تماماً لميزانيتك</string>
+    <string name="customer_offer_accepted">تم قبول العرض وتأكيد السائق وإغلاق العروض المنافسة.</string>
+    <string name="customer_offer_rejected">تم رفض عرض السائق.</string>
+
+    <!-- Customer Delivery Tracking -->
+    <string name="customer_tracking_title">تتبع التوصيلات والتقييم</string>
+    <string name="customer_tracking_empty">لا توجد عمليات توصيل في هذه الفئة.</string>
+    <string name="customer_tracking_scheduled">تاريخ الاستلام المجدول</string>
+    <string name="customer_tracking_deadline">آخر موعد للتسليم</string>
+    <string name="customer_tracking_last_update">آخر تحديث مؤكد: %1$s</string>
+    <string name="customer_tracking_step_accepted">تم قبول التوصيل</string>
+    <string name="customer_tracking_step_active">جاري التوصيل</string>
+    <string name="customer_tracking_step_completed">تم التسليم</string>
+    <string name="customer_confirm_delivery">تأكيد الاستلام والاكتمال</string>
+    <string name="customer_completion_confirmed">تم تسجيل تأكيد العميل لاكتمال التوصيل.</string>
+    <string name="customer_waiting_customer_confirm">أكد السائق التسليم؛ يرجى تأكيد الاستلام لإغلاق الطلب.</string>
+    <string name="customer_cancel_delivery">إلغاء التوصيل</string>
+    <string name="customer_delivery_cancelled">تم إلغاء التوصيل المقبول قبل الانطلاق.</string>
+    <string name="customer_problem_reported">تم تسجيل بلاغ المشكلة للإدارة.</string>
+    <string name="customer_driver_rated">شكراً لك! تم حفظ تقييمك للسائق.</string>
+
+    <!-- Customer Finance (Direct Cash) -->
+    <string name="customer_finance_title">الإنفاق وتكاليف التوصيل</string>
+    <string name="customer_cash_policy_title">الدفع النقدي المباشر عند الاستلام</string>
+    <string name="customer_cash_policy_desc">يدفع العميل الفردي الأجرة المتفق عليها نقداً للسائق مباشرة عند التسليم. لا توجد أي رسوم أو عمولات منصة على العملاء الأفراد.</string>
+    <string name="customer_total_spending">إجمالي إنفاق التوصيل</string>
+    <string name="customer_completed_costs">تكاليف التوصيلات المكتملة</string>
+    <string name="customer_pending_costs">تكاليف توصيلات قيد التنفيذ</string>
+    <string name="customer_monthly_spending">الإنفاق الشهري</string>
+    <string name="customer_deliveries_count_format">%1$d توصيلات</string>
+    <string name="customer_finance_empty">لا توجد عمليات توصيل مكتملة أو قيد التنفيذ بعد.</string>
+
+    <!-- Customer Profile & Notification Prefs -->
+    <string name="customer_profile_title">ملف العميل وتفضيلات الحساب</string>
+    <string name="customer_profile_saved">تم حفظ بيانات ملف العميل بنجاح.</string>
+    <string name="customer_account_info_title">معلومات الحساب</string>
+    <string name="customer_reg_date">تاريخ التسجيل</string>
+    <string name="customer_account_status_label">حالة الحساب</string>
+    <string name="customer_delivery_history_summary">ملخص سجل التوصيلات</string>
+    <string name="customer_notif_prefs_title">تفضيلات الإشعارات</string>
+    <string name="customer_notif_offers">تنبيهات عروض السائقين</string>
+    <string name="customer_notif_shipments">تحديثات حالة التوصيل</string>
+    <string name="customer_notif_messages">رسائل المحادثات</string>
+
+    <!-- Phase 7: Maps, Location Search, GPS & Routes -->
+    <string name="loc_search_wilaya_hint">ابحث بالولاية أو الرمز (01–58) أو المدينة...</string>
+    <string name="loc_select_wilaya_title">اختيار الولاية والمدينة</string>
+    <string name="loc_no_matching_wilayas">لا توجد ولاية مطابقة للبحث</string>
+    <string name="loc_tap_to_search">اضغط للبحث أو الاختيار</string>
+    <string name="loc_pick_on_map">تحديد على الخريطة</string>
+    <string name="loc_map_picker_pickup_title">تحديد نقطة الاستلام على الخريطة</string>
+    <string name="loc_map_picker_dest_title">تحديد نقطة التسليم على الخريطة</string>
+    <string name="loc_map_tap_hint">اضغط على الخريطة لتثبيت الموقع، أو اختر الولاية من القائمة.</string>
+    <string name="loc_selected_coords_format">الإحداثيات: %1$.5f، %2$.5f</string>
+    <string name="loc_coords_none">الإحداثيات غير محددة</string>
+    <string name="loc_confirm_point">تأكيد الموقع</string>
+    <string name="loc_pickup_pin">نقطة الاستلام</string>
+    <string name="loc_dest_pin">الوجهة</string>
+    <string name="loc_driver_pin">السائق</string>
+    <string name="loc_driver_shared_pos_format">الموقع المشارك للسائق (%1$s)</string>
+    <string name="loc_driver_gps_not_shared">موقع السائق غير مُشارك حالياً.</string>
+    <string name="route_summary_title">تفاصيل المسار والمسافة</string>
+    <string name="route_distance_km_format">%1$.1f كم</string>
+    <string name="route_duration_min_format">%1$d د</string>
+    <string name="route_duration_hr_min_format">%1$d س %2$d د</string>
+    <string name="route_calculating">جاري حساب مسافة الطريق والوقت الفعلي...</string>
+    <string name="route_recalculate">حساب المسار</string>
+    <string name="route_unavailable_title">المسافة والوقت الفعلي غير متاحين</string>
+    <string name="route_unavailable_key">مفتاح خرائط جوجل (MAPS_API_KEY) غير مُعد بعد. تم حفظ الإحداثيات دون تقدير مسافات غير دقيق.</string>
+    <string name="route_unavailable_offline">لا يوجد اتصال بالإنترنت لحساب المسار الفعلي عبر الطرق.</string>
+    <string name="route_unavailable_coords">يرجى تحديد إحداثيات الانطلاق والوجهة لحساب مسافة الطريق.</string>
+    <string name="route_unavailable_no_route">لم يُعثر على مسار قيادة صالح بين النقطتين المحددتين.</string>
+    <string name="route_unavailable_api">تعذر الاتصال بخدمة المسارات: %1$s</string>
+    <string name="map_interactive_unavailable_title">الخريطة التفاعلية بانتظار إعداد MAPS_API_KEY</string>
+    <string name="map_interactive_unavailable_desc">أضف MAPS_API_KEY في لوحة الأسرار لتفعيل خريطة جوجل التفاعلية ورسم مسارات الطرق.</string>
+    <string name="map_route_overview_title">خريطة المسار</string>
+    <string name="map_show_map">عرض الخريطة</string>
+    <string name="map_hide_map">إخفاء الخريطة</string>
+    <string name="driver_gps_card_title">موقعي الحالي ومشاركة GPS</string>
+    <string name="driver_gps_share_toggle">مشاركة موقعي مع أصحاب الشحنات النشطة</string>
+    <string name="driver_gps_update_btn">تحديث موقعي الآن (GPS)</string>
+    <string name="driver_gps_permission_needed">يتطلب تحديث الموقع منح إذن الموقع الجغرافي أثناء استخدام التطبيق فقط.</string>
+    <string name="driver_gps_permission_denied">تم رفض إذن الموقع. يمكنك تفعيله من إعدادات التطبيق عند الحاجة لتحديث موقعك.</string>
+    <string name="driver_gps_disabled">خدمة GPS متوقفة على الجهاز. يرجى تفعيل الموقع في الإعدادات ثم إعادة المحاولة.</string>
+    <string name="driver_gps_updated_msg">تم تحديث الموقع بنجاح</string>
+    <string name="driver_gps_current_label_format">الموقع الحالي: %1$s (%2$.4f، %3$.4f)</string>
+    <string name="driver_gps_last_updated_format">آخر تحديث GPS: %1$s</string>
+    <string name="driver_gps_outside_algeria">تنبيه: الإحداثيات الحالية خارج الحدود التقريبية للجزائر.</string>
+
+    <!-- Phase 8: Smart Matching System -->
+    <string name="driver_nav_smart_matches">المطابقة</string>
+    <string name="driver_home_smart_matches_btn">توصيات المطابقة الذكية</string>
+    <string name="driver_stat_smart_matches">مطابقات ذكية</string>
+    <string name="smart_match_title">محرك المطابقة الذكي</string>
+    <string name="smart_match_subtitle">توصيات مرتبة لرحلات العودة والمسارات الجزئية والشحنات المتوافقة لتقليل الرحلات الفارغة.</string>
+    <string name="smart_match_score_format">التوافق %1$d%%</string>
+    <string name="smart_match_route_exact_return">عودة مطابقة</string>
+    <string name="smart_match_route_partial">مسار جزئي</string>
+    <string name="smart_match_route_exact_direct">مسار مباشر</string>
+    <string name="smart_match_route_compatible">مركبة متوافقة</string>
+    <string name="smart_match_factor_route">المسار %1$d/%2$d</string>
+    <string name="smart_match_factor_vehicle">الفئة %1$d/%2$d</string>
+    <string name="smart_match_factor_capacity">الحمولة %1$d/%2$d</string>
+    <string name="smart_match_factor_schedule">الموعد %1$d/%2$d</string>
+    <string name="smart_match_factor_cargo">البضاعة %1$d/%2$d</string>
+    <string name="smart_match_filter_all">الكل</string>
+    <string name="smart_match_filter_saved">المحفوظة</string>
+    <string name="smart_match_filter_min_score_format">الحد الأدنى: %1$d%%</string>
+    <string name="smart_match_filter_wilaya">تصفية بالولاية</string>
+    <string name="smart_match_filter_compatible_only">المتوافقة فقط</string>
+    <string name="smart_match_save_btn">حفظ</string>
+    <string name="smart_match_saved_btn">محفوظة</string>
+    <string name="smart_match_saved_msg">تم حفظ فرصة المطابقة في المفضلة.</string>
+    <string name="smart_match_removed_msg">تمت إزالة الفرصة من المحفوظات.</string>
+    <string name="smart_match_accept_direct_btn">قبول فوري</string>
+    <string name="smart_match_accept_confirm_title">تأكيد قبول الشحنة مباشرة</string>
+    <string name="smart_match_accept_confirm_msg">هل تريد قبول طلب النقل "%1$s" بالسعر المعروض %2$s دج عبر المركبة %3$s؟ سيتم تأكيد الشحنة فوراً.</string>
+    <string name="smart_match_accept_success">تم قبول فرصة النقل وإنشاء الشحنة بنجاح.</string>
+    <string name="smart_match_view_details">عرض التفاصيل والمسار</string>
+    <string name="smart_match_hide_details">إخفاء التفاصيل</string>
+    <string name="smart_match_empty">لا توجد فرص مطابقة متاحة وفق الفلاتر الحالية.</string>
+    <string name="smart_match_distance_unavailable">المسافة: غير محسوبة</string>
+    <string name="smart_match_recommended_vehicle_format">المركبة المقترحة: %1$s (%2$s)</string>
+    <string name="smart_match_matched_trip_format">مرتبطة برحلتك: %1$s</string>
+    <string name="smart_match_incompat_not_approved">لا توجد مركبة معتمدة</string>
+    <string name="smart_match_incompat_unavailable">المركبة غير متاحة حالياً</string>
+    <string name="smart_match_incompat_driver_unavail">حالة السائق غير متاح</string>
+    <string name="smart_match_incompat_no_vehicle">لا توجد مركبة مسجلة متوافقة</string>
+    <string name="smart_match_incompat_capacity">الحمولة تتجاوز السعة المتبقية</string>
+    <string name="smart_match_incompat_category">فئة المركبة غير مطابقة</string>
+    <string name="smart_match_incompat_dimensions">أبعاد الطرد تتجاوز حيز المركبة</string>
+    <string name="smart_match_incompat_date">تواريخ الطلب غير متوافقة مع الرحلة</string>
+    <string name="smart_match_incompat_closed">الطلب لم يعد مفتوحاً</string>
+    <string name="smart_match_incompat_duplicate">تم تقديم عرض مسبقاً</string>
+    <string name="smart_match_live_preview_title">أفضل السائقين المتوافقين الآن</string>
+    <string name="smart_match_live_preview_empty">أدخل ولاية الانطلاق والوجهة والوزن لمعاينة السائقين المتوافقين تلقائياً.</string>
+    <string name="smart_match_live_preview_count_format">تم العثور على %1$d سائقين متوافقين</string>
+    <string name="smart_match_compare_drivers_btn">مقارنة السائقين</string>
+    <string name="smart_match_compare_title">مقارنة السائقين المتوافقين</string>
+    <string name="smart_match_select_to_book">طلب حجز</string>
+    <string name="smart_match_capacity_rem_format">المتبقي %1$s / %2$s كغ</string>
+    <string name="smart_match_offered_price_format">السعر المعروض: %1$s دج</string>
+    <string name="smart_match_request_date_format">تاريخ الطلب: %1$s</string>
+
+    <!-- Phase 9: Real-Time Messaging System -->
+    <string name="msg_search_placeholder">البحث باسم المستخدم، المسار، أو الرسالة...</string>
+    <string name="msg_filter_all">الكل (%1$d)</string>
+    <string name="msg_filter_unread">غير مقروءة (%1$d)</string>
+    <string name="msg_filter_archived">المؤرشفة (%1$d)</string>
+    <string name="msg_no_filtered_results">لا توجد محادثات مطابقة للتصفية الحالية.</string>
+    <string name="msg_no_messages_yet">لا توجد رسائل بعد. ابدأ المحادثة الآن.</string>
+    <string name="msg_you_prefix">أنت: %1$s</string>
+    <string name="msg_ctx_cargo">طلب شحن</string>
+    <string name="msg_ctx_booking">طلب حجز</string>
+    <string name="msg_ctx_offer">عرض نقل</string>
+    <string name="msg_ctx_shipment">شحنة نشطة</string>
+    <string name="msg_ctx_general">استفسار عام</string>
+    <string name="msg_status_open">نشطة</string>
+    <string name="msg_status_archived">مؤرشفة</string>
+    <string name="msg_archive_action">أرشفة</string>
+    <string name="msg_reopen_action">إعادة فتح</string>
+    <string name="msg_archived_msg">تمت أرشفة المحادثة.</string>
+    <string name="msg_reopened_msg">تمت إعادة فتح المحادثة.</string>
+    <string name="msg_load_older">تحميل رسائل أقدم</string>
+    <string name="msg_loading_older">جاري تحميل الرسائل الأقدم...</string>
+    <string name="msg_beginning_of_chat">بداية المحادثة</string>
+    <string name="msg_status_sending">جاري الإرسال...</string>
+    <string name="msg_status_sent">تم الإرسال</string>
+    <string name="msg_status_read">مقروءة</string>
+    <string name="msg_status_failed">تعذر الإرسال</string>
+    <string name="msg_retry_send">إعادة المحاولة</string>
+    <string name="msg_discard_failed">حذف</string>
+    <string name="msg_jump_to_latest">أحدث الرسائل</string>
+    <string name="msg_char_limit_format">%1$d / %2$d</string>
+    <string name="msg_return_to_context">العودة للسياق السابق</string>
+
+    <!-- Phase 10: Complete Notifications System -->
+    <string name="fcm_default_channel_id" translatable="false">loadx_general</string>
+    <string name="notif_channel_general_name">إشعارات عامة وإعلانات النظام</string>
+    <string name="notif_channel_general_desc">تحديثات المنصة والتنبيهات العامة لحسابك.</string>
+    <string name="notif_channel_messages_name">الرسائل الفورية</string>
+    <string name="notif_channel_messages_desc">تنبيهات الرسائل الواردة بين السائقين وأصحاب البضائع.</string>
+    <string name="notif_channel_matches_name">فرص الشحن والمطابقات</string>
+    <string name="notif_channel_matches_desc">الفرص المتوافقة ومطابقات شحن العودة والسائقين.</string>
+    <string name="notif_channel_offers_name">العروض وطلبات الحجز</string>
+    <string name="notif_channel_offers_desc">العروض الجديدة وطلبات الحجز وحالات القبول والرفض.</string>
+    <string name="notif_channel_shipments_name">تحديثات الشحنات والتسليم</string>
+    <string name="notif_channel_shipments_desc">متابعة حالة الشحنات وإتمام التسليم.</string>
+    <string name="notif_channel_finance_name">المالية والتقييمات</string>
+    <string name="notif_channel_finance_desc">المدفوعات، العمولات، وتقييمات العملاء الجديدة.</string>
+    <string name="notif_channel_security_name">أمان الحساب والتحقق</string>
+    <string name="notif_channel_security_desc">تنبيهات هامة حول حالة الحساب والتحقق من المركبات والدعم.</string>
+
+    <string name="notif_center_title">مركز الإشعارات</string>
+    <string name="notif_center_subtitle">جميع التنبيهات الفورية وتحديثات العمليات</string>
+    <string name="notif_mark_all_read">تحديد الكل كمقروء</string>
+    <string name="notif_marked_all_read_msg">تم تحديد جميع الإشعارات كمقروءة.</string>
+    <string name="notif_deleted_msg">تم حذف الإشعار.</string>
+    <string name="notif_protected_security_badge">سجل أمان/حساب محمي</string>
+    <string name="notif_delete_cd">حذف الإشعار</string>
+    <string name="notif_open_target">عرض التفاصيل</string>
+    <string name="notif_load_older">تحميل إشعارات أقدم</string>
+    <string name="notif_loading_older">جاري تحميل إشعارات أقدم...</string>
+    <string name="notif_end_of_list">تم عرض جميع الإشعارات</string>
+    <string name="notif_filter_all">الكل (%1$d)</string>
+    <string name="notif_filter_unread">غير مقروءة (%1$d)</string>
+    <string name="notif_filter_messages">الرسائل</string>
+    <string name="notif_filter_cargo">الفرص والمطابقات</string>
+    <string name="notif_filter_bookings">العروض والحجوزات</string>
+    <string name="notif_filter_shipments">الشحنات</string>
+    <string name="notif_filter_finance">المالية والتقييمات</string>
+    <string name="notif_filter_security">الحساب والدعم</string>
+    <string name="notif_empty_filtered">لا توجد إشعارات ضمن هذا التصنيف.</string>
+    <string name="notif_unread_badge_label">جديد</string>
+
+    <string name="notif_cat_cargo_opportunity">فرصة شحن متوافقة</string>
+    <string name="notif_cat_return_match">مطابقة شحن عودة</string>
+    <string name="notif_cat_driver_match">سائق متوافق</string>
+    <string name="notif_cat_booking_request">طلب حجز</string>
+    <string name="notif_cat_offer_update">تحديث عرض نقل</string>
+    <string name="notif_cat_shipment_update">تحديث شحنة</string>
+    <string name="notif_cat_delivery_completed">اكتمل التسليم</string>
+    <string name="notif_cat_message">رسالة جديدة</string>
+    <string name="notif_cat_finance_update">تحديث مالي</string>
+    <string name="notif_cat_review_received">تقييم جديد</string>
+    <string name="notif_cat_vehicle_review">تحقق المركبة</string>
+    <string name="notif_cat_complaint_update">تحديث شكوى</string>
+    <string name="notif_cat_support_update">رد الدعم الفني</string>
+    <string name="notif_cat_account_status">حالة الحساب</string>
+    <string name="notif_cat_general">إشعار عام</string>
+
+    <string name="notif_perm_banner_title">تفعيل إشعارات الدفع الفورية</string>
+    <string name="notif_perm_banner_body">اسمح بإرسال الإشعارات لاستلام تنبيهات الرسائل والفرص والعروض وحالة الشحنات في الخلفية.</string>
+    <string name="notif_perm_enable_btn">تفعيل الإشعارات</string>
+    <string name="notif_perm_settings_btn">إعدادات النظام</string>
+    <string name="notif_perm_granted_label">إشعارات الدفع مفعلة</string>
+    <string name="notif_perm_denied_label">إذن الإشعارات معطل على الجهاز</string>
+
+    <string name="notif_settings_title">إعدادات الإشعارات</string>
+    <string name="notif_settings_subtitle">اختر أنواع التنبيهات التي تود استلامها</string>
+    <string name="notif_pref_messages">الرسائل الفورية</string>
+    <string name="notif_pref_cargo_opportunities">فرص الشحن المتوافقة</string>
+    <string name="notif_pref_return_matches">مطابقات شحن العودة</string>
+    <string name="notif_pref_bookings">طلبات الحجز والعروض</string>
+    <string name="notif_pref_shipments">تحديثات الشحنات والتسليم</string>
+    <string name="notif_pref_financial">التحديثات المالية والعمولات</string>
+    <string name="notif_pref_reviews">التقييمات الجديدة</string>
+    <string name="notif_pref_system">إعلانات وتنبيهات النظام</string>
+    <string name="notif_pref_security_policy_title">تنبيهات أمان الحساب والتحقق</string>
+    <string name="notif_pref_security_policy_desc">سياسة الأمان: تظل تنبيهات حالة الحساب والتحقق من المركبات مفعلة دائماً ولا يمكن تعطيلها.</string>
+    <string name="notif_pref_saved_msg">تم تحديث تفضيلات الإشعارات.</string>
+    <string name="notif_devices_registered_format">الأجهزة المسجلة على الحساب: %1$d</string>
+    <string name="notif_refresh_token_btn">تحديث رمز الجهاز</string>
+    <string name="notif_token_refreshed_msg">تم تحديث رمز الإشعارات لهذا الجهاز بنجاح.</string>
+    <string name="notif_token_unavailable_msg">تعذر تحديث رمز الإشعارات حالياً (تحقق من خدمات Google Play).</string>
+</resources>
+
+

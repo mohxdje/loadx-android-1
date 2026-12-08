@@ -1,0 +1,6 @@
+{
+  "name": "LOADX",
+  "description": "LOADX - Move smart. Earn more. Professional Algerian logistics application foundation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

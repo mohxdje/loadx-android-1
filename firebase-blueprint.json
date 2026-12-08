@@ -1,0 +1,729 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated LOADX user profile containing role, contact details, legal consent timestamps, operational metrics, and server-verified status.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "User full name (2 to 100 characters)."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email address matching Firebase Auth."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Contact phone number (6 to 25 characters)."
+        },
+        "accountType": {
+          "type": "string",
+          "enum": ["DRIVER", "MERCHANT", "CUSTOMER"],
+          "description": "Single immutable account role selected during registration."
+        },
+        "emailVerified": {
+          "type": "boolean",
+          "description": "Mirrors Firebase Auth email verification state; can only become true when request.auth.token.email_verified is true."
+        },
+        "accountStatus": {
+          "type": "string",
+          "enum": ["PENDING_VERIFICATION", "ACTIVE", "SUSPENDED", "BANNED"],
+          "description": "Current lifecycle status of the user account."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile image URL."
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Merchant company or commercial trade name."
+        },
+        "businessActivity": {
+          "type": "string",
+          "description": "Merchant primary business sector or commercial activity."
+        },
+        "businessAddress": {
+          "type": "string",
+          "description": "Merchant business street address."
+        },
+        "companyDocumentUrls": {
+          "type": "array",
+          "description": "Uploaded commercial register or verification document URLs stored in Firebase Storage."
+        },
+        "companyVerificationStatus": {
+          "type": "string",
+          "enum": ["UNSUBMITTED", "PENDING", "VERIFIED", "REJECTED"],
+          "description": "Admin-verified merchant company verification state."
+        },
+        "availabilityStatus": {
+          "type": "string",
+          "enum": ["AVAILABLE", "ON_TRIP", "UNAVAILABLE"],
+          "description": "Current driver availability indicator."
+        },
+        "completedOperationsCount": {
+          "type": "integer",
+          "description": "Total completed operations associated with the user."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Average user rating (0.0 to 5.0)."
+        },
+        "ratingsCount": {
+          "type": "integer",
+          "description": "Total number of ratings received."
+        },
+        "statusReason": {
+          "type": "string",
+          "description": "Reason recorded by an administrator for the latest account status transition."
+        },
+        "lastAdminActionBy": {
+          "type": "string",
+          "description": "UID of the last administrator who updated the account status."
+        },
+        "registrationDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account creation submitted via FieldValue.serverTimestamp()."
+        },
+        "acceptedTermsAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when user accepted Terms and Conditions via FieldValue.serverTimestamp()."
+        },
+        "acceptedPrivacyAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when user accepted Privacy Policy via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest profile update submitted via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "phoneNumber",
+        "accountType",
+        "emailVerified",
+        "registrationDate",
+        "accountStatus",
+        "acceptedTermsAt",
+        "acceptedPrivacyAt",
+        "updatedAt"
+      ]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Localized, deep-linkable real-time notification sent to a specific user via Cloud Functions or authorized transitions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "messageAr": { "type": "string" },
+        "messageEn": { "type": "string" },
+        "category": { "type": "string", "enum": ["ACCOUNT_STATUS", "VEHICLE_REVIEW", "CARGO_OPPORTUNITY", "RETURN_CARGO_MATCH", "DRIVER_MATCH", "BOOKING_REQUEST", "OFFER_UPDATE", "TRIP_UPDATE", "SHIPMENT_UPDATE", "DELIVERY_COMPLETED", "MESSAGE", "FINANCE_UPDATE", "REVIEW_RECEIVED", "COMPLAINT_UPDATE", "SUPPORT_UPDATE", "GENERAL"] },
+        "reason": { "type": "string" },
+        "relatedId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["CARGO_DETAILS", "DRIVER_DETAILS", "OFFER_DETAILS", "BOOKING_DETAILS", "SHIPMENT_TRACKING", "CONVERSATION", "VEHICLE_MANAGEMENT", "FINANCE", "REVIEWS", "PROFILE", "HOME"] },
+        "targetId": { "type": "string" },
+        "eventId": { "type": "string" },
+        "sourceType": { "type": "string", "enum": ["SYSTEM", "ADMIN", "COUNTERPARTY"] },
+        "read": { "type": "boolean" },
+        "readAt": { "type": "string", "format": "date-time" },
+        "createdByUid": { "type": "string" },
+        "createdByAdminUid": { "type": "string" },
+        "createdByRole": { "type": "string", "enum": ["CEO", "CTO", "CMO"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "category", "read", "createdAt"]
+    },
+    "DeviceToken": {
+      "title": "DeviceToken",
+      "description": "FCM registration token bound to a single verified user device supporting multiple devices per account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tokenId": { "type": "string" },
+        "token": { "type": "string" },
+        "platform": { "type": "string", "enum": ["ANDROID"] },
+        "deviceName": { "type": "string" },
+        "appVersion": { "type": "string" },
+        "locale": { "type": "string", "enum": ["ar", "en"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "lastSeenAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tokenId", "token", "platform", "active", "createdAt", "updatedAt"]
+    },
+    "NotificationPreferences": {
+      "title": "NotificationPreferences",
+      "description": "Per-user notification category preferences with critical security notifications enforced always-on.",
+      "type": "object",
+      "properties": {
+        "messagesEnabled": { "type": "boolean" },
+        "cargoOpportunitiesEnabled": { "type": "boolean" },
+        "returnMatchesEnabled": { "type": "boolean" },
+        "bookingsEnabled": { "type": "boolean" },
+        "shipmentsEnabled": { "type": "boolean" },
+        "financialUpdatesEnabled": { "type": "boolean" },
+        "reviewsEnabled": { "type": "boolean" },
+        "systemAnnouncementsEnabled": { "type": "boolean" },
+        "securityAlertsPolicyNote": { "type": "string" },
+        "preferredLanguage": { "type": "string", "enum": ["ar", "en"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messagesEnabled", "cargoOpportunitiesEnabled", "returnMatchesEnabled", "bookingsEnabled", "shipmentsEnabled", "financialUpdatesEnabled", "reviewsEnabled", "systemAnnouncementsEnabled", "securityAlertsPolicyNote", "updatedAt"]
+    },
+    "NotificationDeliveryRecord": {
+      "title": "NotificationDeliveryRecord",
+      "description": "Server-only FCM push delivery telemetry and token cleanup audit record.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string" },
+        "userId": { "type": "string" },
+        "notificationId": { "type": "string" },
+        "category": { "type": "string" },
+        "targetTokenCount": { "type": "integer" },
+        "successCount": { "type": "integer" },
+        "failureCount": { "type": "integer" },
+        "prunedTokenIds": { "type": "array" },
+        "status": { "type": "string", "enum": ["DELIVERED", "PARTIAL", "SKIPPED_BY_PREF", "NO_TOKENS", "FAILED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "userId", "category", "status", "createdAt"]
+    },
+    "NotificationIdempotencyRecord": {
+      "title": "NotificationIdempotencyRecord",
+      "description": "Server-only deduplication lock preventing duplicate notification generation from retried triggers.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string" },
+        "eventType": { "type": "string" },
+        "entityId": { "type": "string" },
+        "recipientUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "eventType", "entityId", "recipientUid", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Backend-provisioned executive administrator record (CEO, CTO, CMO). Read-only for the verified admin UID; client writes forbidden.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["CEO", "CTO", "CMO"] },
+        "fullName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "REVOKED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "status"]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Registered driver vehicle in the LOADX fleet.",
+      "type": "object",
+      "properties": {
+        "driverUid": { "type": "string" },
+        "driverName": { "type": "string" },
+        "plateNumber": { "type": "string" },
+        "registrationInfo": { "type": "string" },
+        "vehicleCategory": { "type": "string", "enum": ["VAN", "RENAULT_MASTER", "PICKUP_TRUCK", "MEDIUM_TRUCK", "LARGE_TRUCK", "REFRIGERATED_TRUCK", "OTHER_COMMERCIAL"] },
+        "vehicleType": { "type": "string" },
+        "brandModel": { "type": "string" },
+        "year": { "type": "integer" },
+        "capacityKg": { "type": "number" },
+        "maxCapacityKg": { "type": "number" },
+        "availableCapacityKg": { "type": "number" },
+        "availabilityStatus": { "type": "string", "enum": ["AVAILABLE", "IN_TRIP", "MAINTENANCE", "UNAVAILABLE"] },
+        "imageUrls": { "type": "array" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "SUSPENDED"] },
+        "rejectionReason": { "type": "string" },
+        "reviewedByUid": { "type": "string" },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["driverUid", "plateNumber", "vehicleType", "brandModel", "capacityKg", "imageUrls", "status", "createdAt", "updatedAt"]
+    },
+    "VehicleChangeRequest": {
+      "title": "VehicleChangeRequest",
+      "description": "Driver request to modify registered vehicle details or images awaiting executive approval.",
+      "type": "object",
+      "properties": {
+        "vehicleId": { "type": "string" },
+        "driverUid": { "type": "string" },
+        "driverName": { "type": "string" },
+        "requestedPlateNumber": { "type": "string" },
+        "requestedVehicleType": { "type": "string" },
+        "requestedBrandModel": { "type": "string" },
+        "requestedCapacityKg": { "type": "number" },
+        "requestedImageUrls": { "type": "array" },
+        "changeSummary": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "rejectionReason": { "type": "string" },
+        "reviewedByUid": { "type": "string" },
+        "reviewedByRole": { "type": "string", "enum": ["CEO", "CTO", "CMO"] },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["vehicleId", "driverUid", "requestedPlateNumber", "requestedVehicleType", "requestedBrandModel", "requestedCapacityKg", "requestedImageUrls", "status", "createdAt", "updatedAt"]
+    },
+    "Operation": {
+      "title": "Operation",
+      "description": "Logistics transportation request, published trip, accepted shipment, or active/completed/cancelled operation.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["TRANSPORT_REQUEST", "PUBLISHED_TRIP", "SHIPMENT"] },
+        "status": { "type": "string", "enum": ["REQUESTED", "PUBLISHED", "ACCEPTED", "ACTIVE", "COMPLETED", "CANCELLED"] },
+        "customerUid": { "type": "string" },
+        "customerName": { "type": "string" },
+        "merchantUid": { "type": "string" },
+        "merchantName": { "type": "string" },
+        "driverUid": { "type": "string" },
+        "driverName": { "type": "string" },
+        "vehicleId": { "type": "string" },
+        "vehicleCategory": { "type": "string" },
+        "vehiclePlate": { "type": "string" },
+        "originWilaya": { "type": "string" },
+        "originCity": { "type": "string" },
+        "pickupAddress": { "type": "string" },
+        "destinationWilaya": { "type": "string" },
+        "destinationCity": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "departureDateMillis": { "type": "integer" },
+        "returnDateMillis": { "type": "integer" },
+        "availableCapacityKg": { "type": "number" },
+        "cargoTitle": { "type": "string" },
+        "cargoCategory": { "type": "string" },
+        "cargoDescription": { "type": "string" },
+        "packageCount": { "type": "integer" },
+        "cargoImageUrls": { "type": "array" },
+        "weightKg": { "type": "number" },
+        "cargoLengthCm": { "type": "number" },
+        "cargoWidthCm": { "type": "number" },
+        "cargoHeightCm": { "type": "number" },
+        "requiredVehicleCategory": { "type": "string" },
+        "preferredDateMillis": { "type": "integer" },
+        "deliveryDeadlineMillis": { "type": "integer" },
+        "specialInstructions": { "type": "string" },
+        "acceptedOfferId": { "type": "string" },
+        "notes": { "type": "string" },
+        "agreedCashAmountDzd": { "type": "number" },
+        "driverConfirmedCompletion": { "type": "boolean" },
+        "counterpartyConfirmedCompletion": { "type": "boolean" },
+        "payerRole": { "type": "string", "enum": ["DRIVER", "MERCHANT", "CUSTOMER"] },
+        "commissionRate": { "type": "number" },
+        "commissionAmountDzd": { "type": "number" },
+        "commissionStatus": { "type": "string", "enum": ["NOT_APPLICABLE", "ACCRUED", "COLLECTED"] },
+        "billingMonth": { "type": "string" },
+        "hasProblemReport": { "type": "boolean" },
+        "problemReportNote": { "type": "string" },
+        "adminInvestigationNotes": { "type": "string" },
+        "cancellationReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "status", "originWilaya", "destinationWilaya", "agreedCashAmountDzd", "driverConfirmedCompletion", "counterpartyConfirmedCompletion", "hasProblemReport", "createdAt", "updatedAt"]
+    },
+    "DriverPublicProfile": {
+      "title": "DriverPublicProfile",
+      "description": "Non-PII discovery profile for verified active drivers searchable by merchants.",
+      "type": "object",
+      "properties": {
+        "driverUid": { "type": "string" },
+        "fullName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "availabilityStatus": { "type": "string", "enum": ["AVAILABLE", "ON_TRIP", "UNAVAILABLE"] },
+        "verified": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "ratingsCount": { "type": "integer" },
+        "completedOperationsCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["driverUid", "fullName", "availabilityStatus", "verified", "rating", "ratingsCount", "completedOperationsCount", "updatedAt"]
+    },
+    "CargoOffer": {
+      "title": "CargoOffer",
+      "description": "Driver transportation offer on an open cargo request or incoming booking request from a cargo owner.",
+      "type": "object",
+      "properties": {
+        "operationId": { "type": "string" },
+        "driverUid": { "type": "string" },
+        "driverName": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "ownerRole": { "type": "string", "enum": ["MERCHANT", "CUSTOMER"] },
+        "vehicleId": { "type": "string" },
+        "vehicleSummary": { "type": "string" },
+        "originWilaya": { "type": "string" },
+        "destinationWilaya": { "type": "string" },
+        "cargoDescription": { "type": "string" },
+        "proposedPriceDzd": { "type": "number" },
+        "offerDirection": { "type": "string", "enum": ["DRIVER_TO_CARGO", "OWNER_BOOKING_REQUEST"] },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "REJECTED", "WITHDRAWN"] },
+        "isReturnMatch": { "type": "boolean" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["operationId", "driverUid", "ownerUid", "vehicleId", "originWilaya", "destinationWilaya", "proposedPriceDzd", "offerDirection", "status", "isReturnMatch", "createdAt", "updatedAt"]
+    },
+    "DriverReview": {
+      "title": "DriverReview",
+      "description": "Rating and review written by a cargo owner after operation completion.",
+      "type": "object",
+      "properties": {
+        "operationId": { "type": "string" },
+        "targetUid": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string", "enum": ["MERCHANT", "CUSTOMER"] },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["operationId", "targetUid", "authorUid", "rating", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct messaging channel between a driver and a cargo owner scoped by business context.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "driverUid": { "type": "string" },
+        "driverName": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "ownerRole": { "type": "string", "enum": ["MERCHANT", "CUSTOMER"] },
+        "operationId": { "type": "string" },
+        "routeSummary": { "type": "string" },
+        "contextType": { "type": "string", "enum": ["CARGO_REQUEST", "BOOKING", "OFFER", "SHIPMENT", "GENERAL"] },
+        "contextTitle": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "ARCHIVED"] },
+        "lastMessageText": { "type": "string" },
+        "lastMessageId": { "type": "string" },
+        "lastSenderUid": { "type": "string" },
+        "unreadCounts": { "type": "object" },
+        "participantLastReadAt": { "type": "object" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "driverUid", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a driver-owner conversation with delivery and read receipt status.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "clientMessageId": { "type": "string" },
+        "status": { "type": "string", "enum": ["SENT", "READ"] },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "text", "createdAt"]
+    },
+    "CommissionRecord": {
+      "title": "CommissionRecord",
+      "description": "Monthly platform commission accrual (15% driver / 10% merchant) generated only by dual-confirmed completed operations.",
+      "type": "object",
+      "properties": {
+        "operationId": { "type": "string" },
+        "payerUid": { "type": "string" },
+        "payerName": { "type": "string" },
+        "payerRole": { "type": "string", "enum": ["DRIVER", "MERCHANT"] },
+        "billingMonth": { "type": "string" },
+        "grossCashAmountDzd": { "type": "number" },
+        "commissionRate": { "type": "number" },
+        "commissionAmountDzd": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["OUTSTANDING", "COLLECTED"] },
+        "confirmedByBothParties": { "type": "boolean" },
+        "collectedAt": { "type": "string", "format": "date-time" },
+        "recordedByAdminUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["operationId", "payerUid", "payerRole", "billingMonth", "grossCashAmountDzd", "commissionRate", "commissionAmountDzd", "paymentStatus", "confirmedByBothParties", "createdAt", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "User complaint submitted with optional image evidence and executive resolution workflow.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "reporterRole": { "type": "string" },
+        "againstUid": { "type": "string" },
+        "againstName": { "type": "string" },
+        "operationId": { "type": "string" },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "attachmentUrls": { "type": "array" },
+        "status": { "type": "string", "enum": ["NEW", "UNDER_REVIEW", "RESOLVED", "REJECTED"] },
+        "adminResponse": { "type": "string" },
+        "decisionNote": { "type": "string" },
+        "handledByUid": { "type": "string" },
+        "handledByRole": { "type": "string", "enum": ["CEO", "CTO", "CMO"] },
+        "handledAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "subject", "description", "attachmentUrls", "status", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Technical support ticket submitted by platform users for executive/engineering resolution.",
+      "type": "object",
+      "properties": {
+        "userUid": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userRole": { "type": "string" },
+        "category": { "type": "string" },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "URGENT"] },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "attachmentUrls": { "type": "array" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED"] },
+        "adminReply": { "type": "string" },
+        "assignedAdminUid": { "type": "string" },
+        "assignedAdminRole": { "type": "string", "enum": ["CEO", "CTO", "CMO"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userUid", "category", "priority", "subject", "message", "attachmentUrls", "status", "createdAt", "updatedAt"]
+    },
+    "AdminActivityLog": {
+      "title": "AdminActivityLog",
+      "description": "Immutable append-only executive audit log entry. Cannot be updated or deleted by any client.",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string" },
+        "adminName": { "type": "string" },
+        "adminRole": { "type": "string", "enum": ["CEO", "CTO", "CMO"] },
+        "actionPerformed": { "type": "string" },
+        "targetCollection": { "type": "string" },
+        "targetDocumentId": { "type": "string" },
+        "targetLabel": { "type": "string" },
+        "reason": { "type": "string" },
+        "result": { "type": "string", "enum": ["SUCCESS", "FAILURE", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "adminName", "adminRole", "actionPerformed", "targetCollection", "targetDocumentId", "reason", "result", "createdAt"]
+    },
+    "SystemHealthStatus": {
+      "title": "SystemHealthStatus",
+      "description": "Backend-reported service health record for Firebase Auth, Firestore, Storage, and FCM.",
+      "type": "object",
+      "properties": {
+        "serviceKey": { "type": "string", "enum": ["AUTH", "FIRESTORE", "STORAGE", "FCM"] },
+        "status": { "type": "string", "enum": ["OPERATIONAL", "DEGRADED", "OUTAGE", "UNVERIFIED"] },
+        "latencyMs": { "type": "integer" },
+        "lastError": { "type": "string" },
+        "checkedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serviceKey", "status", "checkedAt"]
+    },
+    "SystemEvent": {
+      "title": "SystemEvent",
+      "description": "Technical telemetry event or infrastructure error logged by backend services.",
+      "type": "object",
+      "properties": {
+        "serviceKey": { "type": "string", "enum": ["AUTH", "FIRESTORE", "STORAGE", "FCM", "BACKUP"] },
+        "severity": { "type": "string", "enum": ["INFO", "WARNING", "ERROR", "CRITICAL"] },
+        "message": { "type": "string" },
+        "detail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serviceKey", "severity", "message", "createdAt"]
+    },
+    "BackupRecord": {
+      "title": "BackupRecord",
+      "description": "Backend-managed Firestore backup snapshot metadata supporting weekly schedule and 1-year retention.",
+      "type": "object",
+      "properties": {
+        "schedule": { "type": "string", "enum": ["WEEKLY", "MANUAL"] },
+        "retentionDays": { "type": "integer" },
+        "status": { "type": "string", "enum": ["COMPLETED", "IN_PROGRESS", "FAILED"] },
+        "storageUri": { "type": "string" },
+        "documentCount": { "type": "integer" },
+        "errorMessage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schedule", "retentionDays", "status", "createdAt"]
+    },
+    "BackupJob": {
+      "title": "BackupJob",
+      "description": "Executive request queued for secure backend backup creation or restoration execution.",
+      "type": "object",
+      "properties": {
+        "jobType": { "type": "string", "enum": ["CREATE_BACKUP", "RESTORE_BACKUP"] },
+        "targetBackupId": { "type": "string" },
+        "schedule": { "type": "string", "enum": ["WEEKLY", "MANUAL"] },
+        "retentionDays": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING_BACKEND_EXECUTION", "IN_PROGRESS", "COMPLETED", "FAILED"] },
+        "reason": { "type": "string" },
+        "requestedByUid": { "type": "string" },
+        "requestedByRole": { "type": "string", "enum": ["CEO", "CTO", "CMO"] },
+        "errorMessage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobType", "retentionDays", "status", "reason", "requestedByUid", "requestedByRole", "createdAt", "updatedAt"]
+    },
+    "AdminNotification": {
+      "title": "AdminNotification",
+      "description": "Executive alert feed item for platform events requiring administrative attention.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "read", "createdAt"]
+    },
+    "SavedCargoMatch": {
+      "title": "SavedCargoMatch",
+      "description": "Driver-bookmarked smart cargo match reference stored privately under the driver user document.",
+      "type": "object",
+      "properties": {
+        "operationId": { "type": "string" },
+        "driverUid": { "type": "string" },
+        "cargoTitle": { "type": "string" },
+        "originWilaya": { "type": "string" },
+        "destinationWilaya": { "type": "string" },
+        "matchScore": { "type": "integer" },
+        "routeType": { "type": "string", "enum": ["EXACT_RETURN", "PARTIAL_ROUTE", "EXACT_DIRECT", "GENERAL_COMPATIBLE"] },
+        "agreedCashAmountDzd": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["operationId", "driverUid", "originWilaya", "destinationWilaya", "matchScore", "routeType", "agreedCashAmountDzd", "weightKg", "savedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents isolated by owner UID and verified active executive admins."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Per-user notifications generated by Cloud Functions or authorized system/counterparty transitions."
+    },
+    "/users/{userId}/deviceTokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/DeviceToken" },
+      "description": "FCM push notification tokens strictly owned by the authenticated user."
+    },
+    "/users/{userId}/notificationPreferences/{prefId}": {
+      "schema": { "$ref": "#/entities/NotificationPreferences" },
+      "description": "Per-user notification category preference toggles."
+    },
+    "/users/{userId}/savedMatches/{matchId}": {
+      "schema": { "$ref": "#/entities/SavedCargoMatch" },
+      "description": "Private bookmarked smart cargo opportunities saved by a driver."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Backend-only executive administrator registry for CEO, CTO, and CMO verification."
+    },
+    "/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "Registered driver vehicles managed by drivers and reviewed by executive admins."
+    },
+    "/vehicleChangeRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/VehicleChangeRequest" },
+      "description": "Driver-submitted vehicle change requests requiring executive approval or rejection."
+    },
+    "/operations/{operationId}": {
+      "schema": { "$ref": "#/entities/Operation" },
+      "description": "Transportation requests, published trips, accepted shipments, and active/completed/cancelled operations."
+    },
+    "/commissionRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/CommissionRecord" },
+      "description": "Monthly platform commission ledger (15% driver, 10% merchant) from dual-confirmed completed operations."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "User complaints with image attachments and administrative resolution workflow."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Technical support tickets reviewed by executive administrators."
+    },
+    "/adminActivityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminActivityLog" },
+      "description": "Immutable append-only executive audit trail."
+    },
+    "/systemHealth/{serviceId}": {
+      "schema": { "$ref": "#/entities/SystemHealthStatus" },
+      "description": "Backend-reported service health records for Firebase infrastructure monitoring."
+    },
+    "/systemEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/SystemEvent" },
+      "description": "Technical error and infrastructure events for executive system health monitoring."
+    },
+    "/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupRecord" },
+      "description": "Backend-generated backup snapshots supporting weekly schedules and 1-year retention."
+    },
+    "/backupJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/BackupJob" },
+      "description": "Queued backup creation and restoration jobs executed by trusted backend services."
+    },
+    "/adminNotifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AdminNotification" },
+      "description": "Executive dashboard notifications."
+    },
+    "/cargoOffers/{offerId}": {
+      "schema": { "$ref": "#/entities/CargoOffer" },
+      "description": "Transportation offers from drivers and booking requests from cargo owners."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/DriverReview" },
+      "description": "Verified operation ratings and reviews."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Participant-scoped chat threads between drivers and cargo owners."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a driver-cargo owner conversation."
+    },
+    "/driverProfiles/{driverUid}": {
+      "schema": { "$ref": "#/entities/DriverPublicProfile" },
+      "description": "Non-PII driver availability and rating discovery documents for merchant driver search."
+    },
+    "/notificationDeliveryRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/NotificationDeliveryRecord" },
+      "description": "Server-only FCM dispatch delivery logs readable by recipient or executive admins."
+    },
+    "/notificationIdempotency/{eventId}": {
+      "schema": { "$ref": "#/entities/NotificationIdempotencyRecord" },
+      "description": "Server-only deduplication lock table invisible to clients."
+    }
+  }
+}
